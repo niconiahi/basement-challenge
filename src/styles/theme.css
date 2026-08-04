@@ -1,0 +1,6 @@
+/* @theme tokens land here (issue 03), including the font bridge that applies
+   the vendored fonts loaded in layout.tsx:
+   @theme inline {
+     --font-sans: var(--font-geist-sans);
+     --font-mono: var(--font-geist-mono);
+   } */
