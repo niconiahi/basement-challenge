@@ -11,9 +11,7 @@ if (!projectId || !dataset) {
   )
 }
 
-const singletonNames: string[] = singletons.map(
-  ({ name }) => name,
-)
+const names: string[] = singletons.map(({ name }) => name)
 
 export default defineConfig({
   basePath: "/studio",
@@ -24,14 +22,13 @@ export default defineConfig({
     // Singletons are created by the pinned structure entries, never from "new document"
     templates: (templates) =>
       templates.filter(
-        ({ schemaType }) =>
-          !singletonNames.includes(schemaType),
+        ({ schemaType }) => !names.includes(schemaType),
       ),
   },
   document: {
     // Keep singletons single: no duplicate/delete/unpublish on the pinned docs
     actions: (actions, { schemaType }) =>
-      singletonNames.includes(schemaType)
+      names.includes(schemaType)
         ? actions.filter(
             ({ action }) =>
               ![
@@ -60,10 +57,7 @@ export default defineConfig({
             ),
             S.divider(),
             ...S.documentTypeListItems().filter(
-              (item) =>
-                !singletonNames.includes(
-                  item.getId() ?? "",
-                ),
+              (item) => !names.includes(item.getId() ?? ""),
             ),
           ]),
     }),
