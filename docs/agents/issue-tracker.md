@@ -4,9 +4,10 @@ Issues and specs (you may know a spec as a PRD) for this repo live as markdown f
 
 ## Conventions
 
-- One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` — never a single combined tickets file
+- One feature per directory: `.scratch/<NN>-<feature-slug>/`, numbered from `01` in implementation order (blockers first) — e.g. `01-foundation`, `02-content`. Always carry the number prefix; it is the order the features are meant to be built in.
+- When every issue in a feature is done, move the whole directory to `.scratch/done/<NN>-<feature-slug>/` (keeping its number). `.scratch/` holds only pending/in-progress features; `.scratch/done/` holds the finished ones.
+- The spec is `.scratch/<NN>-<feature-slug>/spec.md`
+- Implementation issues are one file per ticket at `.scratch/<NN>-<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` — never a single combined tickets file
 - Issue state is recorded as a `Status:` line near the top of each issue file (e.g. `open`, `in-progress`, `done`)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
