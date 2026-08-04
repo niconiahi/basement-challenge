@@ -102,10 +102,14 @@ src/sanity/
   type.generated.ts    checked-in TypeGen output (path set in sanity-typegen.json;
                        .generated marks it machine-owned)
   schema/              post.ts, category.ts, author.ts, header.ts, footer.ts,
-                       metadata.ts, blog.ts, index.ts
+                       metadata.ts, blog.ts, link.ts (shared {label, href}
+                       object used by header + footer), index.ts
 app/api/webhook/sanity/route.ts   → /api/webhook/sanity (route.ts is forced by
                                     Next.js; the directory carries the name — the
                                     caller, not the effect)
+sanity.config.ts, sanity.cli.ts   repo root — both names and locations forced by
+                                    Sanity's tooling (Studio config discovery and
+                                    the CLI/typegen respectively)
 seed/production.ndjson            seed dataset + images alongside
 ```
 
@@ -133,3 +137,4 @@ the caller).
 | 11 | Webhook route | `app/api/webhook/sanity/route.ts` → `/api/webhook/sanity` |
 | 12 | Env vars | Sanity conventional pair + `SANITY_WEBHOOK_SECRET` |
 | 13 | Seed | `seed/production.ndjson`, images alongside |
+| 14 | Sanity file additions (2026-08-04, revisited during 02-content) | `schema/link.ts` for the shared `{label, href}` object; `sanity.config.ts` + `sanity.cli.ts` at root, tool-forced like `route.ts` |

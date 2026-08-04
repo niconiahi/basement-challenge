@@ -1,7 +1,7 @@
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
-import { schemaTypes } from "@/sanity/schema"
+import { schemaTypes, singletons } from "@/sanity/schema"
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
@@ -11,7 +11,9 @@ if (!projectId || !dataset) {
   )
 }
 
-const singletons = ["header", "footer", "metadata", "blog"]
+const singletonNames: string[] = singletons.map(
+  ({ name }) => name,
+)
 
 export default defineConfig({
   basePath: "/studio",
@@ -23,13 +25,13 @@ export default defineConfig({
     templates: (templates) =>
       templates.filter(
         ({ schemaType }) =>
-          !singletons.includes(schemaType),
+          !singletonNames.includes(schemaType),
       ),
   },
   document: {
     // Keep singletons single: no duplicate/delete/unpublish on the pinned docs
     actions: (actions, { schemaType }) =>
-      singletons.includes(schemaType)
+      singletonNames.includes(schemaType)
         ? actions.filter(
             ({ action }) =>
               ![
@@ -46,23 +48,22 @@ export default defineConfig({
         S.list()
           .title("Content")
           .items([
-            ...singletons.map((type) =>
+            ...singletons.map(({ name, title }) =>
               S.listItem()
-                .id(type)
-                .title(
-                  type.charAt(0).toUpperCase() +
-                    type.slice(1),
-                )
+                .id(name)
+                .title(title ?? name)
                 .child(
                   S.document()
-                    .schemaType(type)
-                    .documentId(type),
+                    .schemaType(name)
+                    .documentId(name),
                 ),
             ),
             S.divider(),
             ...S.documentTypeListItems().filter(
               (item) =>
-                !singletons.includes(item.getId() ?? ""),
+                !singletonNames.includes(
+                  item.getId() ?? "",
+                ),
             ),
           ]),
     }),

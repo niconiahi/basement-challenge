@@ -29,15 +29,17 @@ The full content model live in an embedded Studio at `/studio`.
 ## Comments
 
 Implemented 2026-08-04. Notes beyond the ticket text: a shared `link` object
-type (`{label, href}`) lives in `schema/index.ts` — used by header links, the
-header CTA and footer columns — kept there instead of a new file to honor the
-locked NAMING §8 roster. The body keeps a `strong` decorator, sanctioned by the
-locked research answer (semibold lead paragraphs are "builder's call").
-Singletons are defended three ways: pinned structure entries, filtered creation
-templates, and a `document.actions` filter dropping duplicate/delete/unpublish.
-`sanity.cli.ts` was added at the root (not in NAMING §8) — the CLI needs it for
-`sanity schema validate` now and typegen/dataset-import in issues 02/03; NAMING
-should record it when next revisited. The studio route is split: a thin server
+type (`{label, href}`) lives in `schema/link.ts` — used by header links, the
+header CTA and footer columns — recorded in NAMING §8 (decision log #14),
+which also records the tool-forced root files `sanity.config.ts` and
+`sanity.cli.ts` (the CLI needs the latter for `sanity schema validate` now and
+typegen/dataset-import in issues 02/03). The body keeps a `strong` decorator,
+sanctioned by the locked research answer (semibold lead paragraphs are
+"builder's call"). Singletons are defended three ways: pinned structure
+entries, filtered creation templates, and a `document.actions` filter dropping
+duplicate/delete/unpublish; the registry is the `singletons` array exported
+from `schema/index.ts` beside the type definitions, and the Studio sidebar
+titles read each schema's own `title`. The studio route is split: a thin server
 `page.tsx` (`force-static`, metadata/viewport re-exports) plus a `"use client"`
 `studio.tsx` owning the `sanity.config.ts` import, because sanity's `swr`
 dependency has no default export under the react-server condition and crashes
