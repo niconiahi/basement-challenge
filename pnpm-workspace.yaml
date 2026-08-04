@@ -1,5 +1,7 @@
 allowBuilds:
+  esbuild: true
   unrs-resolver: true
+ignoreScripts: false
 minimumReleaseAgeExclude:
   - '@next/env@16.3.0'
   - '@next/eslint-plugin-next@16.3.0'
