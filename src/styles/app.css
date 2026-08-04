@@ -3,3 +3,11 @@
 @import "./typography.css";
 /* per-component stylesheets get imported here as they are built:
    @import "./components/<name>.css"; */
+
+@layer base {
+  /* the design has no #ffffff anywhere — keep the canvas basement white */
+  body {
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+}

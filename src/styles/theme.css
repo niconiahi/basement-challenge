@@ -1,6 +1,122 @@
-/* @theme tokens land here (issue 03), including the font bridge that applies
-   the vendored fonts loaded in layout.tsx:
-   @theme inline {
-     --font-sans: var(--font-geist-sans);
-     --font-mono: var(--font-geist-mono);
-   } */
+/* Design primitives — values extracted from Figma, see
+   .scratch/01-foundation/research/typekit-colors.md (colors) and
+   layout-measurements.md (space scale). Fluid values are Utopia clamp()
+   between 390 and 1920 viewports, rem in the slope (WCAG 1.4.4). */
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  /* feeds --default-font-feature-settings: every proportional glyph gets
+     Geist's ss01/ss03 alternates via preflight; the mono utility resets it */
+  --font-sans--font-feature-settings: "ss01" 1, "ss03" 1;
+}
+
+@theme {
+  /* the file carries exactly six colors — wipe the Tailwind palette */
+  --color-*: initial;
+  --color-black: #000000;
+  --color-white: #e6e6e6; /* basement white — never #ffffff */
+  --color-grey-dark: #2e2e2e;
+  --color-grey: #666666;
+  --color-grey-light: #c4c4c4;
+  --color-accent: #ff4d00;
+
+  /* fluid- prefix, not bare sm/md/lg — those names would shadow Tailwind's
+     --container scale in the width-family utilities (w, max-w, basis) */
+  --spacing-gutter: clamp(
+    0.75rem,
+    -3.424rem +
+    17.1242vw,
+    17.125rem
+  ); /* 12→274 */
+  --spacing-grid: clamp(
+    0.75rem,
+    0.4314rem +
+    1.3072vw,
+    2rem
+  ); /* 12→32, also the smallest rhythm step */
+  --spacing-card: clamp(
+    1rem,
+    0.8725rem +
+    0.5229vw,
+    1.5rem
+  ); /* 16→24 */
+  --spacing-fluid-sm: clamp(
+    1.5rem,
+    1.3725rem +
+    0.5229vw,
+    2rem
+  ); /* 24→32 */
+  --spacing-fluid-md: clamp(
+    2.5rem,
+    2.261rem +
+    0.9804vw,
+    3.4375rem
+  ); /* 40→55 */
+  --spacing-fluid-lg: clamp(
+    3rem,
+    2.4902rem +
+    2.0915vw,
+    5rem
+  ); /* 48→80 */
+  --spacing-fluid-xl: clamp(
+    5rem,
+    4.5539rem +
+    1.8301vw,
+    6.75rem
+  ); /* 80→108 */
+  --spacing-fluid-2xl: clamp(
+    6.25rem,
+    4.8162rem +
+    5.8824vw,
+    11.875rem
+  ); /* 100→190, between page sections */
+
+  --container-content: clamp(
+    22.875rem,
+    6.848rem +
+    65.7516vw,
+    85.75rem
+  ); /* 366→1372 */
+
+  /* fluid type — consumed by the text-<role> utilities in typography.css;
+     not --text-* because that namespace would generate colliding utilities */
+  --fluid-text-display: clamp(
+    2.5rem,
+    1.9265rem +
+    2.3529vw,
+    4.75rem
+  ); /* 40→76 */
+  --fluid-text-heading: clamp(
+    1.5rem,
+    1.277rem +
+    0.915vw,
+    2.375rem
+  ); /* 24→38 */
+  /* heading LH 110%→95% and LS -3%→-4% interpolate as absolute lengths,
+     numerically coupled to --fluid-text-heading's 24→38 endpoints */
+  --fluid-text-heading-leading: clamp(
+    1.65rem,
+    1.4955rem +
+    0.634vw,
+    2.2563rem
+  );
+  --fluid-text-heading-tracking: clamp(
+    -0.095rem,
+    -0.0323rem +
+    -0.0523vw,
+    -0.045rem
+  );
+  --fluid-text-lede: clamp(
+    1.25rem,
+    1.1863rem +
+    0.2614vw,
+    1.5rem
+  ); /* 20→24 */
+  --fluid-text-body: clamp(
+    0.875rem,
+    0.8431rem +
+    0.1307vw,
+    1rem
+  ); /* 14→16 */
+}
