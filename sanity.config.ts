@@ -1,3 +1,5 @@
+"use client"
+
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
@@ -20,15 +22,16 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Singletons are created by the pinned structure entries, never from "new document"
-    templates: (templates) =>
-      templates.filter(
+    templates(templates) {
+      return templates.filter(
         ({ schemaType }) => !names.includes(schemaType),
-      ),
+      )
+    },
   },
   document: {
     // Keep singletons single: no duplicate/delete/unpublish on the pinned docs
-    actions: (actions, { schemaType }) =>
-      names.includes(schemaType)
+    actions(actions, { schemaType }) {
+      return names.includes(schemaType)
         ? actions.filter(
             ({ action }) =>
               ![
@@ -37,7 +40,8 @@ export default defineConfig({
                 "unpublish",
               ].includes(action ?? ""),
           )
-        : actions,
+        : actions
+    },
   },
   plugins: [
     structureTool({
