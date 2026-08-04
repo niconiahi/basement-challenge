@@ -48,8 +48,10 @@ is fixed and TypeGen can analyze it; anything dynamic enters as a GROQ parameter
 ## 4. Types and helpers
 
 - **`PostPreview`** — the skinny post, aliased from the generated type, never
-  hand-written: `type PostPreview = NonNullable<BLOG_QUERYResult>["posts"][number]`.
+  hand-written: `type PostPreview = NonNullable<BLOG_QUERY_RESULT>["posts"][number]`.
   Named for what the shape is *for* (card previews), not the wire diet ("skinny").
+  (This sanity version's TypeGen emits `BLOG_QUERY_RESULT`, not the
+  `BLOG_QUERYResult` originally assumed — machine-owned name, accepted as-is.)
 - **`composeImageProps`** (`src/sanity/image.ts`) — flattens the `IMAGE_FRAGMENT`
   result into `next/image` props (`{src, width, height, blurDataURL}`); return type
   inferred, no exported type. `getImageProps` rejected — `next/image` exports one.
@@ -138,3 +140,4 @@ the caller).
 | 12 | Env vars | Sanity conventional pair + `SANITY_WEBHOOK_SECRET` |
 | 13 | Seed | `seed/production.ndjson`, images alongside |
 | 14 | Sanity file additions (2026-08-04, revisited during 02-content) | `schema/link.ts` for the shared `{label, href}` object; `sanity.config.ts` + `sanity.cli.ts` at root, tool-forced like `route.ts` |
+| 15 | Query-layer spellings (2026-08-04, revisited during 02-content) | TypeGen emits `BLOG_QUERY_RESULT` (machine-owned casing; `BLOG_QUERYResult` in §1/§4 superseded); fragments flatten slugs to `"slug": slug.current` — the §3 field lists (`{title, slug}`) name fields, not literal projections |

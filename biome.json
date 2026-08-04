@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
   "files": {
-    "includes": ["**", "!**/.scratch"]
+    "includes": ["**", "!**/.scratch", "!**/*.generated.ts"]
   },
   "vcs": {
     "enabled": true,
