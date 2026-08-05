@@ -1,6 +1,6 @@
 # Post detail
 
-Status: open
+Status: done
 Blocked by: 01, 02
 
 ## Goal
@@ -16,21 +16,21 @@ intro — deliberate reorder, keep it). Body content shape:
 
 ## Tasks
 
-- [ ] Page: one `POST_QUERY` fetch (tagged `post:${_id}`/`chrome`),
+- [x] Page: one `POST_QUERY` fetch (tagged `post:${_id}`/`chrome`),
       `generateStaticParams` over `SLUGS_QUERY`; `BackLink` (`← GO BACK`, typed
       arrow character), title, meta row (date · authors + chips), excerpt as
       lede, hero image (`priority`).
-- [ ] `PostBody`: `@portabletext/react` components map — h2 → type-kit class,
+- [x] `PostBody`: `@portabletext/react` components map — h2 → type-kit class,
       image → `next/image` via `composeImageProps`, link → external anchor
       (`rel="noopener"`), bullet list, `quote` object → `AttributedQuote`
       (`.quote` class: quote, attribution, role). Body rhythm via `.prose`;
       `text-wrap: pretty`.
-- [ ] `PrevNextLink` — computed by `date` (oldest no prev, newest no next),
+- [x] `PrevNextLink` — computed by `date` (oldest no prev, newest no next),
       typed arrow characters.
-- [ ] `RelatedPosts` — the 3 computed posts as `PostCard`s inside the normal
+- [x] `RelatedPosts` — the 3 computed posts as `PostCard`s inside the normal
       content container (the Figma's off-grid drawing is normalized —
       layout-measurements research).
-- [ ] Heading order semantic (h1 title, h2 body/related headings); everything
+- [x] Heading order semantic (h1 title, h2 body/related headings); everything
       keyboard-reachable.
 
 ## Done when

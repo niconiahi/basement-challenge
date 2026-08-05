@@ -213,6 +213,62 @@ and the Grey variant's text — uses the basement-white token `#E6E6E6`; the pur
 `#E6E6E6` is a stray. (4) The post header keeps its drawn 1255 width — it is
 grid-exact, see below.
 
+### Gap-fill: mobile card anatomy (2026-08-04, pre-flight for the card-system issue)
+
+`get_design_context` on 155:4364 (mobile featured) and 158:4408 (mobile grid
+card). The mobile featured card is the **same column anatomy as the grid card**
+— padding 16, cover full-width h-110 radius 6, cover → text gap 16, text block
+gap 8 (date → title → chips → excerpt), then the CTA — only the colorway and
+extras differ: fill `rgba(58,58,58,0.25)`, date `#C4C4C4`, title `#E6E6E6`
+(24/110%/-0.72), chips on `#2E2E2E`, a 14/130% `#C4C4C4` excerpt, and the
+orange Secondary Button. Its drawn radius 11.424 and chip/button sub-pixel
+paddings (1.428/2.856/5.712) are scale artifacts of a shrunken instance —
+normalize to the component values (radius 16, chip px-2 gap-4, button px-8
+py-4). So the featured row layout is desktop-only; at mobile widths featured
+and grid cards share one column layout and placement only drives colors,
+excerpt, and CTA. The mobile grid card (158:4408) refines two
+layout-measurements.md readings: its text block gap is a uniform **8** (the
+"date → title 21" was a line-box artifact), giving fluid pairs text-gap 8→16
+and cover → text 16→24 (= the card-padding pair); and content → button is an
+explicit **gap 32** (not justify-between), which desktop's pinned button
+subsumes as `justify-content: space-between` + `gap 32`.
+
+### Gap-fill: blog index sections (2026-08-05, pre-flight for the blog-index issue)
+
+`get_metadata` on frames 19:993 / 155:4213 plus `get_design_context` on the hero
+ellipse 19:994. Both headings are the **display role**: hero heading 19:998
+(1058.7 wide, 3×68 lines desktop; 155:4356 mobile) and list heading 19:1191
+("Knowledge Is Meant to Be Shared", 2×68 desktop / 158:4383 3×36 mobile).
+
+Vertical rhythm, mobile → desktop drawn (4px-snapped pair): nav bottom → hero
+heading 11 → 98 (**12→96**); hero heading → featured 100.2 → 296 (**100→296**);
+featured → light section 100.8 → 285.9 (**reuse 100→296**; desktop lands 296 vs
+drawn ~286 — invisible in the black field); light-section heading offset 12.9 →
+58 (**16→56**, already locked in layout-measurements.md); list heading → tabs
+155.4 → 192 (**156→192** — the drawn mobile 155 is far off fluid-2xl's 100 min,
+so this pair supersedes the earlier ≈155/192 cluster guess); tabs → grid
+11.2 → 55 (**12→56** — refines layout-measurements.md's mobile "≈31", which was
+measured to a different edge); grid → LOAD MORE 40 → 95.6 (**40→96**); LOAD
+MORE → footer 40.6 → 67.9 (**40→68**). Composed hero top padding (absolute
+header: offset + nav height + gap) = **64→170**.
+
+The featured slot is the 8-col span (904) centered in the container (x=508);
+full-width at mobile. Tab row: single line, gap 24→40 confirmed, drawn
+overflowing the 390 viewport (row at x=18, 378 wide, BRANDING clipped) —
+build as an overflow-x scroll row. Grid → 3×436/gap-32 desktop, single-column
+gap-12 mobile, LOAD MORE (Main Button Dark, 139×36) centered below.
+
+**Hero glow** — ellipse 19:994 (desktop 2447.9×1243.6 at x=-301.5, y=472;
+mobile 155:4362 805.7×535.1 at x=-207.9, y=276), horizontally centered, top
+edge ≈35–36% of section height at both breakpoints. Fill: vertical linear
+gradient `#FF4D00` at 2.9% → black at 45%, clipped to the ellipse, plus
+Gaussian blur 25 and a fractal-noise grain overlay (rgba(0,0,0,0.25) discrete
+alpha). CSS transcription: blurred `border-radius: 50%` pseudo-element with
+`linear-gradient(#FF4D00 2.9%, #000 45%)`, width max(127.5vw, 806px) / height
+max(64.8vw, 535px) (each drawn size expressed in the other breakpoint's terms —
+the two draws don't share one proportion; the desktop vw values floor at the
+mobile px draw). The noise grain is omitted — sub-pixel texture, not geometry.
+
 ### The implicit 12-column grid (key finding)
 
 The desktop frames are composed on an implicit 12-column grid over the 1372
