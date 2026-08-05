@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check .",
+    "test": "vitest run",
     "typegen": "sanity schema extract --force --enforce-required-fields && sanity typegen generate",
     "format": "biome check --write ."
   },
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "^1.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }

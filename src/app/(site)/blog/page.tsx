@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { CategoryTabs } from "@/components/category-tabs"
 import { PostCard } from "@/components/post-card"
 import { PostGrid } from "@/components/post-grid"
+import { orderByCover } from "@/lib/order-posts"
 import { fetchBlog } from "@/sanity/fetch"
 
 // Title/description/OG inherit from the root layout's singleton metadata.
@@ -19,7 +20,7 @@ export default async function BlogPage() {
         <div className="max-w-content mx-auto">
           <h1>{blog.heroHeading}</h1>
           <div className="featured @container/featured">
-            <PostCard post={blog.featured} priority />
+            <PostCard post={blog.featured} />
           </div>
         </div>
       </section>
@@ -27,7 +28,7 @@ export default async function BlogPage() {
         <div className="max-w-content mx-auto">
           <h2>{blog.listHeading}</h2>
           <CategoryTabs categories={categories} />
-          <PostGrid posts={posts} />
+          <PostGrid posts={orderByCover(posts)} />
         </div>
       </section>
     </main>
