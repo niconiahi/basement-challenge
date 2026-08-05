@@ -1,0 +1,151 @@
+/* Chrome nav pill — geometry transcribed from layout-measurements.md and
+   design-system-values.md (Header/Nav): 366×40 → 1372×50, top offset 12→24
+   (drawn 23, 4px-snapped), radius 10, padding 8/16 mobile flipping to 16/8
+   at lg (drawn 7.5, snapped). The gradient endpoints are component-local
+   Figma literals, not tokens. */
+
+@layer components {
+  .header {
+    --header-offset: clamp(
+      0.75rem,
+      0.5588rem +
+      0.7843vw,
+      1.5rem
+    ); /* 12→24 */
+    --header-height: clamp(
+      2.5rem,
+      2.3407rem +
+      0.6536vw,
+      3.125rem
+    ); /* 40→50 */
+    padding-block-start: var(--header-offset);
+    padding-inline: var(--spacing-gutter);
+    color: var(--color-white);
+  }
+
+  .header nav {
+    max-width: var(--container-content);
+    height: var(--header-height);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 8px;
+    padding-inline: 8px 16px;
+    border-radius: 10px;
+    background: linear-gradient(
+      90deg,
+      rgb(153 153 153 / 0.25),
+      rgb(74 74 74 / 0.25)
+    );
+  }
+
+  /* the drawn 123×46 logo frame: wordmark 107 wide, centered, overflowing
+     the 40/50-high pill without clipping it */
+  .header .logo {
+    width: 123px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header .logo svg {
+    width: 107px;
+    height: auto;
+  }
+
+  .header .menu {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+  }
+
+  .header .menu svg {
+    width: 40px;
+    height: auto;
+  }
+
+  /* mobile: the links wrapper is a popover panel below the pill */
+  .header .links {
+    position: fixed;
+    top: calc(
+      var(--header-offset) +
+      var(--header-height) +
+      8px
+    );
+    inset-inline: var(--spacing-gutter);
+    width: auto;
+    margin: 0;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--color-grey-dark);
+    color: var(--color-white);
+    flex-direction: column;
+  }
+
+  .header .links:popover-open {
+    display: flex;
+  }
+
+  .header .links ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header .links a {
+    display: block;
+    padding: 8px 16px;
+  }
+
+  .header .links a[aria-current] {
+    color: var(--color-accent);
+  }
+
+  .header .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 36px;
+    padding-inline: 32px;
+    border-radius: 8px;
+    color: var(--color-white);
+    /* ponytail: Main Button Dark inlined (flat black + bottom radial
+       highlight + inset hairlines); the card-system issue's .button.dark
+       absorbs this */
+    background-color: var(--color-black);
+    background-image: radial-gradient(
+      50% 100% at 50% 100%,
+      rgb(190 190 190 / 0.3),
+      transparent
+    );
+    box-shadow:
+      inset 0 1px 2px rgb(255 255 255 / 0.1),
+      inset 0 -1px 2px rgb(255 255 255 / 0.1);
+  }
+
+  @variant lg {
+    .header nav {
+      padding-inline: 16px 8px;
+    }
+
+    .header .menu {
+      display: none;
+    }
+
+    /* the wrapper dissolves: logo / link row / CTA are the pill's three
+       justify-between children, exactly as drawn */
+    .header .links {
+      display: contents;
+    }
+
+    .header .links ul {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}

@@ -49,10 +49,10 @@
   ); /* 24→32 */
   --spacing-fluid-md: clamp(
     2.5rem,
-    2.261rem +
-    0.9804vw,
-    3.4375rem
-  ); /* 40→55 */
+    2.2451rem +
+    1.0458vw,
+    3.5rem
+  ); /* 40→56, drawn 55 snapped per the 4px rule */
   --spacing-fluid-lg: clamp(
     3rem,
     2.4902rem +
@@ -67,11 +67,16 @@
   ); /* 80→108 */
   --spacing-fluid-2xl: clamp(
     6.25rem,
-    4.8162rem +
-    5.8824vw,
-    11.875rem
-  ); /* 100→190, between page sections */
+    4.7843rem +
+    6.0131vw,
+    12rem
+  ); /* 100→192, between page sections; drawn 190 snapped per the 4px rule */
 
+  /* the 1372 container is an implicit 12-col grid: 12×85 + 11×32 = 1372.
+     Desktop widths are column spans (card 436 = 4, lede 553 = 5, article
+     904 = 8, post-header row 1255 = 11) — use grid-cols-12 + gap-grid and
+     col-span-*, never pixel widths; 85 is emergent, deliberately untokenized.
+     See .scratch/03-pages/research/design-system-values.md */
   --container-content: clamp(
     22.875rem,
     6.848rem +

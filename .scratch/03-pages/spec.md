@@ -80,6 +80,26 @@ the local opengraph-image route.
 
 ## Further Notes
 
+Gap-fill rule (locked 2026-08-04): executors transcribe from the research
+answers, never measure Figma ad-hoc. When a needed value is missing from the
+docs, the executor pulls it at the source via the Figma MCP
+(`get_design_context`/`get_variable_defs` on the specific node), writes it into
+the relevant research answer first, then transcribes from the doc — each
+gap-fill lands in the doc before the component using it is written. Improvised
+values and silently measured ones are both forbidden; the docs stay the single
+source of truth. (Applied values also obey the 4px-snap rule in
+`../01-foundation/research/layout-measurements.md` and the 12-col grid in
+`research/design-system-values.md`.)
+
+Pre-flight confirmation rule (locked 2026-08-04): before implementing an issue,
+the executor re-reads the documented values it is about to build and confirms
+them against the live file via the Figma MCP (`get_design_context` /
+`get_variable_defs` / `get_screenshot` on the cited nodes). Only after the docs
+and the file agree does implementation start — a double layer of confirmation
+(doc → file → build). If anything disagrees, the executor does NOT start; it
+reports the concrete findings (node, documented value, live value) to the user
+and waits for a resolution to be locked into the docs first.
+
 The icon inventory is resolved (see `research/icon-inventory.md`): exactly three
 icon components — `BasementIcon`, `MenuIcon` (stroke becomes `currentColor`), and
 `SodaIcon` (two-tone, fills stay baked) — no `ArrowIcon` exists; button arrows are

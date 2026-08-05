@@ -1,6 +1,6 @@
 # Chrome components
 
-Status: open
+Status: done
 Blocked by: — (content spec complete)
 
 ## Goal
@@ -19,16 +19,28 @@ px-32 rounded-8 mono). Copy shape: chrome section of
 
 ## Tasks
 
-- [ ] Icons as inline SVG components in `src/components`: `BasementIcon`
+- [x] Icons as inline SVG components in `src/components`: `BasementIcon`
       (fill → `currentColor`), `MenuIcon` (**stroke** → `currentColor`),
       `SodaIcon` (two-tone, fills stay baked). Footer's giant wordmark ships as
       decorative art (`footer-wordmark.svg`), not an icon component.
-- [ ] `Header` (server component) + `.header` class: logo, links (active link in
+- [x] `Header` (server component) + `.header` class: logo, links (active link in
       accent via `aria-current`), CONTACT US button; mobile shows `MenuIcon`.
-- [ ] `Footer` + `.footer` class: three link columns, giant wordmark art,
+- [x] `Footer` + `.footer` class: three link columns, giant wordmark art,
       copyright line, SoDA badge; padding per the research values.
-- [ ] Both fed by `CHROME_QUERY` data through the layout, fully
+- [x] Both fed by `CHROME_QUERY` data through the layout, fully
       keyboard-navigable with visible focus.
+
+## Comments
+
+Implemented 2026-08-04. Pre-flight confirmed docs against the live file (nav
+6:12754/155:4348, footer 19:874/158:4642) — no disagreements; the mobile
+footer type scale and top-rule color were gap-filled into
+design-system-values.md before building. The mobile hamburger opens the nav
+links + CTA as a native popover (no JS; the design draws no open state — the
+panel is the minimal undrawn surface that keeps mobile navigable). The header
+CTA inlines Main Button Dark, ponytail-marked for absorption by issue 02's
+`.button.dark`. Demo page moved under `(site)` so the shell has a mountable
+route until issues 03/04 land; verified at 390/1920 against the frames.
 
 ## Done when
 

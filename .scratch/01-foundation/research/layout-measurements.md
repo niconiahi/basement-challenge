@@ -110,5 +110,14 @@ actually consistent — keep aspect-ratio ~2.9:1 and let height follow width).
 Vertical section gaps cluster loosely around {12, 24, 32, 40/48, 55/60, 80,
 96–108, 144, 190} desktop and {12, 24, 31, 40–48, 80, 100} mobile — rather than
 reproducing each oddball, snap them onto the fluid space scale with min→max pairs
-of roughly 12→32 (grid), 24→32 (small), 40→55 (medium), 48→80 (prose/section),
-80→108 (large), 100→190 (extra-large between page sections).
+of roughly 12→32 (grid), 24→32 (small), 40→56 (medium), 48→80 (prose/section),
+80→108 (large), 100→192 (extra-large between page sections).
+
+### Locked normalization: 4px snap (2026-08-04)
+
+Near-miss drawn values snap to the nearest multiple of 4 when transcribed: 55→56,
+23→24, 7.5→8, 13→12, 31→32, 41→40, 137→136, 18→20. Ties round up (18→20, 190→192).
+Exempt — transcribe as drawn: frame-arithmetic values (366 = 390 − 2×12, 274 =
+(1920 − 1372)/2) and dimensions attested identically across every instance (nav
+height 50, mobile cover height 110). Installed in `src/styles/theme.css`
+(`--spacing-fluid-md` max is 56).
