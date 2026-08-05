@@ -21,9 +21,8 @@ export const post = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "coverImage",
+      name: "cover",
       type: "image",
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "date",
@@ -132,7 +131,7 @@ export const post = defineType({
     select: {
       title: "title",
       subtitle: "date",
-      media: "coverImage",
+      media: "cover",
     },
   },
 })

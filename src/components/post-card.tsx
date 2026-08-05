@@ -9,23 +9,21 @@ import type { PostPreview } from "@/sanity/query"
 // adapts it (spec §Implementation Decisions), so this component is
 // placement-blind: it always renders the excerpt and both CTA labels and
 // lets CSS pick. The whole card is the link target.
-export function PostCard({
-  post,
-  priority,
-}: {
-  post: PostPreview
-  priority?: boolean
-}) {
-  const cover = composeImageProps(post.coverImage)
+export function PostCard({ post }: { post: PostPreview }) {
+  // cover is optional; the .post-card CSS reflows on the absent .cover element
+  // (:not(:has(.cover))). A present-but-broken asset still hard-fails inside
+  // composeImageProps — only a genuinely absent cover skips.
+  const cover = post.cover ? composeImageProps(post.cover) : null
   return (
     <Link href={`/post/${post.slug}`} className="post-card">
-      <Image
-        {...cover}
-        alt=""
-        className="cover"
-        priority={priority}
-        sizes="(min-width: 1024px) 483px, 100vw"
-      />
+      {cover && (
+        <Image
+          {...cover}
+          alt=""
+          className="cover"
+          sizes="(min-width: 1024px) 483px, 100vw"
+        />
+      )}
       <div className="body">
         <div className="content">
           <time dateTime={post.date} className="text-label">

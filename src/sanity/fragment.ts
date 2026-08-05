@@ -16,7 +16,7 @@ export const POST_CARD_FRAGMENT = `{
   _id,
   title,
   "slug": slug.current,
-  coverImage{${IMAGE_FRAGMENT}},
+  cover{${IMAGE_FRAGMENT}},
   date,
   excerpt,
   ${CATEGORY_REFS}

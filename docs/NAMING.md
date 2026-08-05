@@ -40,7 +40,7 @@ is fixed and TypeGen can analyze it; anything dynamic enters as a GROQ parameter
 
 - `IMAGE_FRAGMENT` — `asset->{url, metadata{dimensions, lqip}}`
 - `POST_CARD_FRAGMENT` — the skinny projection every card consumes (title, slug,
-  coverImage, date, excerpt, categories)
+  cover, date, excerpt, categories)
 - `CATEGORY_FRAGMENT` — `{title, slug}` for chips/tabs
 - No `AUTHOR_FRAGMENT` — the `{name}` projection is inlined until the author shape
   grows.

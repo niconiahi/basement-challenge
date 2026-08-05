@@ -40,7 +40,7 @@ export const POST_QUERY =
   "slug": slug.current,
   date,
   excerpt,
-  coverImage{${IMAGE_FRAGMENT}},
+  cover{${IMAGE_FRAGMENT}},
   ${CATEGORY_REFS},
   authors[defined(@->)]->{name},
   body[]{

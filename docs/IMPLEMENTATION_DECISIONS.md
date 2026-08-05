@@ -62,7 +62,7 @@ two-layout design).
 - **One container query** on the post card (it lives in differently-sized
   containers: featured full-width vs grid cell). Tailwind v4 `@container` in core.
 - `text-wrap: balance` on headings, `pretty` on prose. `:has()` styles the
-  cover-less card variant (`.post-card:not(:has(img))`).
+  cover-less card variant (`.post-card:not(:has(.cover))`).
 - Ruled showing-off for this site: container-query-first everywhere, cqi type,
   CSS scroll-driven animations (GSAP owns that), masonry (spec churn —
   `display: grid-lanes` not shippable).

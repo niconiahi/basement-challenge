@@ -49,7 +49,7 @@ this is a content site, so the Sanity schema plays the role of the API contract.
 
 | Type | Fields |
 |------|--------|
-| `post` | `title`, `slug` (from title), `coverImage` (**optional** — the design shows cards with and without images; the card degrades gracefully), `date`, `excerpt` (the bold intro on the detail page), `categories[]` → refs to `category`, `authors[]` → refs to `author`, `body` (Portable Text) |
+| `post` | `title`, `slug` (from title), `cover` (**optional** — the design shows cards with and without images; the card degrades gracefully), `date`, `excerpt` (the bold intro on the detail page), `categories[]` → refs to `category`, `authors[]` → refs to `author`, `body` (Portable Text) |
 | `category` | `title`, `slug` — filter tabs derive from these documents, so an editor adding a category adds a tab |
 | `author` | `name` — deliberately minimal; a reference (not a string) so the shape can grow (photo, bio) in one place without migration |
 
