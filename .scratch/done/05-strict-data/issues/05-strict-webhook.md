@@ -10,7 +10,7 @@ use.
 
 **Blocked by:** 01 — Strict chrome (valibot in place).
 
-**Status:** ready-for-agent
+**Status:** done
 
 Locked shape (from the grilling):
 
@@ -26,6 +26,6 @@ const WEBHOOK_BODY_SCHEMA = v.object({ _type: v.pipe(v.string(), v.nonEmpty()) }
   const tags = tagsFor(parsed.output._type)
 ```
 
-- [ ] `WEBHOOK_BODY_SCHEMA` defined: object with `_type` as non-empty string
-- [ ] Handler uses `v.safeParse` on the body; the `!body?._type` guard and the `parseBody<{ _type: string }>` generic are gone
-- [ ] Failed parse returns 400 with the existing message; success reads `_type` from the parse output
+- [x] `WEBHOOK_BODY_SCHEMA` defined: object with `_type` as non-empty string
+- [x] Handler uses `v.safeParse` on the body; the `!body?._type` guard and the `parseBody<{ _type: string }>` generic are gone
+- [x] Failed parse returns 400 with the existing message; success reads `_type` from the parse output

@@ -9,7 +9,7 @@ form. This ticket also lays the shared foundation: the valibot dependency.
 
 **Blocked by:** None — can start immediately.
 
-**Status:** ready-for-agent
+**Status:** done
 
 Locked shape (from the grilling — the schema and the parse-then-use fetch):
 
@@ -37,8 +37,8 @@ export async function fetchChrome() {
 The layout's `openGraph` ternary survives this ticket and dies in ticket 03
 (when the composer stops returning null).
 
-- [ ] valibot installed
-- [ ] Chrome fetch parses the metadata singleton into a named variable (parse-then-use shape) and returns non-nullable title/description/ogImage — schema named `METADATA_SCHEMA`, shape as locked above
-- [ ] The fetch-level catch, all four fallback literals, and the outage rationale comment are deleted
-- [ ] Root layout and the post OG image read `metadata.title` / `metadata.description` with no `?.` or `??`
-- [ ] OG image field is required at the Studio form; typegen regenerated
+- [x] valibot installed
+- [x] Chrome fetch parses the metadata singleton into a named variable (parse-then-use shape) and returns non-nullable title/description/ogImage — schema named `METADATA_SCHEMA`, shape as locked above
+- [x] The fetch-level catch, all four fallback literals, and the outage rationale comment are deleted
+- [x] Root layout and the post OG image read `metadata.title` / `metadata.description` with no `?.` or `??`
+- [x] OG image field is required at the Studio form; typegen regenerated
