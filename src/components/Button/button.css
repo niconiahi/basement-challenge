@@ -51,7 +51,7 @@
     --button-highlight: rgb(0 0 0 / 0.3);
   }
 
-  .button.primary.light:is(:hover, :focus-visible) {
+  .button.primary.light:is(:hover) {
     --button-background: var(--color-black);
     --button-foreground: var(--color-white);
     --button-highlight: rgb(190 190 190 / 0.3);
@@ -63,7 +63,7 @@
     --button-highlight: rgb(190 190 190 / 0.3);
   }
 
-  .button.primary.dark:is(:hover, :focus-visible) {
+  .button.primary.dark:is(:hover) {
     --button-background: var(--color-white);
     --button-foreground: var(--color-black);
     --button-highlight: rgb(0 0 0 / 0.3);
@@ -74,7 +74,7 @@
     --button-foreground: var(--color-black);
   }
 
-  .button.secondary.light:is(:hover, :focus-visible) {
+  .button.secondary.light:is(:hover) {
     --button-background: var(--color-black);
     --button-foreground: var(--color-white);
   }
@@ -84,7 +84,7 @@
     --button-foreground: var(--color-black);
   }
 
-  .button.secondary.dark:is(:hover, :focus-visible) {
+  .button.secondary.dark:is(:hover) {
     --button-background: var(--color-black);
     --button-foreground: var(--color-accent);
   }
@@ -94,7 +94,7 @@
     --button-foreground: var(--color-white);
   }
 
-  .button.secondary.grey:is(:hover, :focus-visible) {
+  .button.secondary.grey:is(:hover) {
     --button-background: var(--color-white);
     --button-foreground: var(--color-grey);
   }
