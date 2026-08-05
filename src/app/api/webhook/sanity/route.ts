@@ -13,10 +13,13 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  // Third arg skips parseBody's 3s content-lake consistency wait: the only
+  // follow-up query (REFERENCING_POST_IDS_QUERY) reads references *to* the
+  // published doc, which the publish itself doesn't change.
   const { isValidSignature, body } = await parseBody<{
     _type: string
     _id: string
-  }>(request, secret)
+  }>(request, secret, false)
   if (!isValidSignature) {
     return Response.json(
       { message: "Invalid signature" },
