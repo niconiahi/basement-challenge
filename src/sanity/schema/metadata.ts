@@ -21,6 +21,7 @@ export const metadata = defineType({
       name: "ogImage",
       title: "OG image",
       type: "image",
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

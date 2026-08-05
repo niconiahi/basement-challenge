@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
+import { fetchChrome } from "@/sanity/fetch"
+import { composeImageProps } from "@/sanity/image"
 import "@/styles/app.css"
 
 const geist = localFont({
@@ -30,9 +32,35 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 })
 
-export const metadata: Metadata = {
-  title: "basement blog",
-  description: "basement blog challenge",
+// Site-wide metadata rides the CMS `metadata` singleton: title (also the
+// template for per-page titles), description, and the exported 1200×630 OG
+// frame that covers every route without its own opengraph-image file.
+export async function generateMetadata(): Promise<Metadata> {
+  const { metadata } = await fetchChrome()
+  const title = metadata.title
+  const ogImage = composeImageProps(metadata.ogImage)
+  return {
+    // ponytail: no custom-domain env var yet — Vercel's production URL,
+    // localhost otherwise; swap for a SITE_URL env when a domain lands.
+    metadataBase: new URL(
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000",
+    ),
+    title: { default: title, template: `%s — ${title}` },
+    description: metadata.description,
+    openGraph: ogImage
+      ? {
+          images: [
+            {
+              url: ogImage.src,
+              width: ogImage.width,
+              height: ogImage.height,
+            },
+          ],
+        }
+      : undefined,
+  }
 }
 
 export default function RootLayout({

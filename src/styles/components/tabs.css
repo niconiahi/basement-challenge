@@ -1,0 +1,24 @@
+/* Category filter tabs — mono label row, active black / inactive grey
+   (design-system-values.md, CategoryTabs). The drawn 390 frame overflows the
+   viewport (row clipped mid-BRANDING), so the row scrolls instead of
+   wrapping. */
+
+@layer components {
+  .tabs {
+    @apply text-mono-label;
+    display: flex;
+    gap: clamp(
+      1.5rem,
+      1.2451rem +
+      1.0458vw,
+      2.5rem
+    ); /* 24→40 */
+    overflow-x: auto;
+    white-space: nowrap;
+    color: var(--color-grey);
+  }
+
+  .tabs a[aria-current] {
+    color: var(--color-black);
+  }
+}

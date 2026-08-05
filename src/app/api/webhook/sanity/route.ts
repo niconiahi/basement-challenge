@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache"
 import type { NextRequest } from "next/server"
 import { parseBody } from "next-sanity/webhook"
+import { TAG } from "@/sanity/fetch"
 
 export async function POST(request: NextRequest) {
   const secret = process.env.SANITY_WEBHOOK_SECRET
@@ -45,13 +46,13 @@ function tagsFor(type: string): string[] {
     case "post":
     case "category":
     case "author":
-      return ["post"]
+      return [TAG.post]
     case "blog":
-      return ["chrome", "post"]
+      return [TAG.chrome, TAG.post]
     case "header":
     case "footer":
     case "metadata":
-      return ["chrome"]
+      return [TAG.chrome]
     default:
       return []
   }

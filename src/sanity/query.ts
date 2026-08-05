@@ -1,6 +1,7 @@
 import { defineQuery } from "next-sanity"
 import {
   CATEGORY_FRAGMENT,
+  CATEGORY_REFS,
   IMAGE_FRAGMENT,
   POST_CARD_FRAGMENT,
 } from "@/sanity/fragment"
@@ -40,15 +41,17 @@ export const POST_QUERY =
   date,
   excerpt,
   coverImage{${IMAGE_FRAGMENT}},
-  categories[]->${CATEGORY_FRAGMENT},
-  authors[]->{name},
+  ${CATEGORY_REFS},
+  authors[defined(@->)]->{name},
   body[]{
     ...,
     _type == "image" => {${IMAGE_FRAGMENT}},
     markDefs[]{...}
   },
-  "prev": *[_type == "post" && date < ^.date] | order(date desc)[0]{title, "slug": slug.current},
-  "next": *[_type == "post" && date > ^.date] | order(date asc)[0]{title, "slug": slug.current},
+  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]
+    | order(date desc, _id desc)[0]{title, "slug": slug.current},
+  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]
+    | order(date asc, _id asc)[0]{title, "slug": slug.current},
   "related": array::unique([
     ...*[_type == "post" && _id != ^._id
         && count(categories[@._ref in ^.^.categories[]._ref]) > 0]

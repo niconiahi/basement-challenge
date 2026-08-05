@@ -7,6 +7,11 @@ export const IMAGE_FRAGMENT =
 
 export const CATEGORY_FRAGMENT = `{title, "slug": slug.current}`
 
+// `[defined(@->)]` drops dangling references (target unpublished/deleted)
+// before dereferencing — otherwise they surface as null array elements
+// that crash every unguarded `.map` downstream.
+export const CATEGORY_REFS = `categories[defined(@->)]->${CATEGORY_FRAGMENT}`
+
 export const POST_CARD_FRAGMENT = `{
   _id,
   title,
@@ -14,5 +19,5 @@ export const POST_CARD_FRAGMENT = `{
   coverImage{${IMAGE_FRAGMENT}},
   date,
   excerpt,
-  categories[]->${CATEGORY_FRAGMENT}
+  ${CATEGORY_REFS}
 }`

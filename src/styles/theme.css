@@ -25,10 +25,10 @@
      --container scale in the width-family utilities (w, max-w, basis) */
   --spacing-gutter: clamp(
     0.75rem,
-    -3.424rem +
-    17.1242vw,
-    17.125rem
-  ); /* 12→274 */
+    0.5588rem +
+    0.7843vw,
+    1.5rem
+  ); /* 12→24; edge breathing room only — --container-content caps the width */
   --spacing-grid: clamp(
     0.75rem,
     0.4314rem +
@@ -77,12 +77,7 @@
      904 = 8, post-header row 1255 = 11) — use grid-cols-12 + gap-grid and
      col-span-*, never pixel widths; 85 is emergent, deliberately untokenized.
      See .scratch/03-pages/research/design-system-values.md */
-  --container-content: clamp(
-    22.875rem,
-    6.848rem +
-    65.7516vw,
-    85.75rem
-  ); /* 366→1372 */
+  --container-content: 85.75rem; /* 1372 cap; fills viewport minus gutters below that */
 
   /* fluid type — consumed by the text-<role> utilities in typography.css;
      not --text-* because that namespace would generate colliding utilities */

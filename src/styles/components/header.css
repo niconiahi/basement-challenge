@@ -18,6 +18,12 @@
       0.6536vw,
       3.125rem
     ); /* 40→50 */
+    /* the pill floats over each page's own surface (the index hero's black
+       field runs from y=0 behind it), so the chrome takes no flow space */
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 1;
     padding-block-start: var(--header-offset);
     padding-inline: var(--spacing-gutter);
     color: var(--color-white);
@@ -95,36 +101,14 @@
     flex-direction: column;
   }
 
-  .header .links a {
+  /* nav list links only — the CTA sibling keeps its .button geometry */
+  .header .links li a {
     display: block;
     padding: 8px 16px;
   }
 
   .header .links a[aria-current] {
     color: var(--color-accent);
-  }
-
-  .header .cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    height: 36px;
-    padding-inline: 32px;
-    border-radius: 8px;
-    color: var(--color-white);
-    /* ponytail: Main Button Dark inlined (flat black + bottom radial
-       highlight + inset hairlines); the card-system issue's .button.dark
-       absorbs this */
-    background-color: var(--color-black);
-    background-image: radial-gradient(
-      50% 100% at 50% 100%,
-      rgb(190 190 190 / 0.3),
-      transparent
-    );
-    box-shadow:
-      inset 0 1px 2px rgb(255 255 255 / 0.1),
-      inset 0 -1px 2px rgb(255 255 255 / 0.1);
   }
 
   @variant lg {

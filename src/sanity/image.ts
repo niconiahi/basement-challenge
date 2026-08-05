@@ -19,5 +19,8 @@ export function composeImageProps(
     width: dimensions.width,
     height: dimensions.height,
     blurDataURL: metadata?.lqip ?? undefined,
+    placeholder: metadata?.lqip
+      ? ("blur" as const)
+      : ("empty" as const),
   }
 }
