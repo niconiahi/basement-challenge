@@ -18,10 +18,10 @@ export const blog = defineType({
     }),
     defineField({
       name: "featured",
-      description:
-        "Spotlighted post on the index. Falls back to the newest post when unset.",
+      description: "Spotlighted post on the index.",
       type: "reference",
       to: [{ type: "post" }],
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

@@ -30,7 +30,7 @@ export type Blog = {
   _rev: string;
   heroHeading: string;
   listHeading: string;
-  featured?: PostReference;
+  featured: PostReference;
 };
 
 export type SanityImageAssetReference = {
@@ -364,7 +364,7 @@ export type BLOG_QUERY_RESULT = {
         title: string;
         slug: string;
       }>;
-    } | null;
+    };
   } | null;
   posts: Array<{
     _id: string;

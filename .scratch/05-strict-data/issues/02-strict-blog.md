@@ -9,7 +9,7 @@ variable before use — strict headings everywhere, strict featured on the index
 
 **Blocked by:** 01 — Strict chrome (valibot in place).
 
-**Status:** ready-for-agent
+**Status:** done
 
 Locked shape (from the grilling):
 
@@ -28,8 +28,8 @@ const BLOG_SCHEMA = v.object({
 // category fetch: v.parse(v.omit(BLOG_SCHEMA, ["featured"]), result.blog)
 ```
 
-- [ ] Featured post is required at the Studio form, with its description no longer advertising a fallback
-- [ ] The query keeps its coalesce to newest-post (explicit decision: belt-and-suspenders, not the design)
-- [ ] Blog and category fetches parse the singleton into a named variable (parse-then-use shape); the index schema is named `BLOG_SCHEMA` (locked naming — not `BLOG_INDEX_SCHEMA`); the category fetch parses with `v.omit(BLOG_SCHEMA, ["featured"])` — one source of truth, no second hand-written schema (locked)
-- [ ] Index and category pages read headings and featured plainly — no `blog?.`, no conditional featured render
-- [ ] Typegen regenerated; compile-time types agree with the parse
+- [x] Featured post is required at the Studio form, with its description no longer advertising a fallback
+- [x] The query keeps its coalesce to newest-post (explicit decision: belt-and-suspenders, not the design)
+- [x] Blog and category fetches parse the singleton into a named variable (parse-then-use shape); the index schema is named `BLOG_SCHEMA` (locked naming — not `BLOG_INDEX_SCHEMA`); the category fetch parses with `v.omit(BLOG_SCHEMA, ["featured"])` — one source of truth, no second hand-written schema (locked)
+- [x] Index and category pages read headings and featured plainly — no `blog?.`, no conditional featured render
+- [x] Typegen regenerated; compile-time types agree with the parse

@@ -8,7 +8,10 @@ import {
   POST_QUERY,
   SLUGS_QUERY,
 } from "@/sanity/query"
-import type { CHROME_QUERY_RESULT } from "@/sanity/type.generated"
+import type {
+  BLOG_QUERY_RESULT,
+  CHROME_QUERY_RESULT,
+} from "@/sanity/type.generated"
 
 // Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `post`, chrome
 // rides `chrome`. Detail pages carry `post` too: the guarantee is that no
@@ -24,20 +27,44 @@ export const TAG = {
   chrome: "chrome",
 } as const
 
-export function fetchBlog() {
-  return client.fetch(
+// The featured sub-shape is type-trusted (spec rule): runtime enforces only
+// non-nullness; the innards keep the generated card fragment type, parsed at
+// the post card's image composer.
+type Featured = NonNullable<
+  NonNullable<BLOG_QUERY_RESULT["blog"]>["featured"]
+>
+
+// One source of truth for both blog surfaces: the index parses the whole
+// schema, the category fetch omits `featured` (its query never selects it).
+export const BLOG_SCHEMA = v.object({
+  heroHeading: v.pipe(v.string(), v.nonEmpty()),
+  listHeading: v.pipe(v.string(), v.nonEmpty()),
+  featured: v.custom<Featured>(
+    (x) => x !== null && typeof x === "object",
+  ),
+})
+
+export async function fetchBlog() {
+  const result = await client.fetch(
     BLOG_QUERY,
     {},
     { next: { tags: [TAG.post] } },
   )
+  const blog = v.parse(BLOG_SCHEMA, result.blog)
+  return { ...result, blog }
 }
 
-export function fetchCategory(slug: string) {
-  return client.fetch(
+export async function fetchCategory(slug: string) {
+  const result = await client.fetch(
     CATEGORY_QUERY,
     { slug },
     { next: { tags: [TAG.post] } },
   )
+  const blog = v.parse(
+    v.omit(BLOG_SCHEMA, ["featured"]),
+    result.blog,
+  )
+  return { ...result, blog }
 }
 
 // The ogImage sub-shape is type-trusted: runtime enforces only non-nullness;

@@ -17,17 +17,15 @@ export default async function BlogPage() {
     <main>
       <section className="blog-hero">
         <div className="max-w-content mx-auto">
-          <h1>{blog?.heroHeading}</h1>
-          {blog?.featured && (
-            <div className="featured @container/featured">
-              <PostCard post={blog.featured} priority />
-            </div>
-          )}
+          <h1>{blog.heroHeading}</h1>
+          <div className="featured @container/featured">
+            <PostCard post={blog.featured} priority />
+          </div>
         </div>
       </section>
       <section className="blog-list">
         <div className="max-w-content mx-auto">
-          <h2>{blog?.listHeading}</h2>
+          <h2>{blog.listHeading}</h2>
           <CategoryTabs categories={categories} />
           <PostGrid posts={posts} />
         </div>
