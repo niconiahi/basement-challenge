@@ -4,14 +4,15 @@ import {
   CATEGORY_QUERY,
   CATEGORY_SLUGS_QUERY,
   CHROME_QUERY,
-  POST_ID_QUERY,
   POST_QUERY,
   SLUGS_QUERY,
 } from "@/sanity/query"
 
-// Every fetch is tagged (SYSTEM_DESIGN §5): list queries `posts`, chrome
-// queries `chrome`, detail queries `post:${_id}`. The webhook route
-// revalidates these tags on publish.
+// Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `posts`, chrome
+// rides `chrome`. Detail pages carry `posts` too — their prev/next/related
+// sections depend on the whole post set, so any post publish must refresh
+// every detail page (revalidation is lazy, so this costs one refetch per page
+// on its next visit).
 
 export function fetchBlog() {
   return client.fetch(
@@ -53,20 +54,10 @@ export function fetchCategorySlugs() {
   )
 }
 
-// The detail tag is keyed by _id (survives slug renames) but the URL only
-// carries the slug, and tags must be declared before the fetch — so resolve
-// the id first, then tag the real fetch with it. The slug→id fetch rides the
-// `posts` tag: a slug change is a post publish, which revalidates `posts`.
-export async function fetchPost(slug: string) {
-  const id = await client.fetch(
-    POST_ID_QUERY,
-    { slug },
-    { next: { tags: ["posts"] } },
-  )
-  if (!id) return null
+export function fetchPost(slug: string) {
   return client.fetch(
     POST_QUERY,
     { slug },
-    { next: { tags: [`post:${id}`] } },
+    { next: { tags: ["posts"] } },
   )
 }

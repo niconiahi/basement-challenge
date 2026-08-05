@@ -570,16 +570,6 @@ export type CHROME_QUERY_RESULT = {
 };
 
 // Source: src/sanity/query.ts
-// Variable: POST_ID_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0]._id
-export type POST_ID_QUERY_RESULT = string | null;
-
-// Source: src/sanity/query.ts
-// Variable: REFERENCING_POST_IDS_QUERY
-// Query: *[_type == "post" && references($id)]._id
-export type REFERENCING_POST_IDS_QUERY_RESULT = Array<string>;
-
-// Source: src/sanity/query.ts
 // Variable: SLUGS_QUERY
 // Query: *[_type == "post" && defined(slug.current)].slug.current
 export type SLUGS_QUERY_RESULT = Array<string>;
@@ -597,8 +587,6 @@ declare module "@sanity/client" {
     '{\n  "blog": *[_type == "blog"][0]{heroHeading, listHeading},\n  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current},\n  "posts": *[_type == "post" && $slug in categories[]->slug.current]\n    | order(date desc){\n  _id,\n  title,\n  "slug": slug.current,\n  coverImage{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  excerpt,\n  categories[]->{title, "slug": slug.current}\n},\n  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}\n}': CATEGORY_QUERY_RESULT;
     '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  date,\n  excerpt,\n  coverImage{asset->{url, metadata{dimensions, lqip}}},\n  categories[]->{title, "slug": slug.current},\n  authors[]->{name},\n  body[]{\n    ...,\n    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},\n    markDefs[]{...}\n  },\n  "prev": *[_type == "post" && date < ^.date] | order(date desc)[0]{title, "slug": slug.current},\n  "next": *[_type == "post" && date > ^.date] | order(date asc)[0]{title, "slug": slug.current},\n  "related": array::unique([\n    ...*[_type == "post" && _id != ^._id\n        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  coverImage{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  excerpt,\n  categories[]->{title, "slug": slug.current}\n},\n    ...*[_type == "post" && _id != ^._id]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  coverImage{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  excerpt,\n  categories[]->{title, "slug": slug.current}\n}\n  ])[0...3]\n}': POST_QUERY_RESULT;
     '{\n  "header": *[_type == "header"][0]{links, cta},\n  "footer": *[_type == "footer"][0]{columns, copyright, sodaLine},\n  "metadata": *[_type == "metadata"][0]{title, description, ogImage{asset->{url, metadata{dimensions, lqip}}}}\n}': CHROME_QUERY_RESULT;
-    '*[_type == "post" && slug.current == $slug][0]._id': POST_ID_QUERY_RESULT;
-    '*[_type == "post" && references($id)]._id': REFERENCING_POST_IDS_QUERY_RESULT;
     '*[_type == "post" && defined(slug.current)].slug.current': SLUGS_QUERY_RESULT;
     '*[_type == "category" && defined(slug.current)].slug.current': CATEGORY_SLUGS_QUERY_RESULT;
   }

@@ -40,21 +40,16 @@ const checks = [
     expect: ({ status }) => status === 401,
   },
   {
-    name: "post publish revalidates its tag + posts",
+    name: "post publish revalidates posts",
     run: () =>
       send({ _type: "post", _id: "abc123" }, secret),
     expect: ({ status, json }) =>
-      status === 200 &&
-      json.revalidated.includes("post:abc123") &&
-      json.revalidated.includes("posts"),
+      status === 200 && json.revalidated.includes("posts"),
   },
   {
-    name: "category publish revalidates posts (+ touched posts)",
+    name: "category publish revalidates posts",
     run: () =>
-      send(
-        { _type: "category", _id: "no-such-category" },
-        secret,
-      ),
+      send({ _type: "category", _id: "cat1" }, secret),
     expect: ({ status, json }) =>
       status === 200 && json.revalidated.includes("posts"),
   },

@@ -30,8 +30,6 @@ revisiting the decision log below.
 | `POST_QUERY` | `/post/[slug]` — full tree: body, prev/next, related |
 | `CHROME_QUERY` | `header` + `footer` + `metadata` singletons |
 | `SLUGS_QUERY`, `CATEGORY_SLUGS_QUERY` | the two `generateStaticParams` feeds |
-| `POST_ID_QUERY` | slug → `_id`, so the detail fetch can carry its `post:${_id}` tag |
-| `REFERENCING_POST_IDS_QUERY` | webhook: posts touched by a category/author publish |
 
 ## 3. Fragments (`src/sanity/fragment.ts`)
 
@@ -145,4 +143,5 @@ the caller).
 | 13 | Seed | `seed/production.ndjson`, images alongside |
 | 14 | Sanity file additions (2026-08-04, revisited during 02-content) | `schema/link.ts` for the shared `{label, href}` object; `sanity.config.ts` + `sanity.cli.ts` at root, tool-forced like `route.ts` |
 | 15 | Query-layer spellings (2026-08-04, revisited during 02-content) | `BLOG_QUERY_RESULT` — TypeGen's casing, confirmed preferred (`BLOG_QUERYResult` superseded); fragments flatten slugs to `"slug": slug.current` — the §3 field lists (`{title, slug}`) name fields, not literal projections |
-| 16 | Fetch layer (2026-08-04, added during 02-content issue 04) | `src/sanity/fetch.ts` with `fetch<Surface>` functions (`fetchBlog`, `fetchCategory`, `fetchPost`, `fetchChrome`, `fetchSlugs`, `fetchCategorySlugs`); tag-carrying queries `POST_ID_QUERY` + `REFERENCING_POST_IDS_QUERY` |
+| 16 | Fetch layer (2026-08-04, added during 02-content issue 04) | `src/sanity/fetch.ts` with `fetch<Surface>` functions (`fetchBlog`, `fetchCategory`, `fetchPost`, `fetchChrome`, `fetchSlugs`, `fetchCategorySlugs`) |
+| 17 | Cache tags (2026-08-04, revised during 02-content issue 04) | per-post `post:${_id}` tags dropped — detail pages embed prev/next/related from the whole post set, so all post surfaces share the `posts` tag; `POST_ID_QUERY` + `REFERENCING_POST_IDS_QUERY` deleted with them |

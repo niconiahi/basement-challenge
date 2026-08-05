@@ -60,3 +60,18 @@ request is rejected.
 - Remaining for launch spec: create the webhook in sanity.io/manage (projection
   `{_type, _id}`, secret `SANITY_WEBHOOK_SECRET`) pointing at the deployed
   `/api/webhook/sanity`, then rerun `scripts/check-webhook.mjs <deploy-url>`.
+
+2026-08-04 (later) — Tag design revised after review. The review found that
+per-post `post:${_id}` tags leave sibling detail pages stale: prev/next/related
+are computed from the whole post set, so publishing post B never refreshed post
+A's neighbors/related. Surgical alternatives (chronological neighbors +
+category-sharers + newest-backfill consumers) converge on "all posts" in
+practice, so the decision (user, in-session) is one shared `posts` tag for all
+post surfaces including detail pages — always fresh everywhere, and revalidation
+being lazy makes the cost one small refetch per page on its next visit. This
+made the whole `_id` machinery dead weight, so it was deleted: `POST_ID_QUERY`,
+the slug→id double fetch in `fetchPost` (detail pages now cost one round-trip,
+not two), `REFERENCING_POST_IDS_QUERY`, and the webhook's touched-posts fetch
+(the handler is now query-free). SYSTEM_DESIGN §5 + deep-dive row 7 and NAMING
+§2/§8 + decision row 17 updated. Webhook projection only needs `{_type}` now,
+though `{_type, _id}` stays fine.

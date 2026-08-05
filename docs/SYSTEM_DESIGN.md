@@ -99,12 +99,16 @@ Editor publishes in Studio (/studio)
 ```
 
 - Pages are statically generated. Fetches are tagged:
-  - detail queries: `post:${_id}` (immutable id — survives slug renames)
-  - list queries: `posts`
+  - post content (lists **and** detail pages): `posts` — detail pages embed
+    prev/next/related computed from the whole post set, so per-post surgical tags
+    can't keep them fresh; one shared tag keeps every surface correct, and
+    revalidation is lazy (one refetch per page on its next visit), so busting all
+    posts costs ~nothing at blog scale (decided 2026-08-04, superseding the earlier
+    `post:${_id}` per-detail tag)
   - chrome queries: `chrome`
-- The webhook handler maps the changed document to tags: a post publish revalidates its
-  `post:${_id}` tag and `posts` (the index shows titles/excerpts); singleton publishes
-  revalidate `chrome`.
+- The webhook handler maps the changed document to tags: post/category/author
+  publishes revalidate `posts`; the blog singleton revalidates `chrome` + `posts`
+  (it carries the featured pick); the other singletons revalidate `chrome`.
 - Fallback if webhook wiring fights us: time-based ISR (`revalidate: 60`). Pure SSG
   (rebuild-to-update) rejected — it makes the CMS feel fake.
 - **Seed content**: a checked-in seed (ndjson + `sanity dataset import`, images exported
@@ -153,7 +157,7 @@ Input material: `research/basement_animation_library.md`.
 | 4 | Root route | `/` → `/blog` permanent redirect |
 | 5 | Freshness | SSG + webhook → on-demand revalidation |
 | 6 | Preview | published-only; draft preview out of scope |
-| 7 | Cache identity | tags keyed by `_id`; slug is URL-only |
+| 7 | Cache identity | ~~tags keyed by `_id`~~ revised 2026-08-04: one shared `posts` tag for all post surfaces (detail pages depend on the whole post set via prev/next/related); slug stays URL-only |
 | 8 | Post model | multi-category, optional cover, excerpt, PT body (p/h2/image/bullet-list/link/attributed-quote) |
 | 9 | Authors | `author` documents, `authors[]` refs (extensible shape) |
 | 10 | Related posts | computed by shared category, back-filled, always 3 |
