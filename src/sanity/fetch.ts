@@ -8,8 +8,8 @@ import {
   SLUGS_QUERY,
 } from "@/sanity/query"
 
-// Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `posts`, chrome
-// rides `chrome`. Detail pages carry `posts` too: the guarantee is that no
+// Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `post`, chrome
+// rides `chrome`. Detail pages carry `post` too: the guarantee is that no
 // grid card or prev/next/related link can ever point at a nonexistent post —
 // any publish/unpublish/delete refreshes every surface that could dangle
 // (revalidation is lazy, so this costs one refetch per page on its next
@@ -19,7 +19,7 @@ export function fetchBlog() {
   return client.fetch(
     BLOG_QUERY,
     {},
-    { next: { tags: ["posts"] } },
+    { next: { tags: ["post"] } },
   )
 }
 
@@ -27,7 +27,7 @@ export function fetchCategory(slug: string) {
   return client.fetch(
     CATEGORY_QUERY,
     { slug },
-    { next: { tags: ["posts"] } },
+    { next: { tags: ["post"] } },
   )
 }
 
@@ -43,7 +43,7 @@ export function fetchSlugs() {
   return client.fetch(
     SLUGS_QUERY,
     {},
-    { next: { tags: ["posts"] } },
+    { next: { tags: ["post"] } },
   )
 }
 
@@ -51,7 +51,7 @@ export function fetchCategorySlugs() {
   return client.fetch(
     CATEGORY_SLUGS_QUERY,
     {},
-    { next: { tags: ["posts"] } },
+    { next: { tags: ["post"] } },
   )
 }
 
@@ -59,6 +59,6 @@ export function fetchPost(slug: string) {
   return client.fetch(
     POST_QUERY,
     { slug },
-    { next: { tags: ["posts"] } },
+    { next: { tags: ["post"] } },
   )
 }

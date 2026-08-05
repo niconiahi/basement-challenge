@@ -99,7 +99,7 @@ Editor publishes in Studio (/studio)
 ```
 
 - Pages are statically generated. Fetches are tagged:
-  - post content (lists **and** detail pages): `posts` — the safety guarantee: no
+  - post content (lists **and** detail pages): `post` (singular, per NAMING) — the safety guarantee: no
     surface can ever link to a nonexistent post. Grids, prev/next and related are
     all computed from the whole post set, so any publish/unpublish/delete refreshes
     every place a card or link could dangle; per-post surgical tags can't give that
@@ -108,7 +108,7 @@ Editor publishes in Studio (/studio)
     the earlier `post:${_id}` per-detail tag)
   - chrome queries: `chrome`
 - The webhook handler maps the changed document to tags: post/category/author
-  publishes revalidate `posts`; the blog singleton revalidates `chrome` + `posts`
+  publishes revalidate `post`; the blog singleton revalidates `chrome` + `post`
   (it carries the featured pick); the other singletons revalidate `chrome`.
 - Fallback if webhook wiring fights us: time-based ISR (`revalidate: 60`). Pure SSG
   (rebuild-to-update) rejected — it makes the CMS feel fake.
@@ -158,7 +158,7 @@ Input material: `research/basement_animation_library.md`.
 | 4 | Root route | `/` → `/blog` permanent redirect |
 | 5 | Freshness | SSG + webhook → on-demand revalidation |
 | 6 | Preview | published-only; draft preview out of scope |
-| 7 | Cache identity | ~~tags keyed by `_id`~~ revised 2026-08-04: one shared `posts` tag for all post surfaces — guarantees no grid card or prev/next/related link ever points at a nonexistent post; slug stays URL-only |
+| 7 | Cache identity | ~~tags keyed by `_id`~~ revised 2026-08-04: one shared `post` tag for all post surfaces — guarantees no grid card or prev/next/related link ever points at a nonexistent post; slug stays URL-only |
 | 8 | Post model | multi-category, optional cover, excerpt, PT body (p/h2/image/bullet-list/link/attributed-quote) |
 | 9 | Authors | `author` documents, `authors[]` refs (extensible shape) |
 | 10 | Related posts | computed by shared category, back-filled, always 3 |

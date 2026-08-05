@@ -40,18 +40,18 @@ const checks = [
     expect: ({ status }) => status === 401,
   },
   {
-    name: "post publish revalidates posts",
+    name: "post publish revalidates post",
     run: () =>
       send({ _type: "post", _id: "abc123" }, secret),
     expect: ({ status, json }) =>
-      status === 200 && json.revalidated.includes("posts"),
+      status === 200 && json.revalidated.includes("post"),
   },
   {
-    name: "category publish revalidates posts",
+    name: "category publish revalidates post",
     run: () =>
       send({ _type: "category", _id: "cat1" }, secret),
     expect: ({ status, json }) =>
-      status === 200 && json.revalidated.includes("posts"),
+      status === 200 && json.revalidated.includes("post"),
   },
   {
     name: "singleton publish revalidates chrome",
