@@ -19,20 +19,15 @@
       3.125rem
     ); /* 40→50 */
     /* the pill floats over each page's own surface (the index hero's black
-       field runs from y=0 behind it), so the chrome takes no flow space */
+       field runs from y=0 behind it), so the chrome takes no flow space.
+       inset gutters + margin auto center it under container-content */
     position: absolute;
-    inset-inline: 0;
-    top: 0;
-    z-index: 1;
-    padding-block-start: var(--header-offset);
-    padding-inline: var(--spacing-gutter);
-    color: var(--color-white);
-  }
-
-  .header nav {
+    top: var(--header-offset);
+    inset-inline: var(--spacing-gutter);
+    margin-inline: auto;
     max-width: var(--container-content);
     height: var(--header-height);
-    margin-inline: auto;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -44,6 +39,7 @@
       rgb(153 153 153 / 0.25),
       rgb(74 74 74 / 0.25)
     );
+    color: var(--color-white);
   }
 
   /* the drawn 123×46 logo frame: wordmark 107 wide, centered, overflowing
@@ -73,8 +69,14 @@
     height: auto;
   }
 
-  /* mobile: the links wrapper is a popover panel below the pill */
-  .header .links {
+  .header .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* mobile: the nav is a popover panel dropped below the pill */
+  .header nav {
     position: fixed;
     top: calc(
       var(--header-offset) +
@@ -89,44 +91,46 @@
     border-radius: 10px;
     background: var(--color-grey-dark);
     color: var(--color-white);
-    flex-direction: column;
   }
 
-  .header .links:popover-open {
-    display: flex;
-  }
-
-  .header .links ul {
+  /* setting display on the element itself would beat the UA
+     :not(:popover-open){display:none} and pin it open — scope it to open */
+  .header nav:popover-open {
     display: flex;
     flex-direction: column;
   }
 
-  /* nav list links only — the CTA sibling keeps its .button geometry */
-  .header .links li a {
+  .header nav ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header nav li a {
     display: block;
     padding: 8px 16px;
   }
 
-  .header .links a[aria-current] {
+  .header nav a[aria-current] {
     color: var(--color-accent);
   }
 
   @variant lg {
-    .header nav {
+    .header {
       padding-inline: 16px 8px;
     }
 
-    .header .menu {
+    /* actions holds only the hamburger, gone at lg */
+    .header .actions {
       display: none;
     }
 
-    /* the wrapper dissolves: logo / link row / CTA are the pill's three
-       justify-between children, exactly as drawn */
-    .header .links {
+    /* the nav dissolves so its <ul> and CTA become the pill's middle and
+       right justify-between children, after the logo, exactly as drawn */
+    .header nav {
       display: contents;
     }
 
-    .header .links ul {
+    .header nav ul {
       flex-direction: row;
       align-items: center;
       gap: 8px;
