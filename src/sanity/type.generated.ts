@@ -160,7 +160,7 @@ export type Post = {
   _rev: string;
   title: string;
   slug: Slug;
-  coverImage?: {
+  coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -357,7 +357,7 @@ export type BLOG_QUERY_RESULT = {
             lqip: string | null;
           } | null;
         } | null;
-      } | null;
+      };
       date: string;
       excerpt: string;
       categories: Array<{
@@ -378,7 +378,7 @@ export type BLOG_QUERY_RESULT = {
           lqip: string | null;
         } | null;
       } | null;
-    } | null;
+    };
     date: string;
     excerpt: string;
     categories: Array<{
@@ -416,7 +416,7 @@ export type CATEGORY_QUERY_RESULT = {
           lqip: string | null;
         } | null;
       } | null;
-    } | null;
+    };
     date: string;
     excerpt: string;
     categories: Array<{
@@ -447,7 +447,7 @@ export type POST_QUERY_RESULT = {
         lqip: string | null;
       } | null;
     } | null;
-  } | null;
+  };
   categories: Array<{
     title: string;
     slug: string;
@@ -518,7 +518,7 @@ export type POST_QUERY_RESULT = {
           lqip: string | null;
         } | null;
       } | null;
-    } | null;
+    };
     date: string;
     excerpt: string;
     categories: Array<{

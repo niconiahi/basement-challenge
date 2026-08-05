@@ -19,15 +19,13 @@ export function PostCard({
   const cover = composeImageProps(post.coverImage)
   return (
     <Link href={`/post/${post.slug}`} className="post-card">
-      {cover && (
-        <Image
-          {...cover}
-          alt=""
-          className="cover"
-          priority={priority}
-          sizes="(min-width: 1024px) 483px, 100vw"
-        />
-      )}
+      <Image
+        {...cover}
+        alt=""
+        className="cover"
+        priority={priority}
+        sizes="(min-width: 1024px) 483px, 100vw"
+      />
       <div className="body">
         <div className="content">
           <time dateTime={post.date} className="text-label">

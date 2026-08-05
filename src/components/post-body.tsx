@@ -58,7 +58,6 @@ const components: PortableTextComponents = {
       >
     }) => {
       const image = composeImageProps(value)
-      if (!image) return null
       return (
         <Image
           {...image}

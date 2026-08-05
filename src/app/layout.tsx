@@ -49,17 +49,15 @@ export async function generateMetadata(): Promise<Metadata> {
     ),
     title: { default: title, template: `%s — ${title}` },
     description: metadata.description,
-    openGraph: ogImage
-      ? {
-          images: [
-            {
-              url: ogImage.src,
-              width: ogImage.width,
-              height: ogImage.height,
-            },
-          ],
-        }
-      : undefined,
+    openGraph: {
+      images: [
+        {
+          url: ogImage.src,
+          width: ogImage.width,
+          height: ogImage.height,
+        },
+      ],
+    },
   }
 }
 

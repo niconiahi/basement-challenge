@@ -23,8 +23,7 @@ export const post = defineType({
     defineField({
       name: "coverImage",
       type: "image",
-      description:
-        "Optional — cards without a cover degrade gracefully.",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "date",
@@ -94,7 +93,10 @@ export const post = defineType({
             ],
           },
         }),
-        defineArrayMember({ type: "image" }),
+        defineArrayMember({
+          type: "image",
+          validation: (rule) => rule.required(),
+        }),
         defineArrayMember({
           name: "quote",
           title: "Attributed quote",

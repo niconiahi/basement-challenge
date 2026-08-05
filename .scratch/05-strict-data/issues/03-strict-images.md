@@ -12,7 +12,7 @@ a computed lqip, so `placeholder` is always `"blur"` and no `??` survives.
 
 **Blocked by:** 01 — Strict chrome (valibot in place).
 
-**Status:** ready-for-agent
+**Status:** done
 
 Locked shape (from the grilling — schema replaces the structural param type):
 
@@ -43,7 +43,7 @@ If the generated caller types (nullable asset fields) don't assign to
 `v.InferInput<typeof IMAGE_SCHEMA>`, widen the parameter to `unknown` — the
 parse is the contract; never cast at call sites.
 
-- [ ] Cover image and body image blocks are required with asset validation at the Studio form; the "degrades gracefully" description is gone
-- [ ] The image-props composer parses strictly and returns non-nullable props; the structural parameter type is replaced by the Valibot schema
-- [ ] Card, body, and layout callers render images unconditionally — no null guards remain
-- [ ] Typegen regenerated
+- [x] Cover image and body image blocks are required with asset validation at the Studio form; the "degrades gracefully" description is gone
+- [x] The image-props composer parses strictly and returns non-nullable props; the structural parameter type is replaced by the Valibot schema
+- [x] Card, body, and layout callers render images unconditionally — no null guards remain
+- [x] Typegen regenerated

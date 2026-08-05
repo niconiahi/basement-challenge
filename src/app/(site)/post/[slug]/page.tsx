@@ -67,16 +67,14 @@ export default async function PostPage({
             </div>
           </div>
         </header>
-        {cover && (
-          <Image
-            {...cover}
-            alt=""
-            className="hero"
-            priority
-            // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
-            sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
-          />
-        )}
+        <Image
+          {...cover}
+          alt=""
+          className="hero"
+          priority
+          // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
+          sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
+        />
         {post.body && <PostBody value={post.body} />}
         <PrevNextLink prev={post.prev} next={post.next} />
         <RelatedPosts posts={post.related} />
