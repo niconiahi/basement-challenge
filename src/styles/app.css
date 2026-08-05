@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./typography.css";
-/* per-component stylesheets get imported here as they are built:
-   @import "./components/<name>.css"; */
 @import "./components/header.css";
 @import "./components/footer.css";
 @import "./components/button.css";
@@ -14,13 +12,11 @@
 @import "./components/post.css";
 
 @layer base {
-  /* the design has no #ffffff anywhere — keep the canvas basement white */
   body {
     background-color: var(--color-white);
     color: var(--color-black);
   }
 
-  /* visible focus on every surface, light or dark */
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;

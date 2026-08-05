@@ -1,21 +1,13 @@
-/* Design primitives — values extracted from Figma, see
-   .scratch/01-foundation/research/typekit-colors.md (colors) and
-   layout-measurements.md (space scale). Fluid values are Utopia clamp()
-   between 390 and 1920 viewports, rem in the slope (WCAG 1.4.4). */
-
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  /* feeds --default-font-feature-settings: every proportional glyph gets
-     Geist's ss01/ss03 alternates via preflight; the mono utility resets it */
   --font-sans--font-feature-settings: "ss01" 1, "ss03" 1;
 }
 
 @theme {
-  /* the file carries exactly six colors — wipe the Tailwind palette */
   --color-*: initial;
   --color-black: #000000;
-  --color-white: #e6e6e6; /* basement white — never #ffffff */
+  --color-white: #e6e6e6;
   --color-grey-dark: #2e2e2e;
   --color-grey: #666666;
   --color-grey-light: #c4c4c4;
