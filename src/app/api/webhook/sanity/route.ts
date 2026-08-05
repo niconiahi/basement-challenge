@@ -37,8 +37,8 @@ export async function POST(request: NextRequest) {
 }
 
 // The document → tags mapping (SYSTEM_DESIGN §5): post/category/author
-// publishes bust all post surfaces (detail pages embed prev/next/related, so
-// they depend on the whole post set); the blog singleton busts chrome plus
+// publishes bust all post surfaces, so no grid card or prev/next/related link
+// ever points at a nonexistent post; the blog singleton busts chrome plus
 // posts (it carries the featured pick); the other singletons are chrome only.
 function tagsFor(type: string): string[] {
   switch (type) {

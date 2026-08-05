@@ -9,10 +9,11 @@ import {
 } from "@/sanity/query"
 
 // Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `posts`, chrome
-// rides `chrome`. Detail pages carry `posts` too — their prev/next/related
-// sections depend on the whole post set, so any post publish must refresh
-// every detail page (revalidation is lazy, so this costs one refetch per page
-// on its next visit).
+// rides `chrome`. Detail pages carry `posts` too: the guarantee is that no
+// grid card or prev/next/related link can ever point at a nonexistent post —
+// any publish/unpublish/delete refreshes every surface that could dangle
+// (revalidation is lazy, so this costs one refetch per page on its next
+// visit).
 
 export function fetchBlog() {
   return client.fetch(
