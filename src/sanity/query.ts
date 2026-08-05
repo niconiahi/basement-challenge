@@ -64,6 +64,18 @@ export const CHROME_QUERY = defineQuery(`{
   "metadata": *[_type == "metadata"][0]{title, description, ogImage{${IMAGE_FRAGMENT}}}
 }`)
 
+// Resolves the URL's slug to the post's _id so the detail fetch can carry the
+// `post:${_id}` cache tag (NAMING: _id is cache identity, slug is URL-only).
+export const POST_ID_QUERY = defineQuery(
+  `*[_type == "post" && slug.current == $slug][0]._id`,
+)
+
+// The posts a category/author publish touches — the webhook revalidates each
+// one's `post:${_id}` tag.
+export const REFERENCING_POST_IDS_QUERY = defineQuery(
+  `*[_type == "post" && references($id)]._id`,
+)
+
 export const SLUGS_QUERY = defineQuery(
   `*[_type == "post" && defined(slug.current)].slug.current`,
 )
