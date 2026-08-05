@@ -1,7 +1,14 @@
 import { revalidateTag } from "next/cache"
 import type { NextRequest } from "next/server"
 import { parseBody } from "next-sanity/webhook"
+import * as v from "valibot"
 import { TAG } from "@/sanity/fetch"
+
+// The webhook is a trust boundary with external callers, so the body is
+// safeParsed (400 on failure), not the throwing parse the singletons use.
+const WEBHOOK_BODY_SCHEMA = v.object({
+  _type: v.pipe(v.string(), v.nonEmpty()),
+})
 
 export async function POST(request: NextRequest) {
   const secret = process.env.SANITY_WEBHOOK_SECRET
@@ -14,23 +21,26 @@ export async function POST(request: NextRequest) {
 
   // Third arg skips parseBody's 3s content-lake consistency wait — the handler
   // runs no queries, so there is nothing to wait for.
-  const { isValidSignature, body } = await parseBody<{
-    _type: string
-  }>(request, secret, false)
+  const { isValidSignature, body } = await parseBody(
+    request,
+    secret,
+    false,
+  )
   if (!isValidSignature) {
     return Response.json(
       { message: "Invalid signature" },
       { status: 401 },
     )
   }
-  if (!body?._type) {
+  const parsed = v.safeParse(WEBHOOK_BODY_SCHEMA, body)
+  if (!parsed.success) {
     return Response.json(
       { message: "Missing _type" },
       { status: 400 },
     )
   }
 
-  const tags = tagsFor(body._type)
+  const tags = tagsFor(parsed.output._type)
   for (const tag of tags) {
     revalidateTag(tag, { expire: 0 })
   }
