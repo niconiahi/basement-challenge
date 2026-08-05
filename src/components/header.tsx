@@ -48,7 +48,7 @@ export function Header({
         {header.cta && (
           <Link
             href={header.cta.href}
-            className="button dark"
+            className="button primary dark"
           >
             {header.cta.label}
           </Link>

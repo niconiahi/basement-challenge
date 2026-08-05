@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { PostCard } from "@/components/post-card"
+import { PostCard } from "@/components/PostCard"
 import type { PostPreview } from "@/sanity/query"
 
 const PAGE_SIZE = 6
@@ -20,14 +20,24 @@ export function PostGrid({
       <ul>
         {posts.slice(0, visible).map((post) => (
           <li key={post._id}>
-            <PostCard post={post} />
+            <PostCard.Root post={post}>
+              <PostCard.Cover />
+              <PostCard.Body>
+                <PostCard.Date />
+                <PostCard.Title />
+                <PostCard.Categories />
+                <PostCard.Action className="button secondary light">
+                  Read more
+                </PostCard.Action>
+              </PostCard.Body>
+            </PostCard.Root>
           </li>
         ))}
       </ul>
       {visible < posts.length && (
         <button
           type="button"
-          className="button dark"
+          className="button primary dark"
           onClick={() =>
             setVisible((count) => count + PAGE_SIZE)
           }

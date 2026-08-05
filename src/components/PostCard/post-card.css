@@ -1,14 +1,10 @@
-/* One card for both placements (spec: a single container query distinguishes
-   featured from grid). The featured slot is a named container
-   (`@container/featured` utility on the wrapper); inside it the card flips to
-   the dark colorway, reveals the excerpt, and swaps the CTA — and past 512px
-   of slot width it takes the drawn desktop row form. Grid cards live in an
-   unnamed context, so the `featured` queries are simply false there. Values
-   from design-system-values.md (PostCard sections + the mobile-card
-   gap-fill): padding/cover→text gap 16→24 (--spacing-card), text block gap
-   8→16, cover 110→136 (drawn 137, 4px-snapped), radius 16, cover radius 6;
-   row form: padding 8 (left 16), gap 48, image h-360 flexing, column w-325.
-   Colorway strays are locked in that doc's resolutions. */
+/* One card for both placements. Featured is a named container
+   (`@container/featured` on the wrapper); inside it the card flips to the dark
+   colorway and, past 512px of slot width, takes the drawn desktop row form.
+   Grid cards live in an unnamed context, so the featured queries are false.
+   Placement no longer drives the CTA — the caller composes Summary presence and
+   the Action colorway class (see post-card.tsx). Values from
+   design-system-values.md (PostCard sections + the mobile-card gap-fill). */
 
 @layer components {
   .post-card {
@@ -48,15 +44,13 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .post-card .content {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
     gap: var(--card-text-gap);
+  }
+
+  /* text clusters at the top; the Action sinks to the bottom of the card */
+  .post-card .action {
+    margin-top: auto;
   }
 
   .post-card time {
@@ -76,28 +70,10 @@
   }
 
   .post-card .excerpt {
-    display: none;
     color: var(--color-grey-light);
   }
 
-  /* the CTA renders both labels; placement shows exactly one */
-  .post-card .cta span:last-child {
-    display: none;
-  }
-
-  /* the CTA carries no colorway class — placement owns its tokens here,
-     so there is no specificity tie with button.css to win by import order */
-  .post-card .cta {
-    --button-background: var(--color-white);
-    --button-foreground: var(--color-black);
-  }
-
-  .post-card .cta:is(:hover, :focus-visible) {
-    --button-background: var(--color-black);
-    --button-foreground: var(--color-white);
-  }
-
-  /* featured placement, any width: dark colorway + excerpt + orange CTA */
+  /* featured placement, any width: dark colorway */
   @container featured (min-width: 0) {
     .post-card {
       --card-background: rgb(
@@ -110,28 +86,6 @@
 
     .post-card h3 {
       @apply text-heading;
-    }
-
-    .post-card .excerpt {
-      display: block;
-    }
-
-    .post-card .cta span:first-child {
-      display: none;
-    }
-
-    .post-card .cta span:last-child {
-      display: inline;
-    }
-
-    .post-card .cta {
-      --button-background: var(--color-accent);
-      --button-foreground: var(--color-black);
-    }
-
-    .post-card .cta:is(:hover, :focus-visible) {
-      --button-background: var(--color-black);
-      --button-foreground: var(--color-accent);
     }
   }
 
@@ -158,6 +112,11 @@
       width: 325px;
       justify-content: center;
       gap: 24px;
+    }
+
+    /* row form centers the whole group, so the Action rejoins the flow */
+    .post-card .action {
+      margin-top: 0;
     }
 
     /* a cover-less featured post: let the text column take the row */

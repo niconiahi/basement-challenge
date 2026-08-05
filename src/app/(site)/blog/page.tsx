@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { CategoryTabs } from "@/components/category-tabs"
-import { PostCard } from "@/components/post-card"
+import { PostCard } from "@/components/PostCard"
 import { PostGrid } from "@/components/post-grid"
 import { orderByCover } from "@/lib/order-posts"
 import { fetchBlog } from "@/sanity/fetch"
@@ -20,7 +20,18 @@ export default async function BlogPage() {
         <div className="max-w-content mx-auto">
           <h1>{blog.heroHeading}</h1>
           <div className="featured @container/featured">
-            <PostCard post={blog.featured} />
+            <PostCard.Root post={blog.featured}>
+              <PostCard.Cover />
+              <PostCard.Body>
+                <PostCard.Date />
+                <PostCard.Title />
+                <PostCard.Categories />
+                <PostCard.Summary />
+                <PostCard.Action className="button secondary dark">
+                  Read full blog post
+                </PostCard.Action>
+              </PostCard.Body>
+            </PostCard.Root>
           </div>
         </div>
       </section>

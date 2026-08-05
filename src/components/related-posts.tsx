@@ -1,4 +1,4 @@
-import { PostCard } from "@/components/post-card"
+import { PostCard } from "@/components/PostCard"
 import type { PostPreview } from "@/sanity/query"
 
 // The 3 GROQ-computed posts as cards. .post-grid is pure CSS — reused without
@@ -17,7 +17,17 @@ export function RelatedPosts({
         <ul>
           {posts.map((post) => (
             <li key={post._id}>
-              <PostCard post={post} />
+              <PostCard.Root post={post}>
+                <PostCard.Cover />
+                <PostCard.Body>
+                  <PostCard.Date />
+                  <PostCard.Title />
+                  <PostCard.Categories />
+                  <PostCard.Action className="button secondary light">
+                    Read more
+                  </PostCard.Action>
+                </PostCard.Body>
+              </PostCard.Root>
             </li>
           ))}
         </ul>

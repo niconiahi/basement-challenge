@@ -39,7 +39,9 @@ export default async function PostPage({
   const { slug } = await params
   const post = await fetchPost(slug)
   if (!post) notFound()
-  const cover = post.cover ? composeImageProps(post.cover) : null
+  const cover = post.cover
+    ? composeImageProps(post.cover)
+    : null
   return (
     <main className="post">
       <div className="max-w-content mx-auto">
