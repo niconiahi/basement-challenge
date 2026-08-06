@@ -12,12 +12,8 @@ const PAGE_SIZE = 6
 // in this component's post-grid.css) — no layout component class.
 export function PostGrid({
   posts,
-  featuredSlug,
 }: {
   posts: PostPreview[]
-  // the featured card above owns the morph for this post; its grid twin opts
-  // out so the two don't collide on the same view-transition-name
-  featuredSlug: string
 }) {
   const [visible, setVisible] = useState(PAGE_SIZE)
   return (
@@ -25,10 +21,7 @@ export function PostGrid({
       <ul>
         {posts.slice(0, visible).map((post) => (
           <li key={post._id}>
-            <PostCard.Root
-              post={post}
-              morph={post.slug !== featuredSlug}
-            >
+            <PostCard.Root post={post}>
               <PostCard.Cover />
               <PostCard.Body>
                 <PostCard.Date />

@@ -35,7 +35,8 @@ export const metadata: Metadata = {
 }
 
 // The index: one BLOG_QUERY fetch; the featured card (editor pick, falling
-// back to newest in the query) also stays in the grid below.
+// back to newest in the query) is pulled out of the grid below so the post
+// isn't shown twice — one card, one clean shared-element morph into /post.
 export default async function BlogPage() {
   const { blog, posts, categories } = await fetchBlog()
   preloadFeaturedHero(blog.featured.cover)
@@ -64,9 +65,12 @@ export default async function BlogPage() {
       <section className="blog-list" data-invert-surface>
         <h2 className="text-display">{blog.listHeading}</h2>
         <BlogList
-          posts={orderByCover(posts)}
+          posts={orderByCover(
+            posts.filter(
+              (post) => post.slug !== blog.featured.slug,
+            ),
+          )}
           categories={categories}
-          featuredSlug={blog.featured.slug}
         />
       </section>
     </main>
