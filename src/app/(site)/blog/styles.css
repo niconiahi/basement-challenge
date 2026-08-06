@@ -61,6 +61,19 @@
     /* ponytail: the omitted Figma grain darkens the glow ~13% on average —
        approximate with flat opacity so the arc matches the frame's render */
     opacity: 0.85;
+    animation: blog-hero-drift 4s ease-in-out infinite;
+  }
+
+  @keyframes blog-hero-drift {
+    50% {
+      rotate: 2deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-hero::before {
+      animation: none;
+    }
   }
 
   /* type role (text-display) applied on the <h1> in the page JSX */
