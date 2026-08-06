@@ -5,7 +5,11 @@ import "./back-link.css"
 // icon (icon-inventory.md).
 export function BackLink() {
   return (
-    <Link href="/blog" className="back text-mono-label">
+    <Link
+      href="/blog"
+      scroll={false}
+      className="back text-mono-label"
+    >
       ← Go back
     </Link>
   )
