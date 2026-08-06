@@ -101,8 +101,8 @@ function Categories({ post }: PartProps) {
 }
 
 function Summary({ post }: PartProps) {
-  if (!post?.excerpt) return null
-  return <p className="excerpt text-body">{post.excerpt}</p>
+  if (!post?.summary) return null
+  return <p className="summary text-body">{post.summary}</p>
 }
 
 // The card is a link, so the Action is a decorative span (no nested

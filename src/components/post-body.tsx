@@ -93,3 +93,18 @@ export function PostBody({
     </div>
   )
 }
+
+// The opening paragraph lives in the header's right column (below the
+// summary), not the article body — the drawn header (node 9:710). It's still
+// body[0], so it reuses the same PT component map (links, etc.).
+export function PostIntro({
+  value,
+}: {
+  value: PostBodyValue
+}) {
+  return (
+    <div className="intro">
+      <PortableText value={value} components={components} />
+    </div>
+  )
+}

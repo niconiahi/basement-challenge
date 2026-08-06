@@ -1,0 +1,82 @@
+/* The post's introduction section: title + lede + meta. Sits full-width on
+   the .post-content grid (post.css) and inherits its 12 columns via subgrid.
+   Imported from app.css (with the rest of the component styles). */
+
+@layer components {
+  /* mobile: one column, title → lede → meta (the drawn reorder — meta BELOW
+     the intro). Desktop: the 12-col row — title left, the 5-col lede in
+     cols 7–12 (column 12 left empty), meta aligned under the lede below. */
+  .post-header {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  /* the right column: summary (24px) over the opening paragraph (16px),
+     drawn gap 24 (node 9:710) */
+  .post-header .lede {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* drawn 24 */
+    margin-block-start: 6.25rem; /* drawn mobile 101, snapped 100 */
+  }
+
+  .post-header .lede .summary {
+    text-wrap: pretty;
+  }
+
+  .post .intro p {
+    @apply text-body;
+    text-wrap: pretty;
+  }
+
+  .post .intro a {
+    text-decoration: underline;
+  }
+
+  .post-header .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-grid);
+    margin-block-start: var(--spacing-fluid-lg); /* 48→80 */
+  }
+
+  .post-header .meta .byline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .post-header .meta .dot {
+    inline-size: 4px;
+    block-size: 4px;
+    background-color: var(--post-muted);
+  }
+
+  .post-header .meta .categories {
+    display: flex;
+    gap: 4px;
+  }
+
+  @variant desktop {
+    /* reuse the parent .post-content 12-col grid instead of redefining it —
+       one column system, the children align to the same lines */
+    .post-header {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .post-header h1 {
+      grid-column: 1 / 4;
+    }
+
+    .post-header .lede {
+      grid-column: 7 / 12;
+      margin-block-start: 0;
+    }
+
+    .post-header .meta {
+      grid-column: 7 / 13;
+    }
+  }
+}

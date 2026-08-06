@@ -6,6 +6,7 @@
 @layer components {
   .chip {
     @apply text-label;
+    --chip-foreground: var(--color-grey-light);
     display: inline-flex;
     align-items: center;
     padding-inline: 2px;
@@ -13,6 +14,6 @@
       --chip-background,
       var(--color-white)
     );
-    color: var(--color-grey-light);
+    color: var(--chip-foreground);
   }
 }

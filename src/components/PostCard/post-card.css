@@ -13,6 +13,7 @@
     ); /* Figma literal, not a token */
     --card-date: var(--color-grey);
     --card-title: var(--color-black);
+    --card-summary: var(--color-grey-light);
     --card-text-gap: clamp(
       0.5rem,
       0.3725rem +
@@ -69,8 +70,8 @@
     gap: 4px;
   }
 
-  .post-card .excerpt {
-    color: var(--color-grey-light);
+  .post-card .summary {
+    color: var(--card-summary);
   }
 
   /* featured placement, any width: dark colorway */

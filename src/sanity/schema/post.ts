@@ -30,7 +30,7 @@ export const post = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "excerpt",
+      name: "summary",
       type: "text",
       rows: 3,
       description: "The bold intro on the detail page.",

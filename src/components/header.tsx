@@ -19,7 +19,7 @@ export function Header({
       <Link
         href="/"
         className="logo"
-        aria-label="basement — blog home"
+        aria-label="Home page"
       >
         <BasementIcon />
       </Link>

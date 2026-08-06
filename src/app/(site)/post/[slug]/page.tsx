@@ -2,13 +2,12 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { BackLink } from "@/components/back-link"
-import { CategoryChip } from "@/components/category-chip"
 import { PostBody } from "@/components/post-body"
 import { PrevNextLink } from "@/components/prev-next-link"
 import { RelatedPosts } from "@/components/related-posts"
-import { longDate } from "@/lib/date"
 import { fetchPost, fetchSlugs } from "@/sanity/fetch"
 import { composeImageProps } from "@/sanity/image"
+import { Introduction } from "./components/introduction"
 
 export async function generateStaticParams() {
   const slugs = await fetchSlugs()
@@ -25,7 +24,7 @@ export async function generateMetadata({
   if (!post) return {}
   return {
     title: post.title,
-    description: post.excerpt,
+    description: post.summary,
     alternates: { canonical: `/post/${slug}` },
   }
 }
@@ -42,33 +41,34 @@ export default async function PostPage({
   const cover = post.cover
     ? composeImageProps(post.cover)
     : null
+  // the opening paragraph renders in the header (the drawn lede column); the
+  // article body starts at the next block. Only a text block is pulled up.
+  const body = post.body ?? []
+  const hasIntro = body[0]?._type === "block"
+  const intro = hasIntro ? body.slice(0, 1) : null
+  let rest = hasIntro ? body.slice(1) : body
+  // the lead body image is the same asset as the cover (already shown as the
+  // hero) — drop it so the hero isn't repeated at the top of the article
+  const lead = rest[0]
+  if (
+    lead?._type === "image" &&
+    lead.asset?.url &&
+    lead.asset.url === post.cover?.asset?.url
+  ) {
+    rest = rest.slice(1)
+  }
   return (
     <main className="post">
-      <div className="max-w-content mx-auto">
+      <div className="max-w-content mx-auto post-content">
         <BackLink />
-        <header className="post-header">
-          <h1 className="text-heading">{post.title}</h1>
-          <p className="lede text-lede">{post.excerpt}</p>
-          <div className="meta">
-            <p className="byline text-label">
-              <time dateTime={post.date}>
-                {longDate.format(new Date(post.date))}
-              </time>
-              <span className="dot" aria-hidden />
-              {post.authors
-                .map((author) => author.name)
-                .join(", ")}
-            </p>
-            <div className="categories">
-              {post.categories.map((category) => (
-                <CategoryChip
-                  key={category.slug}
-                  category={category}
-                />
-              ))}
-            </div>
-          </div>
-        </header>
+        <Introduction
+          title={post.title}
+          summary={post.summary}
+          date={post.date}
+          authors={post.authors}
+          categories={post.categories}
+          intro={intro}
+        />
         {cover && (
           <Image
             {...cover}
@@ -79,7 +79,7 @@ export default async function PostPage({
             sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
           />
         )}
-        {post.body && <PostBody value={post.body} />}
+        {rest.length > 0 && <PostBody value={rest} />}
         <PrevNextLink prev={post.prev} next={post.next} />
         <RelatedPosts posts={post.related} />
       </div>
