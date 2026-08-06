@@ -1,4 +1,5 @@
 "use client"
+import { usePathname } from "next/navigation"
 import { useEffect } from "react"
 
 // Sticky header flips to dark-on-light while a light surface sits behind it.
@@ -11,12 +12,18 @@ import { useEffect } from "react"
 // this is exact and reads in one pass. Swap to a view-timeline if we ever
 // want the swing scrubbed to scroll instead of a clean threshold.
 export function HeaderInvert() {
+  // Surfaces are re-queried per route: they mount/unmount on client
+  // navigation while this component stays mounted in the layout.
+  const pathname = usePathname()
   useEffect(() => {
     const header =
       document.querySelector<HTMLElement>(".header")
     const surfaces = document.querySelectorAll(
       "[data-invert-surface]",
     )
+    // Clear stale inversion carried over from the previous route before
+    // bailing on a route with no surfaces (e.g. a post page).
+    header?.removeAttribute("data-invert")
     if (!header || !surfaces.length) return
 
     let io: IntersectionObserver
@@ -51,6 +58,6 @@ export function HeaderInvert() {
       removeEventListener("resize", build)
       io?.disconnect()
     }
-  }, [])
+  }, [pathname])
   return null
 }
