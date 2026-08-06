@@ -15,36 +15,32 @@ export const metadata: Metadata = {
 export default async function BlogPage() {
   const { blog, posts, categories } = await fetchBlog()
   return (
-    <main>
+    <main className="blog">
       <section className="blog-hero">
-        <div className="max-w-content mx-auto">
-          <h1 className="text-display">
-            {blog.heroHeading}
-          </h1>
-          <div className="featured @container/featured">
-            <PostCard.Root post={blog.featured}>
-              <PostCard.Cover />
-              <PostCard.Body>
-                <PostCard.Date />
-                <PostCard.Title />
-                <PostCard.Categories />
-                <PostCard.Summary />
-                <PostCard.Action className="button secondary dark">
-                  Read full blog post
-                </PostCard.Action>
-              </PostCard.Body>
-            </PostCard.Root>
-          </div>
+        <h1 className="text-display">
+          {blog.heroHeading}
+        </h1>
+        <div className="featured @container/featured">
+          <PostCard.Root post={blog.featured}>
+            <PostCard.Cover />
+            <PostCard.Body>
+              <PostCard.Date />
+              <PostCard.Title />
+              <PostCard.Categories />
+              <PostCard.Summary />
+              <PostCard.Action className="button secondary dark">
+                Read full blog post
+              </PostCard.Action>
+            </PostCard.Body>
+          </PostCard.Root>
         </div>
       </section>
       <section className="blog-list">
-        <div className="max-w-content mx-auto">
-          <h2 className="text-display">
-            {blog.listHeading}
-          </h2>
-          <CategoryTabs categories={categories} />
-          <PostGrid posts={orderByCover(posts)} />
-        </div>
+        <h2 className="text-display">
+          {blog.listHeading}
+        </h2>
+        <CategoryTabs categories={categories} />
+        <PostGrid posts={orderByCover(posts)} />
       </section>
     </main>
   )

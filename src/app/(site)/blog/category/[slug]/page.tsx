@@ -36,25 +36,21 @@ export default async function CategoryPage({
     await fetchCategory(slug)
   if (!category) notFound()
   return (
-    <main>
+    <main className="blog">
       <section className="blog-hero">
-        <div className="max-w-content mx-auto">
-          <h1 className="text-display">
-            {blog.heroHeading}
-          </h1>
-        </div>
+        <h1 className="text-display">
+          {blog.heroHeading}
+        </h1>
       </section>
       <section className="blog-list">
-        <div className="max-w-content mx-auto">
-          <h2 className="text-display">
-            {blog.listHeading}
-          </h2>
-          <CategoryTabs
-            categories={categories}
-            active={slug}
-          />
-          <PostGrid posts={posts} />
-        </div>
+        <h2 className="text-display">
+          {blog.listHeading}
+        </h2>
+        <CategoryTabs
+          categories={categories}
+          active={slug}
+        />
+        <PostGrid posts={posts} />
       </section>
     </main>
   )
