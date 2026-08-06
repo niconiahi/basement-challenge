@@ -5,8 +5,8 @@ import { fetchBlog } from "@/sanity/fetch"
 import { BlogList } from "./components/BlogList"
 import { BlogScroll } from "./components/BlogScroll"
 import { HeroGlow } from "./components/HeroGlow"
-import { PreloadHeroes } from "./components/PreloadHeroes"
-import { preloadCover } from "./components/PreloadHeroes/preload"
+import { PreloadCovers } from "./components/PreloadCovers"
+import { preloadCover } from "./components/PreloadCovers/preload"
 
 // Title/description/OG inherit from the root layout's singleton metadata.
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default async function BlogPage() {
   return (
     <main className="blog">
       <BlogScroll />
-      <PreloadHeroes
+      <PreloadCovers
         covers={posts.map((post) => post.cover)}
       />
 

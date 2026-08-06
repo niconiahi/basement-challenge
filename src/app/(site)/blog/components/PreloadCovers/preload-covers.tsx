@@ -6,7 +6,7 @@ import { preloadCover } from "./preload"
 // Warm every grid card's /post hero, but only once the page is idle so it never
 // competes with this page's own load. ~6-7 images, fire-and-forget; Save-Data
 // opts out so we don't spend a metered visitor's data on posts they may skip.
-export function PreloadHeroes({
+export function PreloadCovers({
   covers,
 }: {
   covers: unknown[]
