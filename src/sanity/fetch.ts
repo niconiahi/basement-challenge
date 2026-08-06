@@ -2,8 +2,6 @@ import * as v from "valibot"
 import { client } from "@/sanity/client"
 import {
   BLOG_QUERY,
-  CATEGORY_QUERY,
-  CATEGORY_SLUGS_QUERY,
   CHROME_QUERY,
   POST_QUERY,
   SLUGS_QUERY,
@@ -34,8 +32,8 @@ type Featured = NonNullable<
   NonNullable<BLOG_QUERY_RESULT["blog"]>["featured"]
 >
 
-// One source of truth for both blog surfaces: the index parses the whole
-// schema, the category fetch omits `featured` (its query never selects it).
+// The whole blog index shape; categories filter the returned posts in-memory
+// client-side, so there's no per-category fetch.
 export const BLOG_SCHEMA = v.object({
   heroHeading: v.pipe(v.string(), v.nonEmpty()),
   listHeading: v.pipe(v.string(), v.nonEmpty()),
@@ -51,19 +49,6 @@ export async function fetchBlog() {
     { next: { tags: [TAG.post] } },
   )
   const blog = v.parse(BLOG_SCHEMA, result.blog)
-  return { ...result, blog }
-}
-
-export async function fetchCategory(slug: string) {
-  const result = await client.fetch(
-    CATEGORY_QUERY,
-    { slug },
-    { next: { tags: [TAG.post] } },
-  )
-  const blog = v.parse(
-    v.omit(BLOG_SCHEMA, ["featured"]),
-    result.blog,
-  )
   return { ...result, blog }
 }
 
@@ -95,14 +80,6 @@ export async function fetchChrome() {
 export function fetchSlugs() {
   return client.fetch(
     SLUGS_QUERY,
-    {},
-    { next: { tags: [TAG.post] } },
-  )
-}
-
-export function fetchCategorySlugs() {
-  return client.fetch(
-    CATEGORY_SLUGS_QUERY,
     {},
     { next: { tags: [TAG.post] } },
   )

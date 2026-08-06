@@ -21,7 +21,20 @@
     color: var(--tabs-foreground);
   }
 
-  .tabs a[aria-current] {
+  .tabs button {
+    /* strip native chrome, inherit the mono-label row (buttons don't inherit
+       text-transform/letter-spacing from the UA sheet) */
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+
+  .tabs button[aria-current] {
     color: var(--tabs-current);
   }
 }

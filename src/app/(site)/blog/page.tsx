@@ -2,8 +2,7 @@ import type { Metadata } from "next"
 import { PostCard } from "@/components/PostCard"
 import { orderByCover } from "@/lib/order-posts"
 import { fetchBlog } from "@/sanity/fetch"
-import { CategoryTabs } from "./components/CategoryTabs"
-import { PostGrid } from "./components/PostGrid"
+import { BlogList } from "./components/BlogList"
 
 // Title/description/OG inherit from the root layout's singleton metadata.
 export const metadata: Metadata = {
@@ -42,8 +41,10 @@ export default async function BlogPage() {
         <h2 className="text-display">
           {blog.listHeading}
         </h2>
-        <CategoryTabs categories={categories} />
-        <PostGrid posts={orderByCover(posts)} />
+        <BlogList
+          posts={orderByCover(posts)}
+          categories={categories}
+        />
       </section>
     </main>
   )

@@ -1,41 +1,45 @@
-import Link from "next/link"
 import "./category-tabs.css"
 
-// Server-rendered filter tabs — real links to prerendered pages, active tab
-// marked with aria-current (the .tabs CSS styles off it). Structural prop
-// type so both blog queries' category shapes fit; labels uppercase via the
-// mono-label role.
+// Client-side filter tabs — buttons that narrow the in-memory post list, no
+// navigation. Active tab marked with aria-current (the .tabs CSS styles off
+// it); labels uppercase via the mono-label role.
 export function CategoryTabs({
   categories,
   active,
+  onSelect,
 }: {
   categories: {
     title: string | null
     slug: string | null
   }[]
   active?: string
+  onSelect: (slug?: string) => void
 }) {
   return (
     <nav
       className="tabs text-mono-label"
       aria-label="Post categories"
     >
-      <Link
-        href="/blog"
+      <button
+        type="button"
         aria-current={active ? undefined : "page"}
+        onClick={() => onSelect(undefined)}
       >
         All posts
-      </Link>
+      </button>
       {categories.map((category) => (
-        <Link
+        <button
           key={category.slug}
-          href={`/blog/category/${category.slug}`}
+          type="button"
           aria-current={
             active === category.slug ? "page" : undefined
           }
+          onClick={() =>
+            onSelect(category.slug ?? undefined)
+          }
         >
           {category.title}
-        </Link>
+        </button>
       ))}
     </nav>
   )

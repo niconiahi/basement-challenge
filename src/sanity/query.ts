@@ -25,14 +25,6 @@ export const BLOG_QUERY = defineQuery(`{
   "categories": *[_type == "category"] | order(title asc)${CATEGORY_FRAGMENT}
 }`)
 
-export const CATEGORY_QUERY = defineQuery(`{
-  "blog": *[_type == "blog"][0]{heroHeading, listHeading},
-  "category": *[_type == "category" && slug.current == $slug][0]${CATEGORY_FRAGMENT},
-  "posts": *[_type == "post" && $slug in categories[]->slug.current]
-    | order(date desc)${POST_CARD_FRAGMENT},
-  "categories": *[_type == "category"] | order(title asc)${CATEGORY_FRAGMENT}
-}`)
-
 export const POST_QUERY =
   defineQuery(`*[_type == "post" && slug.current == $slug][0]{
   _id,
@@ -71,6 +63,3 @@ export const SLUGS_QUERY = defineQuery(
   `*[_type == "post" && defined(slug.current)].slug.current`,
 )
 
-export const CATEGORY_SLUGS_QUERY = defineQuery(
-  `*[_type == "category" && defined(slug.current)].slug.current`,
-)
