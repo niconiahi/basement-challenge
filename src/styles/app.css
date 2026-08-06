@@ -1,6 +1,9 @@
 @import "tailwindcss";
+
 @import "./theme.css";
 @import "./typography.css";
+@import "./view-transitions.css";
+
 @import "../components/Header/header.css";
 @import "../components/Footer/footer.css";
 @import "../components/Button/button.css";

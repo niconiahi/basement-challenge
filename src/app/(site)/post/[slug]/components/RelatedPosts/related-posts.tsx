@@ -21,7 +21,9 @@ export function RelatedPosts({
               <PostCard.Cover />
               <PostCard.Body>
                 <PostCard.Date />
-                <PostCard.Title />
+                <PostCard.Title>
+                  <h3>{post.title}</h3>
+                </PostCard.Title>
                 <PostCard.Categories />
                 <PostCard.Action className="button secondary light">
                   Read more

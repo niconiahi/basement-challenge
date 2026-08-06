@@ -1,0 +1,88 @@
+/* Choreographed blog card → /post shared-element morph.
+   Part classes come from React <ViewTransition share="…"> (vt-cover, vt-title,
+   vt-summary, vt-meta); the per-slug `name` still pairs old↔new. Locked recipe:
+   subtle stagger (meta → summary → title → cover), gentle overshoot, blur pass,
+   cover aspect-ratio fix, plus pointer-events + reduced-motion hygiene.
+
+   view-transition-class is Chromium-only (Baseline 2025); Safari/Firefox fall
+   back to the plain simultaneous morph, which is fine. */
+
+/* --- base morph: the group tweens each part's box (0.42s, gentle overshoot) --- */
+::view-transition-group(.vt-cover),
+::view-transition-group(.vt-title),
+::view-transition-group(.vt-summary),
+::view-transition-group(.vt-meta) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(
+    0.34,
+    1.4,
+    0.64,
+    1
+  ); /* easeOutBack, mild */
+}
+
+/* --- blur pass: hides pixel interpolation during each part's cross-fade.
+       Longhand (not the `animation` shorthand) so the stagger's animation-delay
+       below is never reset. --- */
+::view-transition-image-pair(.vt-cover),
+::view-transition-image-pair(.vt-title),
+::view-transition-image-pair(.vt-summary),
+::view-transition-image-pair(.vt-meta) {
+  animation-name: vt-via-blur;
+  animation-duration: 420ms;
+  animation-fill-mode: both;
+}
+@keyframes vt-via-blur {
+  40% {
+    filter: blur(3px);
+  }
+}
+
+/* --- subtle stagger: cover leads (0), then summary, title, meta trails.
+       Delay every pseudo of a part together so it holds, then morphs as a unit
+       (fill-mode:both keeps old/new snapshots put during the hold). cover = 0ms
+       is the default, so only the trailing three need a rule. --- */
+::view-transition-group(.vt-summary),
+::view-transition-image-pair(.vt-summary),
+::view-transition-old(.vt-summary),
+::view-transition-new(.vt-summary) {
+  animation-delay: 55ms;
+  animation-fill-mode: both;
+}
+::view-transition-group(.vt-title),
+::view-transition-image-pair(.vt-title),
+::view-transition-old(.vt-title),
+::view-transition-new(.vt-title) {
+  animation-delay: 110ms;
+  animation-fill-mode: both;
+}
+::view-transition-group(.vt-meta),
+::view-transition-image-pair(.vt-meta),
+::view-transition-old(.vt-meta),
+::view-transition-new(.vt-meta) {
+  animation-delay: 165ms;
+  animation-fill-mode: both;
+}
+
+/* --- cover aspect-ratio fix: card ~2.2:1 → hero ~2.9:1. Crop-fill both
+       snapshots so the box widening reads as an un-crop, not a stretch. --- */
+::view-transition-old(.vt-cover),
+::view-transition-new(.vt-cover) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- let clicks reach the live page while the morph overlay is up --- */
+::view-transition {
+  pointer-events: none;
+}
+
+/* --- reduced motion: swap instantly --- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

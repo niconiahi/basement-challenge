@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { ViewTransition } from "react"
 import { fetchPost, fetchSlugs } from "@/sanity/fetch"
 import { composeImageProps } from "@/sanity/image"
 import { BackLink } from "./components/BackLink"
@@ -65,6 +66,7 @@ export default async function PostPage({
     <main className="post">
       <BackLink />
       <Introduction
+        slug={slug}
         title={post.title}
         summary={post.summary}
         date={post.date}
@@ -73,14 +75,20 @@ export default async function PostPage({
         intro={intro}
       />
       {cover && (
-        <Image
-          {...cover}
-          alt=""
-          className="hero"
-          priority
-          // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
-          sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
-        />
+        <ViewTransition
+          name={`post-${slug}-cover`}
+          share="vt-cover"
+          default="none"
+        >
+          <Image
+            {...cover}
+            alt=""
+            className="hero"
+            priority
+            // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
+            sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
+          />
+        </ViewTransition>
       )}
       {rest.length > 0 && <PostBody value={rest} />}
       <PrevNextLink prev={post.prev} next={post.next} />

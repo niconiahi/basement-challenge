@@ -1,3 +1,4 @@
+import { ViewTransition } from "react"
 import { CategoryChip } from "@/components/CategoryChip"
 import { longDate } from "@/lib/date"
 import type { POST_QUERY_RESULT } from "@/sanity/type.generated"
@@ -10,6 +11,8 @@ type IntroductionProps = Pick<
   Post,
   "title" | "summary" | "date" | "authors" | "categories"
 > & {
+  // shared-element view-transition names pair these parts with the source card
+  slug: string
   // the opening paragraph (body[0]) — pulled up from the article into the
   // lede column by the page; null when the body doesn't start with a block
   intro: Post["body"] | null
@@ -19,6 +22,7 @@ type IntroductionProps = Pick<
 // information row, subgridding the body's 12 tracks one level further. It is a
 // <section>, not a landmark — the page's sole <header> is the site chrome.
 export function Introduction({
+  slug,
   title,
   summary,
   date,
@@ -28,27 +32,51 @@ export function Introduction({
 }: IntroductionProps) {
   return (
     <section className="introduction">
-      <h1 className="text-heading">{title}</h1>
+      <ViewTransition
+        name={`post-${slug}-title`}
+        share="vt-title"
+        default="none"
+      >
+        <h1 className="text-heading">{title}</h1>
+      </ViewTransition>
       <div className="opening">
-        <p className="summary text-lede">{summary}</p>
+        <ViewTransition
+          name={`post-${slug}-summary`}
+          share="vt-summary"
+          default="none"
+        >
+          <p className="summary text-lede">{summary}</p>
+        </ViewTransition>
         {intro && <PostIntro value={intro} />}
       </div>
       <div className="information">
         <p className="byline text-label">
-          <time dateTime={date}>
-            {longDate.format(new Date(date))}
-          </time>
+          <ViewTransition
+            name={`post-${slug}-date`}
+            share="vt-meta"
+            default="none"
+          >
+            <time dateTime={date}>
+              {longDate.format(new Date(date))}
+            </time>
+          </ViewTransition>
           <span className="dot" aria-hidden />
           {authors.map((author) => author.name).join(", ")}
         </p>
-        <div className="categories">
-          {categories.map((category) => (
-            <CategoryChip
-              key={category.slug}
-              category={category}
-            />
-          ))}
-        </div>
+        <ViewTransition
+          name={`post-${slug}-categories`}
+          share="vt-meta"
+          default="none"
+        >
+          <div className="categories">
+            {categories.map((category) => (
+              <CategoryChip
+                key={category.slug}
+                category={category}
+              />
+            ))}
+          </div>
+        </ViewTransition>
       </div>
     </section>
   )

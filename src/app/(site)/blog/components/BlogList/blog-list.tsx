@@ -11,12 +11,14 @@ import { PostGrid } from "../PostGrid"
 export function BlogList({
   posts,
   categories,
+  featuredSlug,
 }: {
   posts: PostPreview[]
   categories: {
     title: string | null
     slug: string | null
   }[]
+  featuredSlug: string
 }) {
   const [active, setActive] = useState<string>()
   const filtered = active
@@ -36,6 +38,7 @@ export function BlogList({
       <PostGrid
         key={active ?? "all"}
         posts={filtered}
+        featuredSlug={featuredSlug}
       />
     </>
   )
