@@ -42,7 +42,10 @@ export default async function CategoryPage({
           {blog.heroHeading}
         </h1>
       </section>
-      <section className="blog-list">
+      <section
+        className="blog-list"
+        data-invert-surface
+      >
         <h2 className="text-display">
           {blog.listHeading}
         </h2>

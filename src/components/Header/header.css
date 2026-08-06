@@ -43,6 +43,34 @@
       rgb(74 74 74 / 0.25)
     );
     color: var(--header-foreground);
+    transition: color 0.3s ease;
+  }
+
+  /* while a light surface sits behind the pill (HeaderInvert toggles the attr
+     as it crosses under the pill's bottom edge), invert to dark-on-light: the
+     foreground flips — currentColor carries the logo + hamburger with it — and
+     the CTA takes the light colorway. The orange current-section accent and
+     the translucent gradient pill are left as drawn. */
+  .header[data-invert] {
+    --header-foreground: var(--color-black);
+  }
+
+  .header .button.primary {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .header[data-invert] .button.primary {
+    --button-background: var(--color-white);
+    --button-foreground: var(--color-black);
+    --button-highlight: rgb(0 0 0 / 0.3);
+  }
+
+  .header[data-invert] .button.primary:hover {
+    --button-background: var(--color-black);
+    --button-foreground: var(--color-white);
+    --button-highlight: rgb(190 190 190 / 0.3);
   }
 
   /* the drawn 123×46 logo frame: wordmark 107 wide, centered, overflowing
