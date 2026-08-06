@@ -1,0 +1,37 @@
+/* The listing card grid + LOAD MORE. Route-scoped (imported by post-grid.tsx,
+   code-split to /blog and /blog/category). No @reference: this file only reads
+   `var(--token)` custom properties (real :root vars from @theme), so it needs no
+   Tailwind build context — app.css still owns the layer order. */
+
+@layer components {
+  /* the listing card grid — intrinsic auto-fit columns: 340px min yields
+     exactly the drawn 3×436 at the 1372 container and a single column at 366,
+     the in-between emergent. */
+  .blog-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-grid ul {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(340px, 100%), 1fr)
+      );
+    gap: var(--spacing-grid);
+  }
+
+  .blog-grid li {
+    display: grid; /* the card stretches to the row height */
+  }
+
+  .blog-grid > .button {
+    align-self: center;
+    margin-block-start: clamp(
+      2.5rem,
+      1.6078rem +
+      3.6601vw,
+      6rem
+    ); /* 40→96 */
+  }
+}

@@ -1,0 +1,40 @@
+/* Prev/next navigation — grey secondary buttons + mono title labels
+   (desktop-only labels; the mobile frames drop them). Route-scoped (imported by
+   prev-next-link.tsx). @reference exposes the theme tokens + @variant to this
+   standalone entry; it emits no CSS, so app.css keeps owning the layer order.
+   Placement on the article column (cols 3–10) stays in post.css. */
+
+@reference "../../../../../../styles/app.css";
+
+@layer components {
+  .post .prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-grid);
+    margin-top: --spacing(12);
+  }
+
+  .post .prev-next a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .post .prev-next .next {
+    margin-inline-start: auto;
+  }
+
+  .post .prev-next .text-mono-label {
+    display: none;
+  }
+
+  @variant desktop {
+    .post .prev-next {
+      margin-top: --spacing(20);
+    }
+
+    .post .prev-next .text-mono-label {
+      display: block;
+    }
+  }
+}

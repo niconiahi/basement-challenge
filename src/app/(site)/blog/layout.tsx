@@ -1,7 +1,7 @@
-// Route-scoped blog styles: imported here so they code-split to /blog and
-// /blog/category and never ship on other routes. No DOM wrapper.
-import "./blog.css"
-import "./components/CategoryTabs/category-tabs.css"
+// The blog page shell (hero + list). CategoryTabs and PostGrid import their own
+// colocated styles. Route-scoped here so it code-splits to /blog and
+// /blog/category and never ships on other routes. No DOM wrapper.
+import "./styles.css"
 
 export default function BlogLayout({
   children,

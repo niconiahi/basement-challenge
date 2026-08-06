@@ -1,7 +1,8 @@
 import { PostCard } from "@/components/PostCard"
 import type { PostPreview } from "@/sanity/query"
+import "./related-posts.css"
 
-// The 3 GROQ-computed posts as fixed-width cards in a flex row (post.css) —
+// The 3 GROQ-computed posts as fixed-width cards in a flex row —
 // on desktop the row bleeds past the content edge as drawn; below the
 // breakpoint it stacks. No LOAD MORE, so no client component.
 export function RelatedPosts({

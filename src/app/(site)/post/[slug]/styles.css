@@ -1,0 +1,85 @@
+/* Post detail — the page shell + body-grid orchestration. Route-scoped
+   (imported by page.tsx, so it code-splits here). @reference exposes the theme
+   tokens + @variant to this standalone entry; it emits no CSS, so app.css keeps
+   owning the layer order and utilities still win over these component rules.
+
+   This file owns only what the page itself owns: the dark surface + role
+   tokens, the outer padding, the subgrid setup, where each child sits in the
+   12-col grid, and the hero (rendered inline in page.tsx). Each child's own
+   styling lives in its component folder (BackLink, Introduction, PostBody,
+   PrevNextLink, RelatedPosts).
+
+   The page rides the body's 12-col grid: `main.post` subgrids the body's
+   tracks (desktop), and every direct child spans start/end by default; the
+   article body and its prev/next take the centered 8-col span (cols 3–10).
+   Interior placements are desktop-only (below the breakpoint the page stacks). */
+
+@reference "../../../../styles/app.css";
+
+@layer components {
+  .post {
+    --post-background: var(--color-black);
+    --post-foreground: var(--color-white);
+    --post-border: var(--color-white);
+    --post-muted: var(--color-grey);
+    background-color: var(--post-background);
+    color: var(--post-foreground);
+    /* dark surface: chips flip to the grey-dark colorway */
+    --chip-background: var(--color-grey-dark);
+    /* the sticky header now takes its own flow space, so reserve only the
+       header-bottom → GO BACK gap here (was composed with offset + nav height) */
+    padding-block-start: clamp(
+      2.75rem,
+      1.7304rem +
+      4.183vw,
+      6.75rem
+    ); /* 44→108 */
+    padding-block-end: clamp(
+      2rem,
+      0.7896rem +
+      4.9673vw,
+      6.75rem
+    ); /* 32→108 (drawn mobile 30) */
+    /* edge inset now lives on the body grid; a duplicate here would double it */
+  }
+
+  /* desktop: main re-declares the body's 12 tracks via subgrid and relays them
+     to its children (the introduction's title + opening split, related's
+     title/cards). Every child spans full width by default; the article body
+     and its prev/next take the centered 8-col span (cols 3–10). */
+  @variant desktop {
+    .post {
+      /* span start → far-end (the only bleed is the related row, rightward);
+         left edge stays at start so children count from start. Content
+         children default to the middle 12 (start / end) below */
+      grid-column: start / far-end;
+      display: grid;
+      grid-template-columns: subgrid;
+    }
+
+    .post > * {
+      grid-column: start / end;
+    }
+
+    .post > .prose,
+    .post > .prev-next {
+      grid-column: 3 / 11;
+    }
+  }
+
+  /* full-container hero, the drawn 1372:472 crop at every width */
+  .post .hero {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1372 / 472;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgb(230 230 230 / 0.2); /* the drawn hero frame */
+    margin-block-start: clamp(
+      1.5rem,
+      0.2255rem +
+      5.2288vw,
+      6.5rem
+    ); /* 24→104 (desktop title block → hero 181 minus the meta row) */
+  }
+}

@@ -1,0 +1,20 @@
+/* "← GO BACK" over the full-width rule. Route-scoped (imported by back-link.tsx,
+   so it code-splits to the post route). No @reference: this file only reads
+   `var(--token)` custom properties (real :root vars from @theme), so it needs no
+   Tailwind build context — app.css still owns the layer order. */
+
+@layer components {
+  /* "← GO BACK", gap 8 to a full-width 1px rule, then 60 to the title
+     (mobile pair unmeasured — 24 min keeps the small step) */
+  .post .back {
+    display: block;
+    padding-block-end: 8px;
+    border-block-end: 1px solid var(--post-border);
+    margin-block-end: clamp(
+      1.5rem,
+      1.1275rem +
+      1.5294vw,
+      3.75rem
+    ); /* 24→60 */
+  }
+}

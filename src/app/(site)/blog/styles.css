@@ -1,14 +1,12 @@
 /* Blog route styles — index + category. Route-scoped (imported by the blog
    layout, code-split to these pages only), kept in the components layer so
-   utilities still win. @reference exposes the theme + @utility/@variant
-   definitions to this standalone entry for @apply; it emits no CSS, so the
-   framework itself is not re-imported (app.css owns the layer order).
+   utilities still win (app.css owns the layer order; the framework itself is
+   not re-imported here). Type roles are applied as text-* classes on the
+   elements in the page JSX, not @apply'd here.
    Every clamp transcribed from the blog-index gap-fill in
    design-system-values.md (mobile→desktop drawn pairs, 4px-snapped). The
    hero's top padding composes the floating header (offset + nav height) with
    the nav→heading gap 12→96. */
-
-@reference "../../../styles/app.css";
 
 @layer components {
   .blog-hero {
@@ -60,8 +58,8 @@
     opacity: 0.85;
   }
 
+  /* type role (text-display) applied on the <h1> in the page JSX */
   .blog-hero h1 {
-    @apply text-display;
     max-inline-size: 66.25rem; /* drawn 1059 */
     text-wrap: balance;
   }
@@ -90,8 +88,8 @@
     /* edge inset now lives on the body grid; a duplicate here would double it */
   }
 
+  /* type role (text-display) applied on the <h2> in the page JSX */
   .blog-list h2 {
-    @apply text-display;
     text-wrap: balance;
     margin-block-end: clamp(
       9.75rem,
@@ -108,36 +106,5 @@
       2.8758vw,
       3.5rem
     ); /* 12→56 */
-  }
-
-  /* the listing card grid — intrinsic auto-fit columns: 340px min yields
-     exactly the drawn 3×436 at the 1372 container and a single column at 366,
-     the in-between emergent. */
-  .blog-grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .blog-grid ul {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(340px, 100%), 1fr)
-      );
-    gap: var(--spacing-grid);
-  }
-
-  .blog-grid li {
-    display: grid; /* the card stretches to the row height */
-  }
-
-  .blog-grid > .button {
-    align-self: center;
-    margin-block-start: clamp(
-      2.5rem,
-      1.6078rem +
-      3.6601vw,
-      6rem
-    ); /* 40→96 */
   }
 }

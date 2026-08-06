@@ -30,15 +30,6 @@
     text-wrap: pretty;
   }
 
-  .post .intro p {
-    @apply text-body;
-    text-wrap: pretty;
-  }
-
-  .post .intro a {
-    text-decoration: underline;
-  }
-
   .introduction .information {
     display: flex;
     align-items: center;

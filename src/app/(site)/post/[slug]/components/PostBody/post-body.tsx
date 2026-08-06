@@ -6,6 +6,7 @@ import {
 import * as v from "valibot"
 import { composeImageProps } from "@/sanity/image"
 import type { POST_QUERY_RESULT } from "@/sanity/type.generated"
+import "./post-body.css"
 
 // The Studio schema already requires an http(s) href on the link annotation;
 // the renderer re-parses it so `href={undefined}` is impossible and invalid
@@ -29,7 +30,7 @@ function AttributedQuote({
       <blockquote className="text-heading">
         {value.quote}
       </blockquote>
-      <figcaption>
+      <figcaption className="text-body-strong">
         <span>{value.attribution}</span>
         {value.role && (
           <span className="role">{value.role}</span>

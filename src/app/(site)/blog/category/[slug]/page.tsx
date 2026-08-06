@@ -39,12 +39,16 @@ export default async function CategoryPage({
     <main>
       <section className="blog-hero">
         <div className="max-w-content mx-auto">
-          <h1>{blog.heroHeading}</h1>
+          <h1 className="text-display">
+            {blog.heroHeading}
+          </h1>
         </div>
       </section>
       <section className="blog-list">
         <div className="max-w-content mx-auto">
-          <h2>{blog.listHeading}</h2>
+          <h2 className="text-display">
+            {blog.listHeading}
+          </h2>
           <CategoryTabs
             categories={categories}
             active={slug}

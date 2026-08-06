@@ -5,7 +5,7 @@
 
 @layer components {
   .chip {
-    @apply text-label;
+    /* type role (text-label) applied on the <span> in category-chip.tsx */
     --chip-foreground: var(--color-grey-light);
     display: inline-flex;
     align-items: center;

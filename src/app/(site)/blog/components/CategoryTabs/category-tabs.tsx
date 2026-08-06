@@ -1,4 +1,5 @@
 import Link from "next/link"
+import "./category-tabs.css"
 
 // Server-rendered filter tabs — real links to prerendered pages, active tab
 // marked with aria-current (the .tabs CSS styles off it). Structural prop
@@ -15,7 +16,10 @@ export function CategoryTabs({
   active?: string
 }) {
   return (
-    <nav className="tabs" aria-label="Post categories">
+    <nav
+      className="tabs text-mono-label"
+      aria-label="Post categories"
+    >
       <Link
         href="/blog"
         aria-current={active ? undefined : "page"}

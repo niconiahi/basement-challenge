@@ -8,11 +8,10 @@ import { Introduction } from "./components/Introduction"
 import { PostBody } from "./components/PostBody"
 import { PrevNextLink } from "./components/PrevNextLink"
 import { RelatedPosts } from "./components/RelatedPosts"
-// Route-scoped styles: the post detail rides the body grid via subgrid, and
-// the introduction subgrids one level further. Imported here so they code-split
-// to this route and keep utilities winning (both stay in the components layer).
-import "./post.css"
-import "./components/Introduction/introduction.css"
+// The page shell + body-grid orchestration. Each child component imports its
+// own colocated styles; this only carries what the page itself owns. Route-
+// scoped (code-splits here, stays in the components layer so utilities win).
+import "./styles.css"
 
 export async function generateStaticParams() {
   const slugs = await fetchSlugs()
