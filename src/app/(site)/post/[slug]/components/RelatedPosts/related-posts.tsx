@@ -17,7 +17,7 @@ export function RelatedPosts({
       <ul className="posts">
         {posts.map((post) => (
           <li key={post._id}>
-            <PostCard.Root post={post}>
+            <PostCard.Root post={post} morph={false}>
               <PostCard.Cover />
               <PostCard.Body>
                 <PostCard.Date />
