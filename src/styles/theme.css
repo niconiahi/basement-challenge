@@ -13,20 +13,31 @@
   --color-grey-light: #c4c4c4;
   --color-accent: #ff4d00;
 
+  /* the app has one breakpoint (the desktop frame); the default sm/md/lg/xl
+     scale is cleared and every width-conditional rule uses @variant desktop */
+  --breakpoint-*: initial;
+  --breakpoint-desktop: 64rem;
+
   /* fluid- prefix, not bare sm/md/lg — those names would shadow Tailwind's
      --container scale in the width-family utilities (w, max-w, basis) */
-  --spacing-gutter: clamp(
+  --spacing-inset: clamp(
     0.75rem,
     0.5588rem +
     0.7843vw,
     1.5rem
-  ); /* 12→24; edge breathing room only — --container-content caps the width */
+  ); /* 12→24; edge inset from the viewport edge — --container-content caps the width */
+  --gap-content: clamp(
+    0.75rem,
+    0.4314rem +
+    1.3072vw,
+    2rem
+  ); /* 12→32; the 12-col grid's inter-column gap */
   --spacing-grid: clamp(
     0.75rem,
     0.4314rem +
     1.3072vw,
     2rem
-  ); /* 12→32, also the smallest rhythm step */
+  ); /* 12→32, the smallest rhythm step */
   --spacing-card: clamp(
     1rem,
     0.8725rem +
@@ -66,9 +77,11 @@
 
   /* the 1372 container is an implicit 12-col grid: 12×85 + 11×32 = 1372.
      Desktop widths are column spans (card 436 = 4, lede 553 = 5, article
-     904 = 8, post-header row 1255 = 11) — use grid-cols-12 + gap-grid and
-     col-span-*, never pixel widths; 85 is emergent, deliberately untokenized.
+     904 = 8, post-header row 1255 = 11) — use grid-cols-content + gap-content
+     and col-span-*, never pixel widths; 85 is emergent, deliberately untokenized.
      See .scratch/03-pages/research/design-system-values.md */
+  --grid-template-columns-content: [start]
+    repeat(12, minmax(0, 1fr)) [end]; /* the shared 12-col track — the one grid definition; sections apply it, their children subgrid in */
   --container-content: 85.75rem; /* 1372 cap; fills viewport minus gutters below that */
 
   /* fluid type — consumed by the text-<role> utilities in typography.css;

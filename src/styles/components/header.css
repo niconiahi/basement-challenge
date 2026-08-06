@@ -18,14 +18,17 @@
       0.6536vw,
       3.125rem
     ); /* 40→50 */
-    /* the pill floats over each page's own surface (the index hero's black
-       field runs from y=0 behind it), so the chrome takes no flow space.
-       inset gutters + margin auto center it under container-content */
-    position: absolute;
+    --header-foreground: var(--color-white);
+    --header-nav-background: var(--color-grey-dark);
+    --header-current: var(--color-accent);
+    /* sticky pill: stays pinned --header-offset from the top on scroll. Takes
+       flow space (unlike the old absolute pill), so it sits ON its own row.
+       Rides the body grid full-width — the cap, centering and inset all live
+       on the body now. */
+    grid-column: start / end;
+    position: sticky;
     top: var(--header-offset);
-    inset-inline: var(--spacing-gutter);
-    margin-inline: auto;
-    max-width: var(--container-content);
+    margin-block-start: var(--header-offset);
     height: var(--header-height);
     z-index: 1;
     display: flex;
@@ -39,7 +42,7 @@
       rgb(153 153 153 / 0.25),
       rgb(74 74 74 / 0.25)
     );
-    color: var(--color-white);
+    color: var(--header-foreground);
   }
 
   /* the drawn 123×46 logo frame: wordmark 107 wide, centered, overflowing
@@ -83,14 +86,14 @@
       var(--header-height) +
       8px
     );
-    inset-inline: var(--spacing-gutter);
+    inset-inline: var(--spacing-inset);
     width: auto;
     margin: 0;
     border: none;
     padding: 8px;
     border-radius: 10px;
-    background: var(--color-grey-dark);
-    color: var(--color-white);
+    background: var(--header-nav-background);
+    color: var(--header-foreground);
   }
 
   /* setting display on the element itself would beat the UA
@@ -111,10 +114,10 @@
   }
 
   .header nav a[aria-current] {
-    color: var(--color-accent);
+    color: var(--header-current);
   }
 
-  @variant lg {
+  @variant desktop {
     .header {
       padding-inline: 16px 8px;
     }

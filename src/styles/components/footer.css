@@ -13,6 +13,11 @@
       0.5229vw,
       1rem
     ); /* 8→16 */
+    --footer-background: var(--color-black);
+    --footer-foreground: var(--color-white);
+    --footer-border: var(--color-grey);
+    --footer-heading: var(--color-accent);
+    --footer-muted: var(--color-grey);
     height: clamp(
       20.875rem,
       17.4338rem +
@@ -26,20 +31,23 @@
         2.25rem
       )
       var(--footer-space-sm); /* 20→36 / 8→16 */
-    padding-inline: var(--spacing-gutter);
-    border-top: 1px solid var(--color-grey);
-    background: var(--color-black);
-    color: var(--color-white);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    border-top: 1px solid var(--footer-border);
+    background: var(--footer-background);
+    color: var(--footer-foreground);
+    /* rides the body grid full-width and relays its tracks via subgrid so the
+       columns can place on them; align-content distributes the three rows over
+       the fixed height (was justify-content on the old flex column). Accepted
+       per spec: the grey top rule is now capped to the content width above the
+       cap rather than reaching the viewport edges. */
+    grid-column: start / end;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: space-between;
     overflow: clip;
   }
 
   .footer > * {
-    width: 100%;
-    max-width: var(--container-content);
-    margin-inline: auto;
+    grid-column: start / end;
   }
 
   /* mobile: three content-sized columns spread across the row; lg: column
@@ -69,7 +77,7 @@
       0.1307vw,
       0.875rem
     ); /* 12→14 */
-    color: var(--color-accent);
+    color: var(--footer-heading);
   }
 
   .footer .columns ul {
@@ -116,7 +124,7 @@
       0.3268vw,
       0.875rem
     ); /* 9→14 */
-    color: var(--color-grey);
+    color: var(--footer-muted);
   }
 
   .footer .soda {
@@ -135,11 +143,12 @@
     width: auto;
   }
 
-  @variant lg {
+  @variant desktop {
+    /* re-enter the body tracks via subgrid instead of re-deriving them; the
+       inter-column gap is inherited from the body grid */
     .footer .columns {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--spacing-grid);
+      grid-template-columns: subgrid;
     }
 
     .footer .columns > :nth-child(1) {

@@ -6,23 +6,52 @@
 
 @layer components {
   .post {
-    background-color: var(--color-black);
-    color: var(--color-white);
+    --post-background: var(--color-black);
+    --post-foreground: var(--color-white);
+    --post-border: var(--color-white);
+    --post-muted: var(--color-grey);
+    background-color: var(--post-background);
+    color: var(--post-foreground);
     /* dark surface: chips flip to the grey-dark colorway */
     --chip-background: var(--color-grey-dark);
+    /* the sticky header now takes its own flow space, so reserve only the
+       header-bottom → GO BACK gap here (was composed with offset + nav height) */
     padding-block-start: clamp(
-      6rem,
-      4.6275rem +
-      5.6209vw,
-      11.375rem
-    ); /* 96→182 composed, snapped 96→180 */
+      2.75rem,
+      1.7304rem +
+      4.183vw,
+      6.75rem
+    ); /* 44→108 */
     padding-block-end: clamp(
       2rem,
       0.7896rem +
       4.9673vw,
       6.75rem
     ); /* 32→108 (drawn mobile 30) */
-    padding-inline: var(--spacing-gutter);
+    /* edge inset now lives on the body grid; a duplicate here would double it */
+  }
+
+  /* desktop: the whole post sits on the 12-col grid the designer draws on.
+     Sections span full width and self-manage their own columns (the header's
+     1/4 title + 7/12 lede split, related's title/cards); the article body and its
+     prev/next take the centered 8-col span (cols 3–10). */
+  @variant desktop {
+    .post-content {
+      display: grid;
+      grid-template-columns: var(
+          --grid-template-columns-content
+        );
+      column-gap: var(--gap-content);
+    }
+
+    .post-content > * {
+      grid-column: 1 / -1;
+    }
+
+    .post-content > .prose,
+    .post-content > .prev-next {
+      grid-column: 3 / 11;
+    }
   }
 
   /* "← GO BACK", gap 8 to a full-width 1px rule, then 60 to the title
@@ -30,72 +59,13 @@
   .post .back {
     display: block;
     padding-block-end: 8px;
-    border-block-end: 1px solid var(--color-white);
+    border-block-end: 1px solid var(--post-border);
     margin-block-end: clamp(
       1.5rem,
       1.1275rem +
       1.5294vw,
       3.75rem
     ); /* 24→60 */
-  }
-
-  /* mobile: one column, title → lede → meta (the drawn reorder — meta BELOW
-     the intro). Desktop: the 12-col row — title left, the 5-col lede
-     right-aligned into column 12 left empty, meta right-aligned below. */
-  .post-header {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .post-header .lede {
-    margin-block-start: 6.25rem; /* drawn mobile 101, snapped 100 */
-    text-wrap: pretty;
-  }
-
-  .post-header .meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-grid);
-    margin-block-start: var(--spacing-fluid-lg); /* 48→80 */
-  }
-
-  .post-header .meta .byline {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .post-header .meta .dot {
-    inline-size: 4px;
-    block-size: 4px;
-    background-color: var(--color-grey);
-  }
-
-  .post-header .meta .categories {
-    display: flex;
-    gap: 4px;
-  }
-
-  @media (width >= 64rem) {
-    .post-header {
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--spacing-grid);
-    }
-
-    .post-header h1 {
-      grid-column: 1 / 7;
-    }
-
-    .post-header .lede {
-      grid-column: 7 / 12;
-      margin-block-start: 0;
-    }
-
-    .post-header .meta {
-      grid-column: 1 / -1;
-      justify-self: end;
-    }
   }
 
   /* full-container hero, the drawn 1372:472 crop at every width */
@@ -105,6 +75,7 @@
     aspect-ratio: 1372 / 472;
     object-fit: cover;
     border-radius: 6px;
+    border: 1px solid rgb(230 230 230 / 0.2); /* the drawn hero frame */
     margin-block-start: clamp(
       1.5rem,
       0.2255rem +
@@ -113,11 +84,9 @@
     ); /* 24→104 (desktop title block → hero 181 minus the meta row) */
   }
 
-  /* the article column: 8-col span (904) centered, block rhythm 48→80,
-     heading → paragraph 16→24 (the card pair) */
+  /* the article column: placed on the content grid (cols 3–10) below;
+     block rhythm 48→80, heading → paragraph 16→24 (the card pair) */
   .post .prose {
-    max-inline-size: 56.5rem;
-    margin-inline: auto;
     margin-block-start: clamp(
       2.5rem,
       0.8497rem +
@@ -152,7 +121,7 @@
   .prose img {
     inline-size: 100%;
     block-size: auto;
-    border: 1px solid var(--color-white);
+    border: 1px solid var(--post-border);
     border-radius: 6px;
   }
 
@@ -172,11 +141,12 @@
   }
 
   .prose .quote .role {
-    color: var(--color-grey);
+    color: var(--post-muted);
   }
 
   /* prev/next: grey secondary buttons + mono title labels (desktop only —
      the mobile frames drop the labels) */
+  /* placed on the article column (cols 3–10) by the content grid below */
   .post .prev-next {
     display: flex;
     justify-content: space-between;
@@ -200,7 +170,7 @@
     display: none;
   }
 
-  @media (width >= 64rem) {
+  @variant desktop {
     .post .prev-next .text-mono-label {
       display: block;
     }
@@ -214,6 +184,40 @@
 
   .post .related h2 {
     margin-block-end: var(--spacing-grid); /* 12→32 */
+  }
+
+  /* desktop: the drawn off-grid row. Title takes columns 1–2 (left-aligned
+     with the hero h1), the card row starts at column 3. Each card is the
+     drawn fixed 436px, so three cards + gaps overrun the ~10-column slot and
+     the last one deliberately bleeds past the container's right edge (see
+     layout-measurements.md, the intended overflow). */
+  @variant desktop {
+    /* reuse the parent .post-content 12-col grid via subgrid — the title
+       lands in cols 1–2, the card row starts at col 3, no re-derived tracks */
+    .post .related {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: start;
+    }
+
+    .post .related h2 {
+      grid-column: 1 / 3;
+      margin-block-end: 0;
+    }
+
+    /* min-width:0 lets the wider row overflow rightward instead of stretching
+       its column span */
+    .post .related .post-grid {
+      grid-column: 3 / -1;
+      min-width: 0;
+    }
+
+    .post .related .post-grid ul {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 27.25rem; /* drawn 436 */
+    }
   }
 
   /* related cards sit on the black field — reassign the card's role tokens

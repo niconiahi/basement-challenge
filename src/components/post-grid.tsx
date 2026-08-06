@@ -8,7 +8,7 @@ const PAGE_SIZE = 6
 
 // The only client surface: reveal six cards per LOAD MORE click, button gone
 // when the list is exhausted. The grid itself is intrinsic (auto-fit minmax
-// in the CSS) — no layout component class.
+// in the blog route's blog.css) — no layout component class.
 export function PostGrid({
   posts,
 }: {
@@ -16,7 +16,7 @@ export function PostGrid({
 }) {
   const [visible, setVisible] = useState(PAGE_SIZE)
   return (
-    <div className="post-grid">
+    <div className="blog-grid">
       <ul>
         {posts.slice(0, visible).map((post) => (
           <li key={post._id}>

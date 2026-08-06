@@ -1,0 +1,39 @@
+/* The one grid. Declared on <body> and imported by the (site) layout, so it
+   code-splits to the site routes and never loads on /studio (which keeps its
+   own full-screen layout). @reference exposes the theme tokens + @variant to
+   this standalone entry; it emits no CSS, so the framework layer order stays
+   owned by app.css. See .scratch/06-body-grid/spec.md.
+
+   Mobile is a single full-width column with the edge inset. The sole desktop
+   block swaps in the twelve tracks, the width cap, the inter-column gap, and
+   centering, and zeroes the inset (inset and cap never coexist). The start/end
+   line names bracket both templates, so `start / end` means full width at
+   either width and subgrid relays them one column deep or twelve. */
+
+@reference "../../styles/app.css";
+
+@layer base {
+  body {
+    display: grid;
+    grid-template-columns: [start] 1fr [end];
+    padding-inline: var(--spacing-inset);
+  }
+
+  /* every direct child rides the tracks full-width by default; sections that
+     split columns re-enter via subgrid from here */
+  main {
+    grid-column: start / end;
+  }
+
+  @variant desktop {
+    body {
+      grid-template-columns: var(
+          --grid-template-columns-content
+        );
+      max-width: var(--container-content);
+      column-gap: var(--gap-content);
+      padding-inline: 0;
+      margin-inline: auto;
+    }
+  }
+}

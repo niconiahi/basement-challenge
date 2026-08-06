@@ -1,7 +1,14 @@
-/* Blog index sections — every clamp transcribed from the blog-index gap-fill
-   in design-system-values.md (mobile→desktop drawn pairs, 4px-snapped). The
+/* Blog route styles — index + category. Route-scoped (imported by the blog
+   layout, code-split to these pages only), kept in the components layer so
+   utilities still win. @reference exposes the theme + @utility/@variant
+   definitions to this standalone entry for @apply; it emits no CSS, so the
+   framework itself is not re-imported (app.css owns the layer order).
+   Every clamp transcribed from the blog-index gap-fill in
+   design-system-values.md (mobile→desktop drawn pairs, 4px-snapped). The
    hero's top padding composes the floating header (offset + nav height) with
    the nav→heading gap 12→96. */
+
+@reference "../../../styles/app.css";
 
 @layer components {
   .blog-hero {
@@ -11,11 +18,13 @@
       12.8105vw,
       18.5rem
     ); /* 100→296: heading→featured, featured→section end */
+    --blog-hero-background: var(--color-black);
+    --blog-hero-foreground: var(--color-white);
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: var(--blog-hero-background);
+    color: var(--blog-hero-foreground);
     padding-block-start: clamp(
       4rem,
       2.3113rem +
@@ -26,7 +35,9 @@
        out of the section (overflow: clip makes no BFC) and drain the black
        field into the light section */
     padding-block-end: var(--hero-gap);
-    padding-inline: var(--spacing-gutter);
+    /* edge inset now lives on the body grid; a duplicate here would double it.
+       Accepted per spec: the hero glow is now capped to the content width
+       above the cap rather than reaching the viewport edges. */
   }
 
   /* the orange glow — blurred ellipse, orange arc fading to the black field
@@ -55,8 +66,8 @@
     text-wrap: balance;
   }
 
-  /* the featured slot: full-width mobile, the centered 8-col span (904)
-     at the container */
+  /* the featured slot: full-width mobile, the centered 8-col article measure
+     (904 = 56.5rem) at the container */
   .blog-hero .featured {
     inline-size: min(100%, 56.5rem);
     margin-inline: auto;
@@ -76,7 +87,7 @@
       1.8301vw,
       4.25rem
     ); /* 40→68 */
-    padding-inline: var(--spacing-gutter);
+    /* edge inset now lives on the body grid; a duplicate here would double it */
   }
 
   .blog-list h2 {
@@ -97,5 +108,36 @@
       2.8758vw,
       3.5rem
     ); /* 12→56 */
+  }
+
+  /* the listing card grid — intrinsic auto-fit columns: 340px min yields
+     exactly the drawn 3×436 at the 1372 container and a single column at 366,
+     the in-between emergent. */
+  .blog-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-grid ul {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(340px, 100%), 1fr)
+      );
+    gap: var(--spacing-grid);
+  }
+
+  .blog-grid li {
+    display: grid; /* the card stretches to the row height */
+  }
+
+  .blog-grid > .button {
+    align-self: center;
+    margin-block-start: clamp(
+      2.5rem,
+      1.6078rem +
+      3.6601vw,
+      6rem
+    ); /* 40→96 */
   }
 }
