@@ -1,6 +1,6 @@
 # Spec: body grid
 
-Status: open
+Status: done
 Labels: ready-for-agent
 Locked inputs: the grilling session decision log in `~/.claude/plans/cozy-shimmying-gizmo.md`;
 supersedes parts of `docs/IMPLEMENTATION_DECISIONS.md` §3 (layout) and the intrinsic-grid

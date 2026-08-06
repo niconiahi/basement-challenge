@@ -69,15 +69,21 @@ Grounded in `research/device_sizes_and_fluid_first.md` and
 desktop at 1280–1920, tablets are 1.5% of traffic; 640px is a dead zone for a
 two-layout design).
 
-- **`lg` (64rem) is the sole structural breakpoint.** Tailwind default screens, no
-  custom values; layout topology flips once. Portrait tablets get the mobile layout,
+- **`desktop` (64rem) is the sole structural breakpoint.** *Overturned 2026-08-06
+  (body-grid):* no longer Tailwind's default screens — the default `sm`/`md`/`lg`/`xl`
+  scale is cleared (`--breakpoint-*: initial`) and one named token
+  `--breakpoint-desktop: 64rem` carries it; every width-conditional rule is `@variant
+  desktop`. Layout topology still flips once — portrait tablets get the mobile layout,
   landscape ones desktop.
 - **Utopia-style fluid type/space** interpolating between the two Figma frames
   (they are literally Utopia's min/max inputs), installed as `@theme` variables as
   `clamp()` with **rem in the slope** (the WCAG 1.4.4-safe form — pure-viewport type
   freezes under browser zoom, per Roselli).
-- **Intrinsic card grid**: `grid-cols-[repeat(auto-fit,minmax(…,1fr))]` — column
-  count is an output, not a breakpoint decision.
+- **Intrinsic card grid** (blog index only): `grid-cols-[repeat(auto-fit,minmax(…,1fr))]`
+  — column count is an output, not a breakpoint decision. *Overturned 2026-08-06
+  (body-grid):* this is now a **route-scoped** style on the blog index alone; the post
+  page and the site chrome no longer carry per-section grids — they ride the single body
+  grid (below).
 - **One container query** on the post card (it lives in differently-sized
   containers: featured full-width vs grid cell). Tailwind v4 `@container` in core.
 - `text-wrap: balance` on headings, `pretty` on prose. `:has()` styles the
@@ -85,6 +91,37 @@ two-layout design).
 - Ruled showing-off for this site: container-query-first everywhere, cqi type,
   CSS scroll-driven animations (GSAP owns that), masonry (spec churn —
   `display: grid-lanes` not shippable).
+
+### The body grid — overturns the per-section/intrinsic page layout (2026-08-06)
+
+*Locked inputs: `.scratch/done/06-body-grid/spec.md`.* The page's 12-column layout used to be
+re-declared per section (post content wrapper, footer columns, subgrid rows), each
+repeating its own `max-width` + `margin-inline: auto` + gutter incantation. That approach
+is **overturned**. The grid is now declared **exactly once, on `<body>`**
+(`src/app/(site)/site.css`), and every element positions itself on those shared tracks:
+
+- Mobile is a single full-width column with the edge inset (`--spacing-inset`). The sole
+  `@variant desktop` block swaps in the twelve tracks (`--grid-template-columns-content`),
+  the width cap (`--container-content`), the inter-column gap (`--gap-content`), and
+  centering, and zeroes the inset — inset and cap never coexist.
+- Two grid lines are named, `start` and `end`, bracketing both templates; `main` and the
+  column-splitting sections (introduction, related) re-enter via `subgrid` rather than
+  redefining tracks, so `grid-column: start / end` means full width at either width.
+  Interior placements are numeric spans and desktop-only; below the breakpoint the page
+  stacks. The article measure is a `3 / 11` span now, not a fixed-width token.
+- The grid is unconditional by route (never `:has()`-guarded). Studio is unaffected
+  because `site.css` code-splits to `(site)` routes and never loads on `/studio`. Page
+  styles are route-scoped (blog / post), kept in the components layer so utilities still
+  win; only shared styles stay global.
+- **Accepted consequences:** above the cap, full-bleed chrome (the footer's grey top rule,
+  the blog-hero glow) is capped to the content width rather than reaching the viewport
+  edges; below the cap (the ~1024–1372 laptop band) content goes edge-to-edge instead of
+  keeping today's gutter. Both are intended, not regressions.
+- Token names are unified into one `-content` family (see NAMING §10). The redundant post
+  content-wrapper element is gone and the post markup carries a single `<header>` landmark.
+
+Clamp removal is **out of scope** (see `spec.md`); the fluid-sizing doc
+(`DYNAMIC_SIZE_UNIT.md`) stays until clamp is actually removed.
 
 ## 4. Libraries and wiring
 
@@ -144,7 +181,7 @@ two-layout design).
 | 6 | GSAP wiring | `gsap` + `@gsap/react` (`useGSAP`); scrollytelling only if animation spec earns it |
 | 7 | Portable Text | `@portabletext/react` + custom components map |
 | 8 | Lint/format | Biome |
-| 9 | Responsive | `lg` sole structural breakpoint; Utopia fluid type/space; intrinsic grid; one container query; `text-balance`/`pretty`; `:has()` cover-less card |
+| 9 | Responsive | sole `desktop` (64rem) breakpoint (default scale cleared); Utopia fluid type/space; intrinsic grid (blog-index route-scoped); one container query; `text-balance`/`pretty`; `:has()` cover-less card — *layout half overturned by #17* |
 | 10 | Icons | inline Figma-exported SVG components, `currentColor` |
 | 11 | CSS files | split stylesheets behind single `app.css` entry |
 | 12 | Color tokens | tiered: primitives in `@theme` → component role tokens; variants reassign role tokens |
@@ -152,3 +189,4 @@ two-layout design).
 | 14 | Testing | none — types, TypeGen, Biome, manual audits |
 | 15 | Social images | build-time `next/og` card per post; singleton OG for index |
 | 16 | Fonts | vendored Geist/Geist Mono, `next/font/local`; TTF doubles for satori |
+| 17 | Layout: body grid (2026-08-06) | one 12-col grid on `<body>`, subgrid relays tracks; per-section/intrinsic page layout overturned (supersedes the layout half of #9); `-content` token family + sole `--breakpoint-desktop`; route-scoped page styles; accepted sub-cap edge-to-edge + capped full-bleed chrome; clamp removal deferred |

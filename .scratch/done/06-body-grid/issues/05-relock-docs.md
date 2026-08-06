@@ -16,9 +16,9 @@ naming doc reflects the new token family — so the docs describe the code that 
 
 **Blocked by:** 03 — One grid on the body + chrome rides it; 04 — Post page rides the body grid.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `IMPLEMENTATION_DECISIONS.md` §3 and the intrinsic-grid half of §9 are re-locked to the single-body-grid decision
-- [ ] `NAMING.md` reflects the new token family (namespaced track + gap, renamed inset, dropped grid + article-measure variables)
-- [ ] The fluid-sizing doc is left in place
-- [ ] The docs match what the code actually ships after tickets 01–04
+- [x] `IMPLEMENTATION_DECISIONS.md` §3 and the intrinsic-grid half of §9 are re-locked to the single-body-grid decision
+- [x] `NAMING.md` reflects the new token family (namespaced track + gap, renamed inset, dropped grid + article-measure variables)
+- [x] The fluid-sizing doc is left in place
+- [x] The docs match what the code actually ships after tickets 01–04

@@ -124,6 +124,27 @@ names), `SANITY_WEBHOOK_SECRET` (named after what it authenticates, matching the
 webhook route; `SANITY_REVALIDATE_SECRET` rejected — "revalidate" is the effect, not
 the caller).
 
+## 10. Layout tokens (the grid family)
+
+The page is one 12-column grid on `<body>` (see `IMPLEMENTATION_DECISIONS.md` §3). Its
+tokens share the `-content` suffix so track, gap, and cap read as one family, and each
+lives in the Tailwind namespace whose utility it should generate:
+
+| Token | Namespace → utility | Role |
+|-------|---------------------|------|
+| `--grid-template-columns-content` | `--grid-template-columns-*` → `grid-cols-content` | the single track: `[start] repeat(12, minmax(0,1fr)) [end]` |
+| `--gap-content` | `--gap-*` → `gap-content` | the inter-column gap |
+| `--container-content` | width cap (family anchor) | the 1372 cap the grid centers within |
+| `--spacing-inset` | `--spacing-*` → `p*-inset` | edge inset below the cap (renamed from `--spacing-gutter`) |
+| `--breakpoint-desktop` | `--breakpoint-*` → `desktop:` | the sole breakpoint (64rem); default `sm`/`md`/`lg`/`xl` scale cleared |
+
+Only two grid lines are named — `start` and `end` — bracketing both the mobile single
+column and the twelve desktop tracks; interior placement uses numeric lines/spans.
+
+Dropped: the old bespoke grid spelling (inline `grid-cols-12` + `gap-grid`) in favour of
+the framework-native track/gap above, and the fixed article measure (`.prose`'s
+`max-inline-size`) — the article now rides a `3 / 11` grid span instead of a width token.
+
 ## Decision log
 
 | # | Decision | Choice |
@@ -145,3 +166,4 @@ the caller).
 | 15 | Query-layer spellings (2026-08-04, revisited during 02-content) | `BLOG_QUERY_RESULT` — TypeGen's casing, confirmed preferred (`BLOG_QUERYResult` superseded); fragments flatten slugs to `"slug": slug.current` — the §3 field lists (`{title, slug}`) name fields, not literal projections |
 | 16 | Fetch layer (2026-08-04, added during 02-content issue 04) | `src/sanity/fetch.ts` with `fetch<Surface>` functions (`fetchBlog`, `fetchCategory`, `fetchPost`, `fetchChrome`, `fetchSlugs`, `fetchCategorySlugs`) |
 | 17 | Cache tags (2026-08-04, revised during 02-content issue 04) | per-post `post:${_id}` tags dropped — detail pages embed prev/next/related from the whole post set, so all post surfaces share the singular `post` tag; `POST_ID_QUERY` + `REFERENCING_POST_IDS_QUERY` deleted with them |
+| 18 | Layout tokens (2026-08-06, body-grid) | `-content` grid family in native namespaces (`--grid-template-columns-content`, `--gap-content`, `--container-content`); `--spacing-gutter`→`--spacing-inset`; sole `--breakpoint-desktop` (default scale cleared); two named lines `start`/`end`; bespoke grid spelling + fixed article-measure width dropped (see §10) |
