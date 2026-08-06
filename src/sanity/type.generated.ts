@@ -393,44 +393,6 @@ export type BLOG_QUERY_RESULT = {
 };
 
 // Source: src/sanity/query.ts
-// Variable: CATEGORY_QUERY
-// Query: {  "blog": *[_type == "blog"][0]{heroHeading, listHeading},  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current},  "posts": *[_type == "post" && $slug in categories[]->slug.current]    | order(date desc){  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}}
-export type CATEGORY_QUERY_RESULT = {
-  blog: {
-    heroHeading: string;
-    listHeading: string;
-  } | null;
-  category: {
-    title: string;
-    slug: string;
-  } | null;
-  posts: Array<{
-    _id: string;
-    title: string;
-    slug: string;
-    cover: {
-      asset: {
-        url: string;
-        metadata: {
-          dimensions: SanityImageDimensions | null;
-          lqip: string | null;
-        } | null;
-      } | null;
-    } | null;
-    date: string;
-    summary: string;
-    categories: Array<{
-      title: string;
-      slug: string;
-    }>;
-  }>;
-  categories: Array<{
-    title: string;
-    slug: string;
-  }>;
-};
-
-// Source: src/sanity/query.ts
 // Variable: POST_QUERY
 // Query: *[_type == "post" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  date,  summary,  cover{asset->{url, metadata{dimensions, lqip}}},  categories[defined(@->)]->{title, "slug": slug.current},  authors[defined(@->)]->{name},  body[]{    ...,    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},    markDefs[]{...}  },  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]    | order(date desc, _id desc)[0]{title, "slug": slug.current},  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]    | order(date asc, _id asc)[0]{title, "slug": slug.current},  "related": array::unique([    ...*[_type == "post" && _id != ^._id        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},    ...*[_type == "post" && _id != ^._id]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}}  ])[0...3]}
 export type POST_QUERY_RESULT = {
@@ -574,20 +536,13 @@ export type CHROME_QUERY_RESULT = {
 // Query: *[_type == "post" && defined(slug.current)].slug.current
 export type SLUGS_QUERY_RESULT = Array<string>;
 
-// Source: src/sanity/query.ts
-// Variable: CATEGORY_SLUGS_QUERY
-// Query: *[_type == "category" && defined(slug.current)].slug.current
-export type CATEGORY_SLUGS_QUERY_RESULT = Array<string>;
-
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '{\n  "blog": *[_type == "blog"][0]{\n    heroHeading,\n    listHeading,\n    "featured": coalesce(\n      featured->{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n      *[_type == "post"] | order(date desc)[0]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n    )\n  },\n  "posts": *[_type == "post"] | order(date desc){\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}\n}': BLOG_QUERY_RESULT;
-    '{\n  "blog": *[_type == "blog"][0]{heroHeading, listHeading},\n  "category": *[_type == "category" && slug.current == $slug][0]{title, "slug": slug.current},\n  "posts": *[_type == "post" && $slug in categories[]->slug.current]\n    | order(date desc){\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}\n}': CATEGORY_QUERY_RESULT;
     '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  date,\n  summary,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  categories[defined(@->)]->{title, "slug": slug.current},\n  authors[defined(@->)]->{name},\n  body[]{\n    ...,\n    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},\n    markDefs[]{...}\n  },\n  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]\n    | order(date desc, _id desc)[0]{title, "slug": slug.current},\n  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]\n    | order(date asc, _id asc)[0]{title, "slug": slug.current},\n  "related": array::unique([\n    ...*[_type == "post" && _id != ^._id\n        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n    ...*[_type == "post" && _id != ^._id]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n  ])[0...3]\n}': POST_QUERY_RESULT;
     '{\n  "header": *[_type == "header"][0]{links, cta},\n  "footer": *[_type == "footer"][0]{columns, copyright, sodaLine},\n  "metadata": *[_type == "metadata"][0]{title, description, ogImage{asset->{url, metadata{dimensions, lqip}}}}\n}': CHROME_QUERY_RESULT;
     '*[_type == "post" && defined(slug.current)].slug.current': SLUGS_QUERY_RESULT;
-    '*[_type == "category" && defined(slug.current)].slug.current': CATEGORY_SLUGS_QUERY_RESULT;
   }
 }

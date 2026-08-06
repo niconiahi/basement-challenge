@@ -62,4 +62,3 @@ export const CHROME_QUERY = defineQuery(`{
 export const SLUGS_QUERY = defineQuery(
   `*[_type == "post" && defined(slug.current)].slug.current`,
 )
-
