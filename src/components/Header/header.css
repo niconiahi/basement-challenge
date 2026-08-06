@@ -42,6 +42,8 @@
       rgb(153 153 153 / 0.25),
       rgb(74 74 74 / 0.25)
     );
+    /* blur what scrolls under the pill so it can't be misread as header text */
+    backdrop-filter: blur(3px);
     color: var(--header-foreground);
     transition: color 0.3s ease;
   }
