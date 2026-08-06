@@ -44,13 +44,13 @@ once.
 
 **Blocked by:** 02 — Blog card grid → route scope; 03 — One grid on the body + chrome rides it.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The content-wrapper element is gone; `main.post` holds the grid via subgrid
-- [ ] Exactly one `<header>` and one `<main>` landmark on the post page; the introduction is a `<section>`
-- [ ] Placements match the tree above; interior spans are desktop-only and the page stacks below the breakpoint
-- [ ] The opening column shows both the summary and the hoisted opening paragraph
-- [ ] Related posts is a flex row bleeding past the `end` line; the shared grid class is deleted
-- [ ] Post detail and introduction styles are post-route-scoped, in the components layer, no framework re-import
-- [ ] The post page renders pixel-identical at desktop, at the breakpoint, and on mobile; keyboard-tab shows intact focus outlines
-- [ ] TypeScript, Sanity TypeGen, and Biome pass
+- [x] The content-wrapper element is gone; `main.post` holds the grid via subgrid
+- [x] Exactly one `<header>` and one `<main>` landmark on the post page; the introduction is a `<section>`
+- [x] Placements match the tree above; interior spans are desktop-only and the page stacks below the breakpoint
+- [x] The opening column shows both the summary and the hoisted opening paragraph
+- [x] Related posts is a flex row bleeding past the `end` line; the shared grid class is deleted
+- [x] Post detail and introduction styles are post-route-scoped, in the components layer, no framework re-import
+- [x] The post page renders pixel-identical at desktop, at the breakpoint, and on mobile; keyboard-tab shows intact focus outlines
+- [x] TypeScript, Sanity TypeGen, and Biome pass

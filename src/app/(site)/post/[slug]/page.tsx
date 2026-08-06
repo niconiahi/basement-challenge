@@ -8,6 +8,11 @@ import { RelatedPosts } from "@/components/related-posts"
 import { fetchPost, fetchSlugs } from "@/sanity/fetch"
 import { composeImageProps } from "@/sanity/image"
 import { Introduction } from "./components/introduction"
+// Route-scoped styles: the post detail rides the body grid via subgrid, and
+// the introduction subgrids one level further. Imported here so they code-split
+// to this route and keep utilities winning (both stay in the components layer).
+import "./post.css"
+import "./components/introduction.css"
 
 export async function generateStaticParams() {
   const slugs = await fetchSlugs()
@@ -59,30 +64,28 @@ export default async function PostPage({
   }
   return (
     <main className="post">
-      <div className="max-w-content mx-auto post-content">
-        <BackLink />
-        <Introduction
-          title={post.title}
-          summary={post.summary}
-          date={post.date}
-          authors={post.authors}
-          categories={post.categories}
-          intro={intro}
+      <BackLink />
+      <Introduction
+        title={post.title}
+        summary={post.summary}
+        date={post.date}
+        authors={post.authors}
+        categories={post.categories}
+        intro={intro}
+      />
+      {cover && (
+        <Image
+          {...cover}
+          alt=""
+          className="hero"
+          priority
+          // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
+          sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
         />
-        {cover && (
-          <Image
-            {...cover}
-            alt=""
-            className="hero"
-            priority
-            // the fluid container: clamp(366px, 65.75vw + 110px, 1372px)
-            sizes="(min-width: 1920px) 1372px, calc(65.75vw + 110px)"
-          />
-        )}
-        {rest.length > 0 && <PostBody value={rest} />}
-        <PrevNextLink prev={post.prev} next={post.next} />
-        <RelatedPosts posts={post.related} />
-      </div>
+      )}
+      {rest.length > 0 && <PostBody value={rest} />}
+      <PrevNextLink prev={post.prev} next={post.next} />
+      <RelatedPosts posts={post.related} />
     </main>
   )
 }

@@ -1,26 +1,32 @@
-/* The post's introduction section: title + lede + meta. Sits full-width on
-   the .post-content grid (post.css) and inherits its 12 columns via subgrid.
-   Imported from app.css (with the rest of the component styles). */
+/* The post's introduction section: title + opening column + information row.
+   Route-scoped (imported by page.tsx) and subgrids the body's tracks one level
+   further (via main.post). @reference exposes the theme + @variant/@apply to
+   this standalone entry; it emits no CSS, so app.css keeps owning the layer
+   order and utilities still win.
+
+   Mobile: one column, title → opening → information (the drawn reorder —
+   information BELOW the intro). Desktop: the 12-col row — title left (start/4),
+   the opening column in cols 7–12 (column 12 left empty), information aligned
+   under it (7/end). */
+
+@reference "../../../../../styles/app.css";
 
 @layer components {
-  /* mobile: one column, title → lede → meta (the drawn reorder — meta BELOW
-     the intro). Desktop: the 12-col row — title left, the 5-col lede in
-     cols 7–12 (column 12 left empty), meta aligned under the lede below. */
-  .post-header {
+  .introduction {
     display: grid;
     grid-template-columns: 1fr;
   }
 
   /* the right column: summary (24px) over the opening paragraph (16px),
      drawn gap 24 (node 9:710) */
-  .post-header .lede {
+  .introduction .opening {
     display: flex;
     flex-direction: column;
     gap: 1.5rem; /* drawn 24 */
     margin-block-start: 6.25rem; /* drawn mobile 101, snapped 100 */
   }
 
-  .post-header .lede .summary {
+  .introduction .opening .summary {
     text-wrap: pretty;
   }
 
@@ -33,7 +39,7 @@
     text-decoration: underline;
   }
 
-  .post-header .meta {
+  .introduction .information {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -41,42 +47,42 @@
     margin-block-start: var(--spacing-fluid-lg); /* 48→80 */
   }
 
-  .post-header .meta .byline {
+  .introduction .information .byline {
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .post-header .meta .dot {
+  .introduction .information .dot {
     inline-size: 4px;
     block-size: 4px;
     background-color: var(--post-muted);
   }
 
-  .post-header .meta .categories {
+  .introduction .information .categories {
     display: flex;
     gap: 4px;
   }
 
   @variant desktop {
-    /* reuse the parent .post-content 12-col grid instead of redefining it —
+    /* subgrid the parent main.post's 12 tracks instead of redefining them —
        one column system, the children align to the same lines */
-    .post-header {
-      grid-column: 1 / -1;
+    .introduction {
+      grid-column: start / end;
       grid-template-columns: subgrid;
     }
 
-    .post-header h1 {
-      grid-column: 1 / 4;
+    .introduction h1 {
+      grid-column: start / 4;
     }
 
-    .post-header .lede {
+    .introduction .opening {
       grid-column: 7 / 12;
       margin-block-start: 0;
     }
 
-    .post-header .meta {
-      grid-column: 7 / 13;
+    .introduction .information {
+      grid-column: 7 / end;
     }
   }
 }

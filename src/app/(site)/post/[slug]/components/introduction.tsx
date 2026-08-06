@@ -14,8 +14,9 @@ type IntroductionProps = Pick<
   intro: Post["body"] | null
 }
 
-// The post's introduction: title (cols 1/4) + lede (cols 7/12) + meta row,
-// laid out on the .post-header grid in post.css.
+// The post's introduction: title (start/4) + opening column (7/12) +
+// information row, subgridding the body's 12 tracks one level further. It is a
+// <section>, not a landmark — the page's sole <header> is the site chrome.
 export function Introduction({
   title,
   summary,
@@ -25,13 +26,13 @@ export function Introduction({
   intro,
 }: IntroductionProps) {
   return (
-    <header className="post-header">
+    <section className="introduction">
       <h1 className="text-heading">{title}</h1>
-      <div className="lede">
+      <div className="opening">
         <p className="summary text-lede">{summary}</p>
         {intro && <PostIntro value={intro} />}
       </div>
-      <div className="meta">
+      <div className="information">
         <p className="byline text-label">
           <time dateTime={date}>
             {longDate.format(new Date(date))}
@@ -48,6 +49,6 @@ export function Introduction({
           ))}
         </div>
       </div>
-    </header>
+    </section>
   )
 }

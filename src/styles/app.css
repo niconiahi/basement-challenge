@@ -7,9 +7,6 @@
 @import "./components/chip.css";
 @import "../components/PostCard/post-card.css";
 @import "./components/tabs.css";
-@import "./components/post-grid.css";
-@import "./components/post.css";
-@import "../app/(site)/post/[slug]/components/introduction.css";
 
 @layer base {
   /* the site is dark by design; declaring it opts out of Chrome's Auto Dark

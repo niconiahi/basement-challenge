@@ -88,9 +88,9 @@ export function PostBody({
   value: PostBodyValue
 }) {
   return (
-    <div className="prose">
+    <section className="prose">
       <PortableText value={value} components={components} />
-    </div>
+    </section>
   )
 }
 
