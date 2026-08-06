@@ -35,6 +35,12 @@
     },
     "rules": {
       "preset": "recommended",
+      "correctness": {
+        "noUnknownFunction": {
+          "level": "error",
+          "options": { "ignore": ["fluid"] }
+        }
+      },
       "a11y": {
         "useSemanticElements": "off",
         "useFocusableInteractive": "off",
