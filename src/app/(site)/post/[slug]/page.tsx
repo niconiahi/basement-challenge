@@ -1,18 +1,18 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
-import { BackLink } from "@/components/back-link"
-import { PostBody } from "@/components/post-body"
-import { PrevNextLink } from "@/components/prev-next-link"
-import { RelatedPosts } from "@/components/related-posts"
 import { fetchPost, fetchSlugs } from "@/sanity/fetch"
 import { composeImageProps } from "@/sanity/image"
-import { Introduction } from "./components/introduction"
+import { BackLink } from "./components/BackLink"
+import { Introduction } from "./components/Introduction"
+import { PostBody } from "./components/PostBody"
+import { PrevNextLink } from "./components/PrevNextLink"
+import { RelatedPosts } from "./components/RelatedPosts"
 // Route-scoped styles: the post detail rides the body grid via subgrid, and
 // the introduction subgrids one level further. Imported here so they code-split
 // to this route and keep utilities winning (both stay in the components layer).
 import "./post.css"
-import "./components/introduction.css"
+import "./components/Introduction/introduction.css"
 
 export async function generateStaticParams() {
   const slugs = await fetchSlugs()

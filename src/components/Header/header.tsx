@@ -1,6 +1,6 @@
 import Link from "next/link"
-import { BasementIcon } from "@/components/basement-icon"
-import { MenuIcon } from "@/components/menu-icon"
+import { BasementIcon } from "@/components/BasementIcon"
+import { MenuIcon } from "@/components/MenuIcon"
 import type { CHROME_QUERY_RESULT } from "@/sanity/type.generated"
 
 // Logo / nav / actions are the pill's three justify-between children. The nav

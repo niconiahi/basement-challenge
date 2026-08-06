@@ -75,14 +75,18 @@
     12rem
   ); /* 100→192, between page sections; drawn 190 snapped per the 4px rule */
 
-  /* the 1372 container is an implicit 12-col grid: 12×85 + 11×32 = 1372.
-     Desktop widths are column spans (card 436 = 4, lede 553 = 5, article
-     904 = 8, post-header row 1255 = 11) — use grid-cols-content + gap-content
-     and col-span-*, never pixel widths; 85 is emergent, deliberately untokenized.
-     See .scratch/03-pages/research/design-system-values.md */
-  --grid-template-columns-content: [start]
-    repeat(12, minmax(0, 1fr)) [end]; /* the shared 12-col track — the one grid definition; sections apply it, their children subgrid in */
-  --container-content: 85.75rem; /* 1372 cap; fills viewport minus gutters below that */
+  /* the 1840 container is an implicit 16-col grid: 16×85 + 15×32 = 1840.
+     The middle 12 (start→end) carry the drawn content (card 436 = 4, lede
+     553 = 5, article 904 = 8, post-header row 1255 = 11); the outer 2+2
+     (far-start→start, end→far-end) are the full-bleed margin. Desktop widths
+     are column spans — use grid-cols-content + gap-content and col-span-* /
+     the named lines, never pixel widths; 85 is emergent, deliberately
+     untokenized. See .scratch/03-pages/research/design-system-values.md */
+  --grid-template-columns-content: [far-start]
+    repeat(2, minmax(0, 1fr)) [start]
+    repeat(12, minmax(0, 1fr)) [end]
+    repeat(2, minmax(0, 1fr)) [far-end]; /* the shared 16-col track — the one grid definition; sections apply it, their children subgrid in */
+  --container-content: 115rem; /* 1840 cap; fills viewport minus gutters below that */
 
   /* fluid type — consumed by the text-<role> utilities in typography.css;
      not --text-* because that namespace would generate colliding utilities */

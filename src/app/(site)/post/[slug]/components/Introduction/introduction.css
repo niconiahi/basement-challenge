@@ -9,7 +9,7 @@
    the opening column in cols 7–12 (column 12 left empty), information aligned
    under it (7/end). */
 
-@reference "../../../../../styles/app.css";
+@reference "../../../../../../styles/app.css";
 
 @layer components {
   .introduction {

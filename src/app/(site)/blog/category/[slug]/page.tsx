@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { CategoryTabs } from "@/components/category-tabs"
-import { PostGrid } from "@/components/post-grid"
 import {
   fetchCategory,
   fetchCategorySlugs,
 } from "@/sanity/fetch"
+import { CategoryTabs } from "../../components/CategoryTabs"
+import { PostGrid } from "../../components/PostGrid"
 
 // One prerendered page per category: same shell as the index, no featured
 // slot, posts containing the category.

@@ -46,6 +46,10 @@
      and its prev/next take the centered 8-col span (cols 3–10). */
   @variant desktop {
     .post {
+      /* span start → far-end (the only bleed is the related row, rightward);
+         left edge stays at start so children count from start. Content
+         children default to the middle 12 (start / end) below */
+      grid-column: start / far-end;
       display: grid;
       grid-template-columns: subgrid;
     }
@@ -192,10 +196,10 @@
     margin-block-end: var(--spacing-grid); /* 12→32 */
   }
 
-  /* the card row: mobile stacks (one card per row); desktop is the drawn
-     off-grid flex row of fixed 436px cards. gap = the grid gutter either way;
-     align-items:stretch (the flex default) keeps the cards equal-height with
-     the CTA sunk to the bottom, matching today's grid row. */
+  /* the card row: mobile stacks (one card per row); desktop rides the grid as
+     three 4-column cards (col 3 → far-end). gap = the grid gutter either way;
+     the row's own tracks keep the cards equal-height with the CTA sunk to the
+     bottom. */
   .post .related .posts {
     display: flex;
     flex-direction: column;
@@ -206,13 +210,12 @@
     display: grid; /* the card stretches to the row height */
   }
 
-  /* desktop: title takes columns 1–2 (left-aligned with the hero h1), the
-     card row starts at column 3. Each card is the drawn fixed 436px, so three
-     cards + gaps overrun the ~10-column slot and the last one deliberately
-     bleeds past the container's right edge (layout-measurements.md). */
+  /* desktop: title takes the first 2 columns (left-aligned with the hero h1);
+     the card row runs col 3 → far-end, so its 12 tracks hold three cards of 4
+     columns each, the last bleeding into the far-end margin. */
   @variant desktop {
     .post .related {
-      grid-column: start / end;
+      grid-column: start / far-end;
       display: grid;
       grid-template-columns: subgrid;
       align-items: start;
@@ -223,16 +226,14 @@
       margin-block-end: 0;
     }
 
-    /* min-width:0 lets the wider row overflow rightward instead of stretching
-       its column span */
     .post .related .posts {
-      grid-column: 3 / end;
-      flex-direction: row;
-      min-width: 0;
+      grid-column: 3 / far-end;
+      display: grid;
+      grid-template-columns: subgrid;
     }
 
     .post .related .posts li {
-      flex: 0 0 27.25rem; /* drawn 436 */
+      grid-column: span 4;
     }
   }
 

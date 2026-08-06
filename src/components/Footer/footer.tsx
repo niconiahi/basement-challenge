@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import wordmark from "@/assets/footer-wordmark.svg"
-import { SodaIcon } from "@/components/soda-icon"
+import { SodaIcon } from "@/components/SodaIcon"
 import type { CHROME_QUERY_RESULT } from "@/sanity/type.generated"
 
 export function Footer({

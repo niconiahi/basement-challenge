@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
-import { CategoryTabs } from "@/components/category-tabs"
 import { PostCard } from "@/components/PostCard"
-import { PostGrid } from "@/components/post-grid"
 import { orderByCover } from "@/lib/order-posts"
 import { fetchBlog } from "@/sanity/fetch"
+import { CategoryTabs } from "./components/CategoryTabs"
+import { PostGrid } from "./components/PostGrid"
 
 // Title/description/OG inherit from the root layout's singleton metadata.
 export const metadata: Metadata = {

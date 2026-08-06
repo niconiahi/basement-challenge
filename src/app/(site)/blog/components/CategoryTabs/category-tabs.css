@@ -1,7 +1,13 @@
 /* Category filter tabs — mono label row, active black / inactive grey
    (design-system-values.md, CategoryTabs). The drawn 390 frame overflows the
    viewport (row clipped mid-BRANDING), so the row scrolls instead of
-   wrapping. */
+   wrapping.
+
+   Route-scoped now (imported by the blog layout, code-split to /blog): the
+   @reference exposes the theme + utilities to this standalone entry for
+   @apply; it emits no CSS, so app.css keeps owning the layer order. */
+
+@reference "../../../../../styles/app.css";
 
 @layer components {
   .tabs {

@@ -1,12 +1,11 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./typography.css";
-@import "./components/header.css";
-@import "./components/footer.css";
+@import "../components/Header/header.css";
+@import "../components/Footer/footer.css";
 @import "../components/Button/button.css";
-@import "./components/chip.css";
+@import "../components/CategoryChip/category-chip.css";
 @import "../components/PostCard/post-card.css";
-@import "./components/tabs.css";
 
 @layer base {
   /* the site is dark by design; declaring it opts out of Chrome's Auto Dark

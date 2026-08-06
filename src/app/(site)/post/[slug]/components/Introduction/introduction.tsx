@@ -1,7 +1,7 @@
-import { CategoryChip } from "@/components/category-chip"
-import { PostIntro } from "@/components/post-body"
+import { CategoryChip } from "@/components/CategoryChip"
 import { longDate } from "@/lib/date"
 import type { POST_QUERY_RESULT } from "@/sanity/type.generated"
+import { PostIntro } from "../PostBody"
 
 type Post = NonNullable<POST_QUERY_RESULT>
 

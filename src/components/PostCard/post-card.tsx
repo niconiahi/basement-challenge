@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import { CategoryChip } from "@/components/category-chip"
+import { CategoryChip } from "@/components/CategoryChip"
 import { shortDate } from "@/lib/date"
 import { composeImageProps } from "@/sanity/image"
 import type { PostPreview } from "@/sanity/query"
