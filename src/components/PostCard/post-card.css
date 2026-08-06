@@ -58,7 +58,9 @@
     color: var(--card-date);
   }
 
-  .post-card h3 {
+  /* the title is <h3> in grid/related placement and <h2> in the featured slot
+     (document-outline correctness), so match both */
+  .post-card :is(h2, h3) {
     /* text-title in grid placement; the featured query upgrades it to the
        text-heading role — @apply'd here so the swap stays in this layer */
     @apply text-title;
@@ -85,7 +87,7 @@
       --chip-background: var(--color-grey-dark);
     }
 
-    .post-card h3 {
+    .post-card :is(h2, h3) {
       @apply text-heading;
     }
   }
