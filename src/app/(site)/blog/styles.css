@@ -52,11 +52,15 @@
     z-index: -1;
     top: 35%;
     left: 50%;
-    translate: -50% 0;
     width: max(127.5vw, 806px);
     height: max(64.8vw, 535px);
     border-radius: 50%;
     background: linear-gradient(#ff4d00 2.9%, #000000 45%);
+    /* HeroGlow (client) sets --glow-dx/--glow-dy to nudge the arc toward the
+       pointer; the transition eases it. Defaults keep the static centered glow
+       when JS is off / reduced-motion. */
+    translate: calc(-50% + var(--glow-dx, 0px)) var(--glow-dy, 0px);
+    transition: translate 300ms ease-out;
     filter: blur(25px);
     /* ponytail: the omitted Figma grain darkens the glow ~13% on average —
        approximate with flat opacity so the arc matches the frame's render */

@@ -7,6 +7,7 @@ import { fetchBlog } from "@/sanity/fetch"
 import { composeImageProps } from "@/sanity/image"
 import { BlogList } from "./components/BlogList"
 import { BlogScroll } from "./components/BlogScroll"
+import { HeroGlow } from "./components/HeroGlow"
 
 // The /post hero is a larger download than the featured card cover (different
 // `sizes`), so route prefetch alone doesn't warm it. Preload it at hero
@@ -44,6 +45,7 @@ export default async function BlogPage() {
     <main className="blog">
       <BlogScroll />
       <section className="blog-hero">
+        <HeroGlow />
         <h1 className="text-display">{blog.heroHeading}</h1>
         <div className="featured @container/featured">
           <PostCard.Root post={blog.featured}>
