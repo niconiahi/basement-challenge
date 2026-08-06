@@ -37,6 +37,25 @@ Design file: see `FIGMA.md`. Research inputs: `research/device_sizes_and_fluid_f
   variants; element choice stays free for a11y-correct heading levels.
   Two layers, each doing what it's shaped for: single-purpose type styles are
   utilities; multi-property component identities are component classes.
+- **Two token layers, no mixing: primitive → component token → use.** The palette is
+  five primitives (`--color-black/white/grey/grey-dark/grey-light/accent`); a global
+  semantic layer (`--color-surface`, `--color-text`…) would be indirection pointing one
+  place, so there isn't one. Instead **every** component declares its own role tokens on
+  its root and reads only those — never a primitive inline. `.button` →
+  `--button-background/-foreground/-highlight`; `.post-card` → `--card-background/-date/
+  -title/-summary`; `.footer` → `--footer-background/-foreground/-border/-heading/-muted`;
+  likewise `.header`, `.tabs`, `.blog-hero`, `.post`, `.chip`. One rule, repeated
+  everywhere: a primitive appears **only** on the right-hand side of a `--<component>-*`
+  declaration; every consuming rule (`color`, `background`, `border`) reads the component
+  token. This makes dark colorways a token swap (`.post` reassigns `--chip-background`;
+  the featured card reassigns `--card-*`) and keeps the pattern uniform so there's nothing
+  to remember per-file. Type follows the same shape — role utilities wrap the
+  `--fluid-text-*` primitives; markup means the role, not the size.
+  - Exceptions, both narrow: gradient/shadow *effects* keep raw literals (Button's
+    highlight, the blog-hero glow, the header pill gradient) — they're effects, not color
+    roles; and `.chip` reads `var(--chip-background, var(--color-white))` with an inline
+    fallback rather than a root default, because a root default would shadow the value
+    ancestors inherit down to reassign it.
 - **Stylesheet organization: split files, one entry.** `src/styles/app.css` does
   `@import "tailwindcss"` then imports `theme.css`, `typography.css`, and
   `components/*.css` (one file per design-system component). One entry keeps
