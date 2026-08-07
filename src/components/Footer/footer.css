@@ -141,6 +141,7 @@
 
     .footer .wordmark {
       grid-column: start / end;
+      margin-left: 0;
       scale: none;
     }
   }
