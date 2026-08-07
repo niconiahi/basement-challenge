@@ -21,7 +21,7 @@ export function Footer({
                 <li key={link._key}>
                   <Link
                     href={link.href}
-                    className="text-semibold-sm link-sweep"
+                    className="text-semibold-sm link-fill"
                   >
                     {link.label}
                   </Link>
