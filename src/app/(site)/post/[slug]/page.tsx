@@ -28,7 +28,6 @@ export async function generateMetadata({
   const post = await fetchPost(slug)
   if (!post) return {}
   return {
-    title: post.title,
     description: post.summary,
     alternates: { canonical: `/post/${slug}` },
   }

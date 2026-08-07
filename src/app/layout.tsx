@@ -32,9 +32,9 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 })
 
-// Site-wide metadata rides the CMS `metadata` singleton: title (also the
-// template for per-page titles), description, and the exported 1200×630 OG
-// frame that covers every route without its own opengraph-image file.
+// Site-wide metadata rides the CMS `metadata` singleton: title (fixed across
+// every route), description, and the exported 1200×630 OG frame that covers
+// every route without its own opengraph-image file.
 export async function generateMetadata(): Promise<Metadata> {
   const { metadata } = await fetchChrome()
   const title = metadata.title
@@ -47,7 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : "http://localhost:3000",
     ),
-    title: { default: title, template: `%s — ${title}` },
+    // the tab always reads the site title — post pages no longer set their own
+    title,
     description: metadata.description,
     openGraph: {
       images: [
