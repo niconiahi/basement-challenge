@@ -7,9 +7,6 @@ import "./post-grid.css"
 
 const PAGE_SIZE = 6
 
-// The only client surface: reveal six cards per LOAD MORE click, button gone
-// when the list is exhausted. The grid itself is intrinsic (auto-fit minmax
-// in this component's post-grid.css) — no layout component class.
 export function PostGrid({
   posts,
   text,

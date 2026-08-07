@@ -1,16 +1,3 @@
-/* Blog route styles — index + category. Route-scoped (imported by the blog
-   layout, code-split to these pages only), kept in the components layer so
-   utilities still win (app.css owns the layer order; the framework itself is
-   not re-imported here). Type roles are applied as text-* classes on the
-   elements in the page JSX, not @apply'd here.
-   Every clamp transcribed from the blog-index gap-fill in
-   design-system-values.md (mobile→desktop drawn pairs, 4px-snapped). The
-   hero's top padding composes the floating header (offset + nav height) with
-   the nav→heading gap 12→96.
-
-   @reference exposes the theme tokens + @variant to this standalone entry; it
-   emits no CSS, so app.css keeps owning the layer order. */
-
 @reference "../../../styles/app.css";
 
 @layer components {
@@ -20,7 +7,7 @@
       3.1274rem +
       12.8105vw,
       18.5rem
-    ); /* 100→296: heading→featured, featured→section end */
+    ); 
     --blog-hero-background: var(--color-black);
     --blog-hero-foreground: var(--color-white);
     position: relative;
@@ -33,19 +20,12 @@
       2.3113rem +
       6.9281vw,
       10.625rem
-    ); /* 64→170 */
-    /* end gap as padding, not a slot margin — a bottom margin would collapse
-       out of the section (overflow: clip makes no BFC) and drain the black
-       field into the light section */
+    ); 
+
     padding-block-end: var(--hero-gap);
-    /* edge inset now lives on the body grid; a duplicate here would double it.
-       Accepted per spec: the hero glow is now capped to the content width
-       above the cap rather than reaching the viewport edges. */
+
   }
 
-  /* the orange glow — blurred ellipse, orange arc fading to the black field
-     by its middle. ponytail: the Figma grain (fractal-noise overlay) is
-     omitted — texture, not geometry. */
   .blog-hero::before {
     content: "";
     position: absolute;
@@ -56,15 +36,12 @@
     height: max(64.8vw, 535px);
     border-radius: 50%;
     background: linear-gradient(#ff4d00 2.9%, #000000 45%);
-    /* HeroGlow (client) sets --glow-dx/--glow-dy to nudge the arc toward the
-       pointer; the transition eases it. Defaults keep the static centered glow
-       when JS is off / reduced-motion. */
+
     translate: calc(-50% + var(--glow-dx, 0px))
       var(--glow-dy, 0px);
     transition: translate 300ms ease-out;
     filter: blur(25px);
-    /* ponytail: the omitted Figma grain darkens the glow ~13% on average —
-       approximate with flat opacity so the arc matches the frame's render */
+
     opacity: 0.85;
     animation: blog-hero-drift 4s ease-in-out infinite;
   }
@@ -81,14 +58,11 @@
     }
   }
 
-  /* type role (text-semibold-xl) applied on the <h1> in the page JSX */
   .blog-hero h1 {
-    max-inline-size: 66.25rem; /* drawn 1059 */
+    max-inline-size: 66.25rem; 
     text-wrap: balance;
   }
 
-  /* the featured slot: full-width mobile, the centered 8-col article measure
-     (904 = 56.5rem) at the container */
   .blog-hero .featured {
     inline-size: min(100%, 56.5rem);
     margin-inline: auto;
@@ -105,27 +79,23 @@
       0.3627rem +
       2.6144vw,
       3.5rem
-    ); /* 16→56 */
+    ); 
     padding-block-end: clamp(
       2.5rem,
       2.0539rem +
       1.8301vw,
       4.25rem
-    ); /* 40→68 */
-    /* edge inset now lives on the body grid; a duplicate here would double it */
+    ); 
+
   }
 
-  /* type role (text-semibold-xl) applied on the <h2> in the page JSX.
-     No text-wrap: balance here — it re-breaks to even the lines out
-     ("Knowledge Is / Meant…"), while the drawn comp wraps greedily
-     ("Knowledge Is Meant / to Be Shared") */
   .blog-list h2 {
     margin-block-end: clamp(
       9.75rem,
       9.1765rem +
       2.3529vw,
       12rem
-    ); /* 156→192 */
+    ); 
   }
 
   .blog-list .tabs {
@@ -134,16 +104,9 @@
       0.049rem +
       2.8758vw,
       3.5rem
-    ); /* 12→56 */
+    ); 
   }
 
-  /* full-bleed shell, same subgrid relay as the /post page. main rides the
-     whole track (far-start → far-end) so each section's background reaches
-     the viewport edges at every width — on mobile the far tracks are the two
-     inset gutters, on desktop the outer 2+2 columns. Every section subgrids
-     the tracks back in and its content children take start / end. The
-     featured card keeps its own 8-col measure via inline-size, so it only
-     needs the content span. */
   .blog {
     grid-column: far-start / far-end;
     display: grid;
@@ -161,9 +124,7 @@
   }
 
   @variant desktop {
-    /* drawn 787 = exactly 7 tracks (7×85 + 6×32), starting at content col 3;
-       numeric lines count from far-start on the 16-track subgrid, so content
-       col 3 opens at line 5 */
+
     .blog .blog-list h2 {
       grid-column: 3 / 10;
     }

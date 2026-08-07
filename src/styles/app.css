@@ -12,9 +12,7 @@
 @import "../components/PostCard/post-card.css";
 
 @layer base {
-  /* the site is dark by design; declaring it opts out of Chrome's Auto Dark
-     Mode, which otherwise repaints the #000 fields blue-grey and leaves the
-     root canvas true-black (the band above the header) */
+
   :root {
     color-scheme: dark;
   }
@@ -29,9 +27,6 @@
     outline-offset: 2px;
   }
 
-  /* brand cursors (public/cursor*.svg): white arrow everywhere, accent arrow
-     over interactive targets; hotspot 5 3 = the arrow tip. Safari doesn't do
-     SVG cursors and falls back to the stock ones after the comma. */
   body {
     cursor:
       url("/cursor.svg") 5 3,

@@ -2,18 +2,7 @@
 import { usePathname } from "next/navigation"
 import { useEffect } from "react"
 
-// The mobile drawer hangs well below the header pill, over surfaces the
-// pill's own trigger line (HeaderInvert) never sees. Each drawer link — and
-// the CTA — gets its own 1px IntersectionObserver band pinned at its own
-// vertical midline, so a [data-invert-surface] crossing it flips that link
-// alone: the links invert one by one as a light surface passes behind them.
-// Rebuilt on the popover's toggle event (closed drawer links have no boxes
-// to measure) and on resize.
-// ponytail: one observer per link — 7 at most, only while the drawer is
-// open — mirrors HeaderInvert's exact-threshold approach.
 export function MenuInvert() {
-  // Surfaces are re-queried per route: they mount/unmount on client
-  // navigation while this component stays mounted in the layout.
   const pathname = usePathname()
   useEffect(() => {
     const nav =
@@ -23,8 +12,6 @@ export function MenuInvert() {
     const surfaces = document.querySelectorAll(
       "[data-invert-surface]",
     )
-    // Clear stale inversion carried over from the previous route before
-    // bailing on a route with no surfaces (e.g. a post page).
     for (const el of links)
       el.removeAttribute("data-invert")
     if (!nav || !surfaces.length) return
@@ -36,7 +23,6 @@ export function MenuInvert() {
       ios = []
       for (const el of links) {
         const r = el.getBoundingClientRect()
-        // drawer closed: the link has no box — nothing to observe
         if (!r.height) {
           el.removeAttribute("data-invert")
           continue

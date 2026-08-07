@@ -11,29 +11,15 @@ import type {
   CHROME_QUERY_RESULT,
 } from "@/sanity/type.generated"
 
-// Every fetch is tagged (SYSTEM_DESIGN §5): post content rides `post`, chrome
-// rides `chrome`. Detail pages carry `post` too: the guarantee is that no
-// grid card or prev/next/related link can ever point at a nonexistent post —
-// any publish/unpublish/delete refreshes every surface that could dangle
-// (revalidation is lazy, so this costs one refetch per page on its next
-// visit).
-
-// The whole tag vocabulary — the webhook route revalidates these same
-// constants, so the two sides can't drift apart.
 export const TAG = {
   post: "post",
   chrome: "chrome",
 } as const
 
-// The featured sub-shape is type-trusted (spec rule): runtime enforces only
-// non-nullness; the innards keep the generated card fragment type, parsed at
-// the post card's image composer.
 type Featured = NonNullable<
   NonNullable<BLOG_QUERY_RESULT["blog"]>["featured"]
 >
 
-// The whole blog index shape; categories filter the returned posts in-memory
-// client-side, so there's no per-category fetch.
 export const BLOG_SCHEMA = v.object({
   heroHeading: v.pipe(v.string(), v.nonEmpty()),
   listHeading: v.pipe(v.string(), v.nonEmpty()),
@@ -56,9 +42,6 @@ export async function fetchBlog() {
   return { ...result, blog }
 }
 
-// The ogImage sub-shape is type-trusted: runtime enforces only non-nullness;
-// the innards keep the generated query type and are fully parsed by the
-// image-props composer.
 type MetadataOgImage = NonNullable<
   NonNullable<CHROME_QUERY_RESULT["metadata"]>["ogImage"]
 >
@@ -89,7 +72,6 @@ export function fetchSlugs() {
   )
 }
 
-// The post_page singleton's labels, joined into POST_QUERY.
 export const POST_PAGE_SCHEMA = v.object({
   relatedHeading: v.pipe(v.string(), v.nonEmpty()),
   readMore: v.pipe(v.string(), v.nonEmpty()),

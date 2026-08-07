@@ -11,16 +11,10 @@ type IntroductionProps = Pick<
   Post,
   "title" | "summary" | "date" | "authors" | "categories"
 > & {
-  // shared-element view-transition names pair these parts with the source card
   slug: string
-  // the opening paragraph (body[0]) — pulled up from the article into the
-  // lede column by the page; null when the body doesn't start with a block
   intro: Post["body"] | null
 }
 
-// The post's introduction: title (start/4) + opening column (7/12) +
-// information row, subgridding the body's 12 tracks one level further. It is a
-// <section>, not a landmark — the page's sole <header> is the site chrome.
 export function Introduction({
   slug,
   title,
@@ -37,8 +31,7 @@ export function Introduction({
         share="vt-title"
         default="none"
       >
-        {/* face in introduction.css (text-post-heading) — a utility class
-            here would win the layer order over the component rule */}
+
         <h1>{title}</h1>
       </ViewTransition>
       <div className="opening">

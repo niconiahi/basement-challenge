@@ -1,5 +1,3 @@
-// Mobile nav hamburger — Figma export (icon-inventory.md); here it is the
-// stroke, not a fill, that becomes currentColor.
 export function MenuIcon() {
   return (
     <svg

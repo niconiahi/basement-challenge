@@ -4,8 +4,6 @@ import { parseBody } from "next-sanity/webhook"
 import * as v from "valibot"
 import { TAG } from "@/sanity/fetch"
 
-// The webhook is a trust boundary with external callers, so the body is
-// safeParsed (400 on failure), not the throwing parse the singletons use.
 const WEBHOOK_BODY_SCHEMA = v.object({
   _type: v.pipe(v.string(), v.nonEmpty()),
 })
@@ -19,8 +17,6 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Third arg skips parseBody's 3s content-lake consistency wait — the handler
-  // runs no queries, so there is nothing to wait for.
   const { isValidSignature, body } = await parseBody(
     request,
     secret,
@@ -47,10 +43,6 @@ export async function POST(request: NextRequest) {
   return Response.json({ revalidated: tags })
 }
 
-// The document → tags mapping (SYSTEM_DESIGN §5): post/category/author
-// publishes bust all post surfaces, so no grid card or prev/next/related link
-// ever points at a nonexistent post; the blog singleton busts chrome plus
-// post (it carries the featured pick); the other singletons are chrome only.
 function tagsFor(type: string): string[] {
   switch (type) {
     case "post":

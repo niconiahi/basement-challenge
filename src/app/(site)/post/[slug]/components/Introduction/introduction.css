@@ -1,14 +1,3 @@
-/* The post's introduction section: title + opening column + information row.
-   Route-scoped (imported by page.tsx) and subgrids the body's tracks one level
-   further (via main.post). @reference exposes the theme + @variant/@apply to
-   this standalone entry; it emits no CSS, so app.css keeps owning the layer
-   order and utilities still win.
-
-   Mobile: one column, title → opening → information (the drawn reorder —
-   information BELOW the intro). Desktop: the 12-col row — title left (start/4),
-   the opening column in cols 7–12 (column 12 left empty), information aligned
-   under it (7/end). */
-
 @reference "../../../../../../styles/app.css";
 
 @layer components {
@@ -17,19 +6,15 @@
     grid-template-columns: 1fr;
   }
 
-  /* the drawn post-heading face (40→38) — @apply'd so the JSX stays bare;
-     a utility class there would outrank component-layer placement rules */
   .introduction h1 {
     @apply text-post-heading;
   }
 
-  /* the right column: summary (24px) over the opening paragraph (16px),
-     drawn gap 24 (node 9:710) */
   .introduction .opening {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem; /* drawn 24 */
-    margin-block-start: 6.25rem; /* drawn mobile 101, snapped 100 */
+    gap: 1.5rem; 
+    margin-block-start: 6.25rem; 
   }
 
   .introduction .opening .summary {
@@ -41,7 +26,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-grid);
-    margin-block-start: var(--spacing-fluid-lg); /* 48→80 */
+    margin-block-start: var(--spacing-fluid-lg); 
   }
 
   .introduction .information .byline {
@@ -56,16 +41,13 @@
     background-color: var(--post-muted);
   }
 
-  /* the drawn mobile information row is date · authors only — the chips
-     appear at desktop */
   .introduction .information .categories {
     display: none;
     gap: 4px;
   }
 
   @variant desktop {
-    /* subgrid the parent main.post's 12 tracks instead of redefining them —
-       one column system, the children align to the same lines */
+
     .introduction {
       grid-column: start / end;
       grid-template-columns: subgrid;

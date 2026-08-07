@@ -1,11 +1,6 @@
-/* Category chip — 13 SemiBold label, px-2, deliberately unrounded. Text is
-   grey-light in every context (locked resolution: the post meta row's #E6E6E6
-   is a stray); the background is a role token dark surfaces reassign
-   (--chip-background: grey-dark on the featured card and post meta row). */
-
 @layer components {
   .chip {
-    /* type role (text-semibold-xs) applied on the <span> in category-chip.tsx */
+
     --chip-foreground: var(--color-grey-light);
     display: inline-flex;
     align-items: center;

@@ -8,9 +8,6 @@ import { composeImageProps } from "@/sanity/image"
 import type { POST_QUERY_RESULT } from "@/sanity/type.generated"
 import "./post-body.css"
 
-// The Studio schema already requires an http(s) href on the link annotation;
-// the renderer re-parses it so `href={undefined}` is impossible and invalid
-// published data hard-fails instead of degrading to plain text.
 const LINK_SCHEMA = v.object({
   href: v.pipe(v.string(), v.url()),
 })
@@ -19,7 +16,6 @@ export type PostBodyValue = NonNullable<
   NonNullable<POST_QUERY_RESULT>["body"]
 >
 
-// PT custom quote object (design-system-values.md §AttributedQuote).
 function AttributedQuote({
   value,
 }: {
@@ -40,10 +36,6 @@ function AttributedQuote({
   )
 }
 
-// The PT → JSX map. Body h2s carry text-semibold-lg (the page h1 owns the
-// larger text-post-heading face); links are external by schema, so new-tab anchors with
-// rel="noopener"; the two custom objects are the inline image and the
-// attributed quote (design-system-values.md §PostBody).
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
@@ -74,7 +66,6 @@ const components: PortableTextComponents = {
         <Image
           {...image}
           alt=""
-          // the article column caps the fluid container at 904px
           sizes="(min-width: 1208px) 904px, calc(65.75vw + 110px)"
         />
       )
@@ -95,9 +86,6 @@ export function PostBody({
   )
 }
 
-// The opening paragraph lives in the header's right column (below the
-// summary), not the article body — the drawn header (node 9:710). It's still
-// body[0], so it reuses the same PT component map (links, etc.).
 export function PostIntro({
   value,
 }: {

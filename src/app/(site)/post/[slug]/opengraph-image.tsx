@@ -9,8 +9,6 @@ import {
   fetchSlugs,
 } from "@/sanity/fetch"
 
-// Same params as the page, so the image prerenders (and revalidates)
-// alongside it instead of rendering on demand.
 export async function generateStaticParams() {
   const slugs = await fetchSlugs()
   return slugs.map((slug) => ({ slug }))
@@ -20,12 +18,9 @@ export const alt = "basement blog"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-// ponytail: satori can't read CSS variables — --color-black / --color-white
-// hand-mirrored from src/styles/app.css.
 const black = "#000000"
 const white = "#E6E6E6"
 
-// The TTFs never change at runtime — read once per process, not per render.
 const fonts = Promise.all([
   readFile(
     join(
@@ -41,9 +36,6 @@ const fonts = Promise.all([
   ),
 ])
 
-// The share card in the site's typographic language: mono uppercase site
-// label, semibold title, mono uppercase date + categories. Rides the tagged
-// fetchPost, so it revalidates with the page.
 export default async function Image({
   params,
 }: {

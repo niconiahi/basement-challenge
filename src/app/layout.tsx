@@ -32,22 +32,16 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 })
 
-// Site-wide metadata rides the CMS `metadata` singleton: title (fixed across
-// every route), description, and the exported 1200×630 OG frame that covers
-// every route without its own opengraph-image file.
 export async function generateMetadata(): Promise<Metadata> {
   const { metadata } = await fetchChrome()
   const title = metadata.title
   const ogImage = composeImageProps(metadata.ogImage)
   return {
-    // ponytail: no custom-domain env var yet — Vercel's production URL,
-    // localhost otherwise; swap for a SITE_URL env when a domain lands.
     metadataBase: new URL(
       process.env.VERCEL_PROJECT_PRODUCTION_URL
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : "http://localhost:3000",
     ),
-    // the tab always reads the site title — post pages no longer set their own
     title,
     description: metadata.description,
     openGraph: {

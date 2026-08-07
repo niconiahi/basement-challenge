@@ -5,9 +5,6 @@ import type { PostPreview } from "@/sanity/query"
 import { CategoryTabs } from "../CategoryTabs"
 import { PostGrid } from "../PostGrid"
 
-// Client-side category filter: all posts arrive from the index fetch, so
-// tabs just narrow the in-memory list — no navigation. PostGrid is keyed on
-// the active slug so its "load more" window resets when the filter changes.
 export function BlogList({
   posts,
   categories,

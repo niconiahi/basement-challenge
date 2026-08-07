@@ -1,22 +1,14 @@
-/* The post body: the article column (.prose) and the header's opening column
-   (.intro), both rendered from PortableText here. Route-scoped (imported by
-   post-body.tsx). @reference exposes the theme tokens + @apply to this
-   standalone entry; it emits no CSS, so app.css keeps owning the layer order
-   and utilities still win. Placement on the body grid (cols 3–10) stays in
-   the route's styles.css — the parent main.post owns where its children sit. */
-
 @reference "../../../../../../styles/app.css";
 
 @layer components {
-  /* the article column: placed on the content grid (cols 3–10) by styles.css;
-     block rhythm 48→80, heading → paragraph 16→24 (the card pair) */
+
   .post .prose {
     margin-block-start: clamp(
       2.5rem,
       0.8497rem +
       6.7974vw,
       9rem
-    ); /* 40→144 */
+    ); 
   }
 
   .prose > * + * {
@@ -24,7 +16,7 @@
   }
 
   .prose h2 + * {
-    margin-block-start: var(--spacing-card); /* 16→24 */
+    margin-block-start: var(--spacing-card); 
   }
 
   .prose p,
@@ -49,21 +41,17 @@
     border-radius: 6px;
   }
 
-  /* type role text-semibold-sm (14→16/600) on the <figcaption> in
-     post-body.tsx; snapped from the drawn 13→16 off-palette size */
   .prose .quote figcaption {
     display: flex;
     align-items: baseline;
     gap: 8px;
-    margin-block-start: 1.5rem; /* drawn 24 */
+    margin-block-start: 1.5rem; 
   }
 
   .prose .quote .role {
     color: var(--post-muted);
   }
 
-  /* the header's opening paragraph (PostIntro), rendered into the
-     introduction's lede column but styled here alongside the article body */
   .post .intro p {
     @apply text-regular-sm;
     text-wrap: pretty;

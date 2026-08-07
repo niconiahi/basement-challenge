@@ -1,10 +1,3 @@
-/* Category filter tabs — mono label row, active black / inactive grey
-   (design-system-values.md, CategoryTabs). The drawn 390 frame overflows the
-   viewport (row clipped mid-BRANDING), so the row scrolls instead of
-   wrapping. Route-scoped (imported by the blog layout, code-split to /blog);
-   app.css owns the layer order. The mono-label type role is applied as a
-   text-mono-md class on the <nav> in the JSX, not @apply'd here. */
-
 @layer components {
   .tabs {
     --tabs-foreground: var(--color-grey);
@@ -15,28 +8,22 @@
       1.2451rem +
       1.0458vw,
       2.5rem
-    ); /* 24→40 */
+    ); 
     overflow-x: auto;
-    scrollbar-width: none; /* the drawn row is chromeless; it still scrolls */
-    /* overflow-x:auto makes this a scroll container on both axes, clipping the
-       focus outline (accent, offset 2px → 4px overhang) at the box edge: block
-       axis always, inline axis for the first/last tab at scroll-start/end. Pad
-       4px all round so the ring fits; negative inline margin cancels the indent
-       so the row stays aligned. */
+    scrollbar-width: none; 
+
     padding: 4px;
     margin-inline: -4px;
     white-space: nowrap;
     color: var(--tabs-foreground);
   }
 
-  /* Safari < 18.2 has no scrollbar-width */
   .tabs::-webkit-scrollbar {
     display: none;
   }
 
   .tabs button {
-    /* strip native chrome, inherit the mono-label row (buttons don't inherit
-       text-transform/letter-spacing from the UA sheet) */
+
     padding: 0;
     border: none;
     background: none;
@@ -44,7 +31,7 @@
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
-    /* cursor comes from the app-wide brand-cursor rule on button (app.css) */
+
   }
 
   .tabs button[aria-current] {

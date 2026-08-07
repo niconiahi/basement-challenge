@@ -12,8 +12,6 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion: "2026-08-04",
-  // Next's tagged data cache owns caching; the API CDN would serve stale
-  // results to the very refetch a webhook revalidation triggers.
   useCdn: false,
   perspective: "published",
 })

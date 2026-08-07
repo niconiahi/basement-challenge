@@ -7,8 +7,6 @@ import {
 } from "@/sanity/fragment"
 import type { BLOG_QUERY_RESULT } from "@/sanity/type.generated"
 
-// The skinny post every card consumes — aliased from the generated type,
-// never hand-written (NAMING §4).
 export type PostPreview =
   NonNullable<BLOG_QUERY_RESULT>["posts"][number]
 

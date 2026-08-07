@@ -1,13 +1,3 @@
-/* Two hover treatments for links, both accent-colored:
-
-   .link-tint — the text itself fades to the accent color.
-
-   .link-fill — the text fills with the accent from left to right on hover,
-   like liquid flowing across. Clipping the background to the glyphs makes the
-   real color transparent, so the resting color must come in through
-   --link-fill-base (currentColor would resolve to the transparent color) —
-   surfaces that recolor these links set the var, not `color`. */
-
 @layer components {
   .link-tint {
     --link-tint-color: var(--color-accent);

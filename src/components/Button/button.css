@@ -1,18 +1,7 @@
-/* Buttons over one class (IMPLEMENTATION_DECISIONS §2). Two kinds from Figma —
-   `.primary` (Main Button: h-36 px-32 rounded-8, radial bottom highlight +
-   inset hairlines) and `.secondary` (Secondary Button: px-8 py-4 rounded-4,
-   flat, mono line-height 0.9). Colorways are scoped under the kind because
-   `.primary.dark` (black) and `.secondary.dark` (accent/orange) diverge —
-   there is no bare `.light`/`.dark`. Each colorway only reassigns the role
-   tokens --button-background / --button-foreground / --button-highlight; the
-   base reads them, and the hover is the house black↔white inversion (same
-   tokens, swapped). Values from design-system-values.md (Button sections). */
-
 @layer components {
   .button {
     @apply text-mono-md;
-    /* dark defaults so an unmatched/colorway-less combo renders visibly, and
-       so a consumer may still theme via the tokens directly (post-card CTA) */
+
     --button-background: var(--color-black);
     --button-foreground: var(--color-white);
     --button-highlight: rgb(190 190 190 / 0.3);
@@ -22,8 +11,7 @@
     width: fit-content;
     background-color: var(--button-background);
     color: var(--button-foreground);
-    /* house black↔white inversion eases on hover instead of snapping; header
-       already scoped this to its CTA — base it so LOAD MORE and the rest match */
+
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
@@ -44,7 +32,7 @@
   }
 
   .button.secondary {
-    /* same face as the base's text-mono-md, tighter 0.9 leading */
+
     @apply text-mono-button;
     align-items: flex-end;
     padding: 4px 8px;

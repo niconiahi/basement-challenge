@@ -1,6 +1,3 @@
-// The basement. wordmark — Figma export (icon-inventory.md), single fill
-// becomes currentColor. Tight viewBox from basement-wordmark.svg; the navs
-// draw it 107 wide inside their 123×46 logo frame.
 export function BasementIcon() {
   return (
     <svg

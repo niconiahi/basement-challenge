@@ -1,6 +1,3 @@
-// "Proud Member of SoDA" badge — Figma export (icon-inventory.md). Two-tone
-// (grey plate + black glyphs): the one icon whose fills stay baked, no
-// currentColor.
 export function SodaIcon() {
   return (
     <svg

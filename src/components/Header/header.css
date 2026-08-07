@@ -1,19 +1,12 @@
-/* Chrome nav pill — geometry transcribed from layout-measurements.md and
-   design-system-values.md (Header/Nav): 366×40 → 1372×50, top offset 12→24
-   (drawn 23, 4px-snapped), radius 10, padding 8/16 mobile flipping to 16/8
-   at lg (drawn 7.5, snapped). The gradient endpoints are component-local
-   Figma literals, not tokens. */
-
 @layer components {
-  /* the chrome "material": translucent gradient over a backdrop blur, shared
-     by the pill and the mobile nav panel */
+
   .glass {
     background: linear-gradient(
       90deg,
       rgb(153 153 153 / 0.25),
       rgb(74 74 74 / 0.25)
     );
-    /* blur what scrolls under the surface so it can't be misread as its text */
+
     backdrop-filter: blur(8px);
   }
 
@@ -23,19 +16,16 @@
       0.5588rem +
       0.7843vw,
       1.5rem
-    ); /* 12→24 */
+    ); 
     --header-height: clamp(
       2.5rem,
       2.3407rem +
       0.6536vw,
       3.125rem
-    ); /* 40→50 */
+    ); 
     --header-foreground: var(--color-white);
     --header-current: var(--color-accent);
-    /* sticky pill: stays pinned --header-offset from the top on scroll. Takes
-       flow space (unlike the old absolute pill), so it sits ON its own row.
-       Rides the body grid full-width — the cap, centering and inset all live
-       on the body now. */
+
     grid-column: start / end;
     position: sticky;
     top: var(--header-offset);
@@ -52,19 +42,10 @@
     transition: color 0.3s ease;
   }
 
-  /* while a light surface sits behind the pill (HeaderInvert toggles the attr
-     as it crosses under the pill's bottom edge), invert to dark-on-light: the
-     foreground flips — currentColor carries the logo + hamburger with it — and
-     the CTA takes the light colorway. The orange current-section accent and
-     the translucent gradient pill are left as drawn. */
   .header[data-invert] {
     --header-foreground: var(--color-black);
   }
 
-  /* drawer links invert one by one — each carries its own data-invert,
-     toggled by MenuInvert at the link's own midline. The current-section
-     accent stays orange either way. link-fill clips the background to the
-     glyphs, so recoloring goes through --link-fill-base, not color. */
   .header nav ul a[data-invert]:not([aria-current]) {
     --link-fill-base: var(--color-black);
   }
@@ -83,8 +64,6 @@
     --button-highlight: rgb(190 190 190 / 0.3);
   }
 
-  /* the drawn 123×46 logo frame: wordmark 107 wide, centered, overflowing
-     the 40/50-high pill without clipping it */
   .header .logo {
     width: 123px;
     height: 46px;
@@ -116,7 +95,6 @@
     gap: 8px;
   }
 
-  /* mobile: the nav is a popover panel dropped below the pill */
   .header nav {
     position: fixed;
     top: calc(
@@ -133,18 +111,12 @@
     color: var(--header-foreground);
   }
 
-  /* setting display on the element itself would beat the UA
-     :not(:popover-open){display:none} and pin it open — scope it to open */
   .header nav:popover-open {
     display: flex;
     opacity: 1;
     translate: 0 0;
   }
 
-  /* animate the drawer in/out: discrete transitions keep display/overlay
-     live until the fade ends; @starting-style is the from-state on open.
-     flex-direction lives here (not on :popover-open) so the exiting drawer
-     keeps its column layout instead of reflowing into a row mid-fade. */
   .header nav {
     flex-direction: column;
     opacity: 0;
@@ -168,12 +140,10 @@
     flex-direction: column;
   }
 
-  /* inline 8 + the panel's 8 = 16, the same line the pill's wordmark starts
-     on (8 pill padding + 8 logo inset) */
   .header nav li a {
     display: block;
     padding: 8px;
-    /* follows the pill's invert flip; drawer/current rules override the var */
+
     --link-fill-base: var(--header-foreground);
   }
 
@@ -186,13 +156,10 @@
       padding-inline: 16px 8px;
     }
 
-    /* actions holds only the hamburger, gone at lg */
     .header .actions {
       display: none;
     }
 
-    /* the nav dissolves so its <ul> and CTA become the pill's middle and
-       right justify-between children, after the logo, exactly as drawn */
     .header nav {
       display: contents;
     }

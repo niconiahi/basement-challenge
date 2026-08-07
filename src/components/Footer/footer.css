@@ -1,24 +1,9 @@
-/* Chrome footer — outer geometry from layout-measurements.md (334→550
-   full-bleed), internal padding from icon-inventory.md's secondary answer
-   (top 20→36, bottom 8→16, both 4px-snapped), gaps 12→16 / 4→8, SoDA glyph
-   12→24 tall, top rule Basement Grey.
-
-   Type is not sized here: the roles (text-mono-sm headings + text-mono-xs bottom,
-   text-semibold-sm links) are applied as classes on the elements in footer.tsx.
-   The comps drew a smaller off-palette footer scale (mono 12→14, links 12→16,
-   bottom 9→14) that no typekit role carries, so it was snapped to the nearest
-   roles per the type-system decision — accept the small visual delta.
-
-   Remaining sizes are authored with fluid(min, max) — the endpoints are the
-   mobile/desktop-frame values, the clamp interpolation is filled in at build by
-   postcss/fluid.mjs, snapped to the --spacing 4px grid. */
-
 @layer components {
   .footer {
     --footer-space-sm: fluid(
       --spacing(2),
       --spacing(4)
-    ); /* 8→16 */
+    ); 
     --footer-background: var(--color-black);
     --footer-foreground: var(--color-white);
     --footer-border: var(--color-grey);
@@ -27,17 +12,13 @@
     height: fluid(
       --spacing(84),
       --spacing(138)
-    ); /* 336→552 */
+    ); 
     padding-block: fluid(--spacing(5), --spacing(9))
-      var(--footer-space-sm); /* 20→36 / 8→16 */
+      var(--footer-space-sm); 
     border-top: 1px solid var(--footer-border);
     background: var(--footer-background);
     color: var(--footer-foreground);
-    /* bleeds to the full-bleed margin lines at every width so the background,
-       top rule, and watermark reach the viewport edges; content children stay
-       start/end via .footer > *. Relays the body tracks via subgrid so the
-       columns can place on them; align-content distributes the three rows over
-       the fixed height (was justify-content on the old flex column). */
+
     grid-column: far-start / far-end;
     display: grid;
     grid-template-columns: subgrid;
@@ -49,9 +30,6 @@
     grid-column: start / end;
   }
 
-  /* mobile: three content-sized columns spread across the row; lg: column
-     starts 234 apart = every second track of the implicit 12-col grid
-     (2×85 + 2×32), so each column is a 2-track span at tracks 1/3/5 */
   .footer .columns {
     display: flex;
     justify-content: flex-start;
@@ -61,12 +39,9 @@
   .footer .columns nav {
     display: flex;
     flex-direction: column;
-    gap: fluid(--spacing(3), --spacing(4)); /* 12→16 */
+    gap: fluid(--spacing(3), --spacing(4)); 
   }
 
-  /* type role text-mono-sm (14) on the <h2> in footer.tsx; only the accent
-     color is footer-specific. Snapped to the typekit role — the drawn 12→16
-     off-palette size is dropped (typekit has no such range). */
   .footer .columns h2 {
     color: var(--footer-heading);
   }
@@ -74,31 +49,23 @@
   .footer .columns ul {
     display: flex;
     flex-direction: column;
-    gap: fluid(--spacing(1), --spacing(2)); /* 4→8 */
+    gap: fluid(--spacing(1), --spacing(2)); 
   }
 
-  /* type role text-semibold-sm (16/600) on the <a> in footer.tsx; snapped from
-     the drawn 12→16 off-palette size to the nearest static UI role */
   .footer .columns a {
     white-space: nowrap;
   }
 
-  /* drawn 413.7 wide on the 390 frame — full-bleed on mobile so the watermark
-     fuses with the viewport edges, content-width at lg (drawn 1378 ≈ the 1372
-     container, normalized) */
   .footer .wordmark {
     grid-column: far-start / far-end;
     width: 100%;
     max-width: none;
     height: auto;
     margin-left: --spacing(2);
-    /* visual-only exaggeration — transforms don't take layout space and the
-       footer's overflow:clip eats the spill, so no scroll */
+
     scale: 1.1;
   }
 
-  /* type role text-mono-xs (14) on the <div> in footer.tsx; snapped from
-     the drawn 8→16 off-palette size */
   .footer .bottom {
     display: flex;
     justify-content: space-between;
@@ -111,17 +78,16 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    gap: var(--footer-space-sm); /* 8→16 */
+    gap: var(--footer-space-sm); 
   }
 
   .footer .soda svg {
-    height: fluid(--spacing(3), --spacing(6)); /* 12→24 */
+    height: fluid(--spacing(3), --spacing(6)); 
     width: auto;
   }
 
   @variant desktop {
-    /* re-enter the body tracks via subgrid instead of re-deriving them; the
-       inter-column gap is inherited from the body grid */
+
     .footer .columns {
       display: grid;
       grid-template-columns: subgrid;

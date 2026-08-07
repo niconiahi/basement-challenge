@@ -1,4 +1,3 @@
-// Structural prop type so every query's inline category shape fits.
 export function CategoryChip({
   category,
 }: {

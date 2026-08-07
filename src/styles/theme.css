@@ -13,99 +13,83 @@
   --color-grey-light: #c4c4c4;
   --color-accent: #ff4d00;
 
-  /* the app has one breakpoint (the desktop frame); the default sm/md/lg/xl
-     scale is cleared and every width-conditional rule uses @variant desktop */
   --breakpoint-*: initial;
   --breakpoint-desktop: 64rem;
 
-  /* fluid- prefix, not bare sm/md/lg — those names would shadow Tailwind's
-     --container scale in the width-family utilities (w, max-w, basis) */
   --spacing-inset: clamp(
     0.75rem,
     0.5588rem +
     0.7843vw,
     1.5rem
-  ); /* 12→24; edge inset from the viewport edge — --container-content caps the width */
+  ); 
   --gap-content: clamp(
     0.75rem,
     0.4314rem +
     1.3072vw,
     2rem
-  ); /* 12→32; the 12-col grid's inter-column gap */
+  ); 
   --spacing-grid: clamp(
     0.75rem,
     0.4314rem +
     1.3072vw,
     2rem
-  ); /* 12→32, the smallest rhythm step */
+  ); 
   --spacing-card: clamp(
     1rem,
     0.8725rem +
     0.5229vw,
     1.5rem
-  ); /* 16→24 */
+  ); 
   --spacing-fluid-sm: clamp(
     1.5rem,
     1.3725rem +
     0.5229vw,
     2rem
-  ); /* 24→32 */
+  ); 
   --spacing-fluid-md: clamp(
     2.5rem,
     2.2451rem +
     1.0458vw,
     3.5rem
-  ); /* 40→56, drawn 55 snapped per the 4px rule */
+  ); 
   --spacing-fluid-lg: clamp(
     3rem,
     2.4902rem +
     2.0915vw,
     5rem
-  ); /* 48→80 */
+  ); 
   --spacing-fluid-xl: clamp(
     5rem,
     4.5539rem +
     1.8301vw,
     6.75rem
-  ); /* 80→108 */
+  ); 
   --spacing-fluid-2xl: clamp(
     6.25rem,
     4.7843rem +
     6.0131vw,
     12rem
-  ); /* 100→192, between page sections; drawn 190 snapped per the 4px rule */
+  ); 
 
-  /* the 1840 container is an implicit 16-col grid: 16×85 + 15×32 = 1840.
-     The middle 12 (start→end) carry the drawn content (card 436 = 4, lede
-     553 = 5, article 904 = 8, post-header row 1255 = 11); the outer 2+2
-     (far-start→start, end→far-end) are the full-bleed margin. Desktop widths
-     are column spans — use grid-cols-content + gap-content and col-span-* /
-     the named lines, never pixel widths; 85 is emergent, deliberately
-     untokenized. See .scratch/03-pages/research/design-system-values.md */
   --grid-template-columns-content: [far-start]
     repeat(2, minmax(0, 1fr)) [start]
     repeat(12, minmax(0, 1fr)) [end]
-    repeat(2, minmax(0, 1fr)) [far-end]; /* the shared 16-col track — the one grid definition; sections apply it, their children subgrid in */
-  --container-content: 115rem; /* 1840 cap; fills viewport minus gutters below that */
+    repeat(2, minmax(0, 1fr)) [far-end]; 
+  --container-content: 115rem; 
 
-  /* fluid type — consumed by the text-<weight>-<size> utilities in
-     typography.css; not --text-* because that namespace would generate
-     colliding utilities. 1:1 with the Figma text styles: Mobile is the
-     clamp minimum, Desktop the maximum (390→1920). */
   --fluid-text-semibold-xl: clamp(
     2.5rem,
     1.9265rem +
     2.3529vw,
     4.75rem
-  ); /* 40→76 */
+  ); 
   --fluid-text-semibold-lg: clamp(
     1.5rem,
     1.277rem +
     0.915vw,
     2.375rem
-  ); /* 24→38 */
-  /* lg LH 110%→95% and LS -3%→-4% interpolate as absolute lengths,
-     numerically coupled to --fluid-text-semibold-lg's 24→38 endpoints */
+  ); 
+
   --fluid-text-semibold-lg-leading: clamp(
     1.65rem,
     1.4955rem +
@@ -123,8 +107,8 @@
     0.7157rem +
     0.6536vw,
     1.5rem
-  ); /* 14→24 */
-  /* md LH 130%→110% and LS 0→-3%, coupled to the 14→24 endpoints */
+  ); 
+
   --fluid-text-semibold-md-leading: clamp(
     1.1375rem,
     1.0069rem +
@@ -142,32 +126,32 @@
     0.6863rem +
     0.2614vw,
     1rem
-  ); /* 12→16 */
+  ); 
   --fluid-text-regular-md: clamp(
     1.25rem,
     1.1863rem +
     0.2614vw,
     1.5rem
-  ); /* 20→24 */
+  ); 
   --fluid-text-regular-sm: clamp(
     0.875rem,
     0.8431rem +
     0.1307vw,
     1rem
-  ); /* 14→16 */
+  ); 
   --fluid-text-mono-sm: clamp(
     0.75rem,
     0.7181rem +
     0.1307vw,
     0.875rem
-  ); /* 12→14 */
+  ); 
   --fluid-text-mono-xs: clamp(
     0.5625rem,
     0.4828rem +
     0.3268vw,
     0.875rem
-  ); /* 9→14 */
-  /* xs LH 120%→140%, coupled to the 9→14 endpoints */
+  ); 
+
   --fluid-text-mono-xs-leading: clamp(
     0.675rem,
     0.5348rem +
@@ -175,13 +159,10 @@
     1.225rem
   );
 
-  /* the post-heading face crosses kit roles: 40/90% mobile (xl's end) →
-     38/95% desktop (lg's end); the ~36px line box holds at both ends, so
-     the leading is a plain length in the utility (typography.css) */
   --fluid-text-post-heading: clamp(
     2.375rem,
     2.5319rem +
     -0.1307vw,
     2.5rem
-  ); /* 40→38 */
+  ); 
 }

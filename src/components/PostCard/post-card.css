@@ -1,16 +1,5 @@
-/* One card for both placements. Featured is a named container
-   (`@container/featured` on the wrapper); inside it the card flips to the dark
-   colorway and, past 512px of slot width, takes the drawn desktop row form.
-   Grid cards live in an unnamed context, so the featured queries are false.
-   Placement no longer drives the CTA — the caller composes Summary presence and
-   the Action colorway class (see post-card.tsx). Values from
-   design-system-values.md (PostCard sections + the mobile-card gap-fill). */
-
-/* the card title's drawn face — 24/110%/-3% on BOTH breakpoints, off the
-   fluid kit. Colocated here (not typography.css) since the card is its only
-   consumer; possible because app.css imports this file directly. */
 @utility text-card-title {
-  font-size: 1.5rem; /* 24, static on both breakpoints */
+  font-size: 1.5rem; 
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -20,7 +9,7 @@
   .post-card {
     --card-background: rgb(
       252 252 252 / 0.25
-    ); /* Figma literal, not a token */
+    ); 
     --card-date: var(--color-grey);
     --card-title: var(--color-black);
     --card-summary: var(--color-grey-light);
@@ -29,22 +18,20 @@
       0.3725rem +
       0.5229vw,
       1rem
-    ); /* 8→16 */
+    ); 
     --card-cover-height: clamp(
       6.875rem,
       6.4608rem +
       1.6993vw,
       8.5rem
-    ); /* 110→136 */
+    ); 
     display: flex;
     flex-direction: column;
     gap: var(--spacing-card);
     padding: var(--spacing-card);
     border-radius: 16px;
     background-color: var(--card-background);
-    /* ponytail: Figma "Glass" effect ≈ backdrop blur + specular rim; true
-       refraction has no CSS equivalent — paste the Figma node link if the
-       values need to match exactly */
+
     --card-rim-top: rgb(255 255 255 / 0.8);
     --card-rim: rgb(255 255 255 / 0.45);
     backdrop-filter: blur(16px);
@@ -68,7 +55,6 @@
     gap: var(--card-text-gap);
   }
 
-  /* text clusters at the top; the Action sinks to the bottom of the card */
   .post-card .action {
     margin-top: auto;
   }
@@ -77,11 +63,8 @@
     color: var(--card-date);
   }
 
-  /* the title is <h3> in grid/related placement and <h2> in the featured slot
-     (document-outline correctness), so match both */
   .post-card :is(h2, h3) {
-    /* the drawn card-title face (static 24 on both breakpoints); the
-       featured query upgrades it to text-semibold-lg */
+
     @apply text-card-title;
     color: var(--card-title);
   }
@@ -95,12 +78,11 @@
     color: var(--card-summary);
   }
 
-  /* featured placement, any width: dark colorway */
   @container featured (min-width: 0) {
     .post-card {
       --card-background: rgb(
         58 58 58 / 0.25
-      ); /* Figma literal, not a token */
+      ); 
       --card-date: var(--color-grey-light);
       --card-title: var(--color-white);
       --chip-background: var(--color-grey-dark);
@@ -113,9 +95,6 @@
     }
   }
 
-  /* wide featured slot: the drawn desktop row form. 512 ≈ the 8-col slot's
-     width at the lg viewport (904/1372 × content(1024) ≈ 516), keeping the
-     flip aligned with the page's single breakpoint. */
   @container featured (min-width: 512px) {
     .post-card {
       flex-direction: row;
@@ -138,12 +117,10 @@
       gap: 24px;
     }
 
-    /* row form centers the whole group, so the Action rejoins the flow */
     .post-card .action {
       margin-top: 0;
     }
 
-    /* a cover-less featured post: let the text column take the row */
     .post-card:not(:has(.cover)) .body {
       flex: 1;
       width: auto;

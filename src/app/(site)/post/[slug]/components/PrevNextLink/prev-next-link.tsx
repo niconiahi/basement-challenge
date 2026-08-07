@@ -1,12 +1,8 @@
 import Link from "next/link"
 import "./prev-next-link.css"
 
-// Structural type: POST_QUERY's prev/next projection.
 type Adjacent = { title: string; slug: string } | null
 
-// Prev/next by date (computed in GROQ — oldest has no prev, newest no next):
-// grey secondary buttons with typed arrows; the mono title labels are
-// desktop-only (hidden below 64rem here, matching the mobile frames).
 export function PrevNextLink({
   prev,
   next,

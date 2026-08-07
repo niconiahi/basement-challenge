@@ -1,9 +1,3 @@
-/* Prev/next navigation — grey secondary buttons + mono title labels
-   (desktop-only labels; the mobile frames drop them). Route-scoped (imported by
-   prev-next-link.tsx). @reference exposes the theme tokens + @variant to this
-   standalone entry; it emits no CSS, so app.css keeps owning the layer order.
-   Placement on the article column (cols 3–10) stays in post.css. */
-
 @reference "../../../../../../styles/app.css";
 
 @layer components {
