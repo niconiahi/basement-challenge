@@ -56,8 +56,10 @@
     background-color: var(--post-muted);
   }
 
+  /* the drawn mobile information row is date · authors only — the chips
+     appear at desktop */
   .introduction .information .categories {
-    display: flex;
+    display: none;
     gap: 4px;
   }
 
@@ -80,6 +82,10 @@
 
     .introduction .information {
       grid-column: 7 / end;
+    }
+
+    .introduction .information .categories {
+      display: flex;
     }
   }
 }
