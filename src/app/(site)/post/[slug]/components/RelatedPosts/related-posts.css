@@ -71,5 +71,7 @@
     ); /* Figma literal, not a token */
     --card-date: var(--color-grey-light);
     --card-title: var(--color-white);
+    --card-rim-top: rgb(255 255 255 / 0.25);
+    --card-rim: rgb(255 255 255 / 0.12);
   }
 }
