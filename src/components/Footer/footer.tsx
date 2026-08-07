@@ -23,7 +23,7 @@ export function Footer({
                 <li key={link._key}>
                   <Link
                     href={link.href}
-                    className="text-ui-strong"
+                    className="text-ui-strong link-sweep"
                   >
                     {link.label}
                   </Link>

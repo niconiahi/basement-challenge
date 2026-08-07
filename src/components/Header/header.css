@@ -57,12 +57,6 @@
     --header-foreground: var(--color-black);
   }
 
-  .header .button.primary {
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
-  }
-
   .header[data-invert] .button.primary {
     --button-background: var(--color-white);
     --button-foreground: var(--color-black);

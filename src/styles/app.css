@@ -3,6 +3,7 @@
 @import "./theme.css";
 @import "./typography.css";
 @import "./view-transitions.css";
+@import "./link.css";
 
 @import "../components/Header/header.css";
 @import "../components/Footer/footer.css";
@@ -26,5 +27,20 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+
+  /* brand cursors (public/cursor*.svg): white arrow everywhere, accent arrow
+     over interactive targets; hotspot 5 3 = the arrow tip. Safari doesn't do
+     SVG cursors and falls back to the stock ones after the comma. */
+  body {
+    cursor: url("/cursor.svg") 5 3, auto;
+  }
+
+  a,
+  button,
+  label,
+  select,
+  summary {
+    cursor: url("/cursor-pointer.svg") 5 3, pointer;
   }
 }
