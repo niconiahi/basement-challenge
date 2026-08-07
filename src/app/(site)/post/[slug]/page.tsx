@@ -90,8 +90,15 @@ export default async function PostPage({
         </ViewTransition>
       )}
       {rest.length > 0 && <PostBody value={rest} />}
-      <PrevNextLink prev={post.prev} next={post.next} />
-      <RelatedPosts posts={post.related} />
+      <PrevNextLink
+        prev={post.prev}
+        next={post.next}
+        text={post.page}
+      />
+      <RelatedPosts
+        posts={post.related}
+        text={post.page}
+      />
     </main>
   )
 }

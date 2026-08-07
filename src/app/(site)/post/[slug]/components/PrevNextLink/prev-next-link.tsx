@@ -10,9 +10,11 @@ type Adjacent = { title: string; slug: string } | null
 export function PrevNextLink({
   prev,
   next,
+  text,
 }: {
   prev: Adjacent
   next: Adjacent
+  text: { prev: string; next: string }
 }) {
   if (!prev && !next) return null
   return (
@@ -20,7 +22,7 @@ export function PrevNextLink({
       {prev && (
         <Link href={`/post/${prev.slug}`}>
           <span className="button secondary grey">
-            Previous
+            {text.prev}
           </span>
           <span className="text-mono-md">
             {prev.title}
@@ -33,7 +35,7 @@ export function PrevNextLink({
             {next.title}
           </span>
           <span className="button secondary grey">
-            Next
+            {text.next}
           </span>
         </Link>
       )}

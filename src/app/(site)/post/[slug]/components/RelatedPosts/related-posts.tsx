@@ -7,15 +7,17 @@ import "./related-posts.css"
 // breakpoint it stacks. No LOAD MORE, so no client component.
 export function RelatedPosts({
   posts,
+  text,
 }: {
   posts: PostPreview[]
+  text: { relatedHeading: string; readMore: string }
 }) {
   if (posts.length === 0) return null
   return (
     <section className="related">
       {/* face in related-posts.css (text-post-heading) — a utility class
           here would win the layer order over the component rule */}
-      <h2>Related Posts</h2>
+      <h2>{text.relatedHeading}</h2>
       <ul className="posts">
         {posts.map((post) => (
           <li key={post._id}>
@@ -31,7 +33,7 @@ export function RelatedPosts({
                 </PostCard.Title>
                 <PostCard.Categories />
                 <PostCard.Action className="button secondary dark">
-                  Read more
+                  {text.readMore}
                 </PostCard.Action>
               </PostCard.Body>
             </PostCard.Root>
