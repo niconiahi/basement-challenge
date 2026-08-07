@@ -22,6 +22,11 @@
     width: fit-content;
     background-color: var(--button-background);
     color: var(--button-foreground);
+    /* house black↔white inversion eases on hover instead of snapping; header
+       already scoped this to its CTA — base it so LOAD MORE and the rest match */
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   .button.primary {
