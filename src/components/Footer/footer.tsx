@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import wordmark from "@/assets/footer-wordmark.svg"
+import wordmark from "@/assets/vectors/footer-wordmark.svg"
 import { SodaIcon } from "@/components/SodaIcon"
 import type { CHROME_QUERY_RESULT } from "@/sanity/type.generated"
 
@@ -31,7 +31,7 @@ export function Footer({
           </nav>
         ))}
       </div>
-      {/* decorative display art, not an icon component (icon-inventory.md) */}
+
       <Image className="wordmark" src={wordmark} alt="" />
       <div className="bottom text-mono-xs">
         <p>{footer.copyright}</p>
