@@ -72,6 +72,14 @@
   object-fit: cover;
 }
 
+/* --- no cover cross-fade: the old snapshot vanishes instantly, so only the
+       new one rides the group tween — one image shrinking/growing, no ghost
+       layer from the differing card/hero crops --- */
+::view-transition-old(.vt-cover) {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
 /* --- let clicks reach the live page while the morph overlay is up --- */
 ::view-transition {
   pointer-events: none;
