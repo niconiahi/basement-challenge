@@ -32,7 +32,7 @@ Design file: see `FIGMA.md`. Research inputs: `research/device_sizes_and_fluid_f
   - **No cva, no tailwind-variants, no tailwind-merge, no clsx.** A deliberate
     departure from basement's own `cn` soup (verified in their `website-2k25`).
 - **Type-kit as `@utility` classes** — one utility per Figma type style
-  (`text-display`, `text-body`, `text-mono-label`…), bundling
+  (`text-semibold-xl`, `text-regular-sm`, `text-mono-md`…), bundling
   size/leading/tracking/transform. Atomic and composable with responsive/hover
   variants; element choice stays free for a11y-correct heading levels.
   Two layers, each doing what it's shaped for: single-purpose type styles are

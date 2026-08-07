@@ -85,11 +85,10 @@ Layout-only components (`PostGrid`) get no component class — utilities cover t
 
 ## 7. Type-kit utilities (`src/styles/typography.css`)
 
-Scheme: **`text-<role>`**, lower-kebab, roles named after Figma type styles; mono
-styles carry a `mono-` infix. Provisional roster — exact roster read off the Typekit
-frame when `typography.css` is built:
+Scheme: **`text-<weight>-<size>`**, lower-kebab, one utility per Figma type style
+pair (mobile + desktop Typekit frames); mono styles carry a `mono-` infix:
 
-`text-display`, `text-heading`, `text-title`, `text-body`, `text-mono-label`
+`text-semibold-xl`, `text-semibold-sm`, `text-regular-md`, `text-mono-xs`, `text-mono-button`
 
 Never name a *color* token after a type role — `text-<x>` would collide.
 

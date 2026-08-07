@@ -8,7 +8,7 @@ to change them without hand-doing any math.
 Every fluid token is one line:
 
 ```css
---fluid-text-display: clamp(2.5rem, 1.9265rem + 2.3529vw, 4.75rem); /* 40→76 */
+--fluid-text-semibold-xl: clamp(2.5rem, 1.9265rem + 2.3529vw, 4.75rem); /* 40→76 */
 ```
 
 - `clamp(MIN, PREFERRED, MAX)` returns `PREFERRED`, but never below `MIN` or
@@ -35,7 +35,7 @@ change them you must regenerate **every** token.
 
 ## How each argument is computed
 
-Take `--fluid-text-display`: Figma gives **40px on mobile, 76px on desktop**.
+Take `--fluid-text-semibold-xl`: Figma gives **40px on mobile, 76px on desktop**.
 
 ### MIN and MAX — trivial, just px ÷ 16
 
@@ -106,8 +106,8 @@ Tempting, but it's more code and worse behavior, not less:
 
 ```css
 /* the "simple" version — actually 2 values split across two blocks */
---fluid-text-display: 2.5rem;
-@media (min-width: 1024px) { :root { --fluid-text-display: 4.75rem; } }
+--fluid-text-semibold-xl: 2.5rem;
+@media (min-width: 1024px) { :root { --fluid-text-semibold-xl: 4.75rem; } }
 ```
 
 - Longer, and every token now has two values to keep in sync.

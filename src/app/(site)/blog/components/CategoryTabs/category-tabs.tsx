@@ -2,7 +2,7 @@ import "./category-tabs.css"
 
 // Client-side filter tabs — buttons that narrow the in-memory post list, no
 // navigation. Active tab marked with aria-current (the .tabs CSS styles off
-// it); labels uppercase via the mono-label role.
+// it); labels uppercase via the text-mono-md role.
 export function CategoryTabs({
   categories,
   active,
