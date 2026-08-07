@@ -9,8 +9,8 @@ import { useEffect } from "react"
 // ponytail: pointer-only, no lerp loop — CSS transition is the easing. Add a
 // rAF/lerp only if the transition ever feels too linear.
 
-const MAX_X = 60 // px the glow shifts at the horizontal edges
-const MAX_Y = 30
+const MAX_X = 140 // px the glow shifts at the horizontal edges
+const MAX_Y = 70
 
 export function HeroGlow() {
   useEffect(() => {
