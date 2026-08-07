@@ -88,44 +88,90 @@
     repeat(2, minmax(0, 1fr)) [far-end]; /* the shared 16-col track — the one grid definition; sections apply it, their children subgrid in */
   --container-content: 115rem; /* 1840 cap; fills viewport minus gutters below that */
 
-  /* fluid type — consumed by the text-<role> utilities in typography.css;
-     not --text-* because that namespace would generate colliding utilities */
-  --fluid-text-display: clamp(
+  /* fluid type — consumed by the text-<weight>-<size> utilities in
+     typography.css; not --text-* because that namespace would generate
+     colliding utilities. 1:1 with the Figma text styles: Mobile is the
+     clamp minimum, Desktop the maximum (390→1920). */
+  --fluid-text-semibold-xl: clamp(
     2.5rem,
     1.9265rem +
     2.3529vw,
     4.75rem
   ); /* 40→76 */
-  --fluid-text-heading: clamp(
+  --fluid-text-semibold-lg: clamp(
     1.5rem,
     1.277rem +
     0.915vw,
     2.375rem
   ); /* 24→38 */
-  /* heading LH 110%→95% and LS -3%→-4% interpolate as absolute lengths,
-     numerically coupled to --fluid-text-heading's 24→38 endpoints */
-  --fluid-text-heading-leading: clamp(
+  /* lg LH 110%→95% and LS -3%→-4% interpolate as absolute lengths,
+     numerically coupled to --fluid-text-semibold-lg's 24→38 endpoints */
+  --fluid-text-semibold-lg-leading: clamp(
     1.65rem,
     1.4955rem +
     0.634vw,
     2.2563rem
   );
-  --fluid-text-heading-tracking: clamp(
+  --fluid-text-semibold-lg-tracking: clamp(
     -0.095rem,
     -0.0323rem +
     -0.0523vw,
     -0.045rem
   );
-  --fluid-text-lede: clamp(
+  --fluid-text-semibold-md: clamp(
+    0.875rem,
+    0.7157rem +
+    0.6536vw,
+    1.5rem
+  ); /* 14→24 */
+  /* md LH 130%→110% and LS 0→-3%, coupled to the 14→24 endpoints */
+  --fluid-text-semibold-md-leading: clamp(
+    1.1375rem,
+    1.0069rem +
+    0.536vw,
+    1.65rem
+  );
+  --fluid-text-semibold-md-tracking: clamp(
+    -0.045rem,
+    0.0115rem +
+    -0.0471vw,
+    0rem
+  );
+  --fluid-text-semibold-sm: clamp(
+    0.75rem,
+    0.6863rem +
+    0.2614vw,
+    1rem
+  ); /* 12→16 */
+  --fluid-text-regular-md: clamp(
     1.25rem,
     1.1863rem +
     0.2614vw,
     1.5rem
   ); /* 20→24 */
-  --fluid-text-body: clamp(
+  --fluid-text-regular-sm: clamp(
     0.875rem,
     0.8431rem +
     0.1307vw,
     1rem
   ); /* 14→16 */
+  --fluid-text-mono-sm: clamp(
+    0.75rem,
+    0.7181rem +
+    0.1307vw,
+    0.875rem
+  ); /* 12→14 */
+  --fluid-text-mono-xs: clamp(
+    0.5625rem,
+    0.4828rem +
+    0.3268vw,
+    0.875rem
+  ); /* 9→14 */
+  /* xs LH 120%→140%, coupled to the 9→14 endpoints */
+  --fluid-text-mono-xs-leading: clamp(
+    0.675rem,
+    0.5348rem +
+    0.5752vw,
+    1.225rem
+  );
 }

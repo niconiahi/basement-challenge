@@ -37,7 +37,7 @@ export function Introduction({
         share="vt-title"
         default="none"
       >
-        <h1 className="text-heading">{title}</h1>
+        <h1 className="text-semibold-lg">{title}</h1>
       </ViewTransition>
       <div className="opening">
         <ViewTransition
@@ -45,12 +45,14 @@ export function Introduction({
           share="vt-summary"
           default="none"
         >
-          <p className="summary text-lede">{summary}</p>
+          <p className="summary text-regular-md">
+            {summary}
+          </p>
         </ViewTransition>
         {intro && <PostIntro value={intro} />}
       </div>
       <div className="information">
-        <p className="byline text-label">
+        <p className="byline text-semibold-xs">
           <ViewTransition
             name={`post-${slug}-date`}
             share="vt-meta"

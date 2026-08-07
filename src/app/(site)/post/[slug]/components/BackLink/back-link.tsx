@@ -8,7 +8,7 @@ export function BackLink() {
     <Link
       href="/blog"
       scroll={false}
-      className="back text-mono-label"
+      className="back text-mono-md"
     >
       ← Go back
     </Link>

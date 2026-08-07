@@ -1,81 +1,97 @@
-/* The ten text-<role> type-kit utilities — roster from
-   .scratch/01-foundation/research/typekit-colors.md. Fluid sizes live as
-   --fluid-text-* clamp() variables in theme.css. Font family and the
+/* The eleven text-<weight>-<size> type-kit utilities — 1:1 with the Figma
+   text styles (Mobile = clamp minimum, Desktop = maximum). Fluid sizes live
+   as --fluid-text-* clamp() variables in theme.css. Font family and the
    ss01/ss03 alternates come from the document default (--font-sans +
-   --font-sans--font-feature-settings); only the mono utility overrides them.
-   Roles with zero tracking reset letter-spacing so nesting inside a tracked
-   role (display/heading/title/lede) can't leak into them. */
+   --font-sans--font-feature-settings); only the mono utilities override
+   them. Roles with zero tracking reset letter-spacing so nesting inside a
+   tracked role (semibold-xl/lg/md, regular-md) can't leak into them. */
 
-@utility text-display {
-  font-size: var(--fluid-text-display);
+@utility text-semibold-xl {
+  font-size: var(--fluid-text-semibold-xl);
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.04em;
 }
 
-@utility text-heading {
-  font-size: var(--fluid-text-heading);
+@utility text-semibold-lg {
+  font-size: var(--fluid-text-semibold-lg);
   font-weight: 600;
-  line-height: var(--fluid-text-heading-leading);
-  letter-spacing: var(--fluid-text-heading-tracking);
+  line-height: var(--fluid-text-semibold-lg-leading);
+  letter-spacing: var(--fluid-text-semibold-lg-tracking);
 }
 
-@utility text-title {
-  font-size: 1.5rem; /* 24, static */
+@utility text-semibold-md {
+  font-size: var(--fluid-text-semibold-md);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: var(--fluid-text-semibold-md-leading);
+  letter-spacing: var(--fluid-text-semibold-md-tracking);
 }
 
-@utility text-lede {
-  font-size: var(--fluid-text-lede);
+@utility text-semibold-sm {
+  font-size: var(--fluid-text-semibold-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+@utility text-semibold-xs {
+  font-size: 0.8125rem; /* 13, static on both breakpoints */
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+@utility text-regular-md {
+  font-size: var(--fluid-text-regular-md);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
-@utility text-body {
-  font-size: var(--fluid-text-body);
+@utility text-regular-sm {
+  font-size: var(--fluid-text-regular-sm);
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0;
 }
 
-@utility text-body-strong {
-  font-size: var(--fluid-text-body);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0;
-}
-
-@utility text-ui {
-  font-size: 1rem; /* 16, static */
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0;
-}
-
-@utility text-ui-strong {
-  font-size: 1rem; /* 16, static */
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0;
-}
-
-@utility text-mono-label {
+@utility text-mono-md {
   font-family: var(--font-mono);
   /* Geist Mono's own ss01/ss03 differ — drop the inherited sans alternates */
   font-feature-settings: normal;
-  font-size: 0.875rem; /* 14, static */
+  font-size: 0.875rem; /* 14, static on both breakpoints */
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
-@utility text-label {
-  font-size: 0.8125rem; /* 13, static */
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
+@utility text-mono-sm {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+  font-size: var(--fluid-text-mono-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility text-mono-xs {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+  font-size: var(--fluid-text-mono-xs);
+  font-weight: 500;
+  line-height: var(--fluid-text-mono-xs-leading);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility text-mono-button {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+  font-size: 0.875rem; /* 14, static on both breakpoints */
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }

@@ -27,10 +27,10 @@ function AttributedQuote({
 }) {
   return (
     <figure className="quote">
-      <blockquote className="text-heading">
+      <blockquote className="text-semibold-lg">
         {value.quote}
       </blockquote>
-      <figcaption className="text-body-strong">
+      <figcaption className="text-semibold-sm">
         <span>{value.attribution}</span>
         {value.role && (
           <span className="role">{value.role}</span>
@@ -47,7 +47,7 @@ function AttributedQuote({
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
-      <h2 className="text-title">{children}</h2>
+      <h2 className="text-semibold-lg">{children}</h2>
     ),
   },
   marks: {

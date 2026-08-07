@@ -81,7 +81,7 @@
     }
   }
 
-  /* type role (text-display) applied on the <h1> in the page JSX */
+  /* type role (text-semibold-xl) applied on the <h1> in the page JSX */
   .blog-hero h1 {
     max-inline-size: 66.25rem; /* drawn 1059 */
     text-wrap: balance;
@@ -115,7 +115,7 @@
     /* edge inset now lives on the body grid; a duplicate here would double it */
   }
 
-  /* type role (text-display) applied on the <h2> in the page JSX.
+  /* type role (text-semibold-xl) applied on the <h2> in the page JSX.
      No text-wrap: balance here — it re-breaks to even the lines out
      ("Knowledge Is / Meant…"), while the drawn comp wraps greedily
      ("Knowledge Is Meant / to Be Shared") */

@@ -22,14 +22,14 @@ export function PrevNextLink({
           <span className="button secondary grey">
             Previous
           </span>
-          <span className="text-mono-label">
+          <span className="text-mono-button">
             {prev.title}
           </span>
         </Link>
       )}
       {next && (
         <Link href={`/post/${next.slug}`} className="next">
-          <span className="text-mono-label">
+          <span className="text-mono-button">
             {next.title}
           </span>
           <span className="button secondary grey">

@@ -30,7 +30,9 @@ export default async function BlogPage() {
 
       <section className="blog-hero">
         <HeroGlow />
-        <h1 className="text-display">{blog.heroHeading}</h1>
+        <h1 className="text-semibold-xl">
+          {blog.heroHeading}
+        </h1>
         <div className="featured @container/featured">
           <PostCard.Root post={blog.featured}>
             <PostCard.Cover />
@@ -49,7 +51,9 @@ export default async function BlogPage() {
         </div>
       </section>
       <section className="blog-list" data-invert-surface>
-        <h2 className="text-display">{blog.listHeading}</h2>
+        <h2 className="text-semibold-xl">
+          {blog.listHeading}
+        </h2>
         <BlogList
           posts={orderByCover(
             posts.filter(

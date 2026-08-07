@@ -5,7 +5,7 @@ export function CategoryChip({
   category: { title: string | null }
 }) {
   return (
-    <span className="chip text-label">
+    <span className="chip text-semibold-xs">
       {category.title}
     </span>
   )

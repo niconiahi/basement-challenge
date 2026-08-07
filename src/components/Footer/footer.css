@@ -3,8 +3,8 @@
    (top 20→36, bottom 8→16, both 4px-snapped), gaps 12→16 / 4→8, SoDA glyph
    12→24 tall, top rule Basement Grey.
 
-   Type is not sized here: the roles (text-mono-label headings + bottom,
-   text-ui-strong links) are applied as classes on the elements in footer.tsx.
+   Type is not sized here: the roles (text-mono-sm headings + text-mono-xs bottom,
+   text-semibold-sm links) are applied as classes on the elements in footer.tsx.
    The comps drew a smaller off-palette footer scale (mono 12→14, links 12→16,
    bottom 9→14) that no typekit role carries, so it was snapped to the nearest
    roles per the type-system decision — accept the small visual delta.
@@ -63,7 +63,7 @@
     gap: fluid(--spacing(3), --spacing(4)); /* 12→16 */
   }
 
-  /* type role text-mono-label (14) on the <h2> in footer.tsx; only the accent
+  /* type role text-mono-sm (14) on the <h2> in footer.tsx; only the accent
      color is footer-specific. Snapped to the typekit role — the drawn 12→16
      off-palette size is dropped (typekit has no such range). */
   .footer .columns h2 {
@@ -76,7 +76,7 @@
     gap: fluid(--spacing(1), --spacing(2)); /* 4→8 */
   }
 
-  /* type role text-ui-strong (16/600) on the <a> in footer.tsx; snapped from
+  /* type role text-semibold-sm (16/600) on the <a> in footer.tsx; snapped from
      the drawn 12→16 off-palette size to the nearest static UI role */
   .footer .columns a {
     white-space: nowrap;
@@ -92,7 +92,7 @@
     height: auto;
   }
 
-  /* type role text-mono-label (14) on the <div> in footer.tsx; snapped from
+  /* type role text-mono-xs (14) on the <div> in footer.tsx; snapped from
      the drawn 8→16 off-palette size */
   .footer .bottom {
     display: flex;

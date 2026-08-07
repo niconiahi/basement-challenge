@@ -124,7 +124,10 @@ function PostDate({ post, morph }: PartProps) {
       name={`post-${post.slug}-date`}
       share="vt-meta"
     >
-      <time dateTime={post.date} className="text-label">
+      <time
+        dateTime={post.date}
+        className="text-semibold-xs"
+      >
         {shortDate.format(new Date(post.date))}
       </time>
     </Morph>
@@ -182,7 +185,9 @@ function Summary({ post, morph }: PartProps) {
       name={`post-${post.slug}-summary`}
       share="vt-summary"
     >
-      <p className="summary text-body">{post.summary}</p>
+      <p className="summary text-regular-sm">
+        {post.summary}
+      </p>
     </Morph>
   )
 }

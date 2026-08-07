@@ -70,9 +70,9 @@
   /* the title is <h3> in grid/related placement and <h2> in the featured slot
      (document-outline correctness), so match both */
   .post-card :is(h2, h3) {
-    /* text-title in grid placement; the featured query upgrades it to the
-       text-heading role — @apply'd here so the swap stays in this layer */
-    @apply text-title;
+    /* text-semibold-md in grid placement; the featured query upgrades it to the
+       text-semibold-lg role — @apply'd here so the swap stays in this layer */
+    @apply text-semibold-md;
     color: var(--card-title);
   }
 
@@ -99,7 +99,7 @@
     }
 
     .post-card :is(h2, h3) {
-      @apply text-heading;
+      @apply text-semibold-lg;
     }
   }
 

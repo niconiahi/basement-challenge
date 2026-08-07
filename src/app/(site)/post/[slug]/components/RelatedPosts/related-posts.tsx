@@ -13,7 +13,7 @@ export function RelatedPosts({
   if (posts.length === 0) return null
   return (
     <section className="related">
-      <h2 className="text-heading">Related Posts</h2>
+      <h2 className="text-semibold-lg">Related Posts</h2>
       <ul className="posts">
         {posts.map((post) => (
           <li key={post._id}>

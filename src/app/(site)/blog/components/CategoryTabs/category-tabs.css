@@ -3,7 +3,7 @@
    viewport (row clipped mid-BRANDING), so the row scrolls instead of
    wrapping. Route-scoped (imported by the blog layout, code-split to /blog);
    app.css owns the layer order. The mono-label type role is applied as a
-   text-mono-label class on the <nav> in the JSX, not @apply'd here. */
+   text-mono-md class on the <nav> in the JSX, not @apply'd here. */
 
 @layer components {
   .tabs {

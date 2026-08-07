@@ -24,7 +24,7 @@
     margin-inline-start: auto;
   }
 
-  .post .prev-next .text-mono-label {
+  .post .prev-next .text-mono-button {
     display: none;
   }
 
@@ -33,7 +33,7 @@
       margin-top: --spacing(20);
     }
 
-    .post .prev-next .text-mono-label {
+    .post .prev-next .text-mono-button {
       display: block;
     }
   }

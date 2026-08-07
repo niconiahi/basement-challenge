@@ -29,7 +29,7 @@
 
   .prose p,
   .prose li {
-    @apply text-body;
+    @apply text-regular-sm;
     text-wrap: pretty;
   }
 
@@ -49,7 +49,7 @@
     border-radius: 6px;
   }
 
-  /* type role text-body-strong (14→16/600) on the <figcaption> in
+  /* type role text-semibold-sm (14→16/600) on the <figcaption> in
      post-body.tsx; snapped from the drawn 13→16 off-palette size */
   .prose .quote figcaption {
     display: flex;
@@ -65,7 +65,7 @@
   /* the header's opening paragraph (PostIntro), rendered into the
      introduction's lede column but styled here alongside the article body */
   .post .intro p {
-    @apply text-body;
+    @apply text-regular-sm;
     text-wrap: pretty;
   }
 

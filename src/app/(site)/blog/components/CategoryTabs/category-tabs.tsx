@@ -17,7 +17,7 @@ export function CategoryTabs({
 }) {
   return (
     <nav
-      className="tabs text-mono-label"
+      className="tabs text-mono-md"
       aria-label="Post categories"
     >
       <button

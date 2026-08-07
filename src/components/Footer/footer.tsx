@@ -15,15 +15,13 @@ export function Footer({
       <div className="columns">
         {footer.columns.map((column) => (
           <nav key={column._key} aria-label={column.title}>
-            <h2 className="text-mono-label">
-              {column.title}
-            </h2>
+            <h2 className="text-mono-sm">{column.title}</h2>
             <ul>
               {column.links.map((link) => (
                 <li key={link._key}>
                   <Link
                     href={link.href}
-                    className="text-ui-strong link-sweep"
+                    className="text-semibold-sm link-sweep"
                   >
                     {link.label}
                   </Link>
@@ -35,7 +33,7 @@ export function Footer({
       </div>
       {/* decorative display art, not an icon component (icon-inventory.md) */}
       <Image className="wordmark" src={wordmark} alt="" />
-      <div className="bottom text-mono-label">
+      <div className="bottom text-mono-xs">
         <p>{footer.copyright}</p>
         {footer.sodaLine && (
           <p className="soda">
