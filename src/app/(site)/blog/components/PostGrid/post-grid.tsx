@@ -12,8 +12,10 @@ const PAGE_SIZE = 6
 // in this component's post-grid.css) — no layout component class.
 export function PostGrid({
   posts,
+  text,
 }: {
   posts: PostPreview[]
+  text: { readMore: string; loadMore: string }
 }) {
   const [visible, setVisible] = useState(PAGE_SIZE)
   return (
@@ -30,7 +32,7 @@ export function PostGrid({
                 </PostCard.Title>
                 <PostCard.Categories />
                 <PostCard.Action className="button secondary light">
-                  Read more
+                  {text.readMore}
                 </PostCard.Action>
               </PostCard.Body>
             </PostCard.Root>
@@ -45,7 +47,7 @@ export function PostGrid({
             setVisible((count) => count + PAGE_SIZE)
           }
         >
-          Load more
+          {text.loadMore}
         </button>
       )}
     </div>

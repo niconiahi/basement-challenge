@@ -44,7 +44,7 @@ export default async function BlogPage() {
               <PostCard.Categories />
               <PostCard.Summary />
               <PostCard.Action className="button secondary dark">
-                Read full blog post
+                {blog.featuredCta}
               </PostCard.Action>
             </PostCard.Body>
           </PostCard.Root>
@@ -61,6 +61,11 @@ export default async function BlogPage() {
             ),
           )}
           categories={categories}
+          text={{
+            allPosts: blog.allPosts,
+            readMore: blog.readMore,
+            loadMore: blog.loadMore,
+          }}
         />
       </section>
     </main>

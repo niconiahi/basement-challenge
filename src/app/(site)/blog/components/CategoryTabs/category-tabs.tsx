@@ -7,6 +7,7 @@ export function CategoryTabs({
   categories,
   active,
   onSelect,
+  text,
 }: {
   categories: {
     title: string | null
@@ -14,6 +15,7 @@ export function CategoryTabs({
   }[]
   active?: string
   onSelect: (slug?: string) => void
+  text: { allPosts: string }
 }) {
   return (
     <nav
@@ -25,7 +27,7 @@ export function CategoryTabs({
         aria-current={active ? undefined : "page"}
         onClick={() => onSelect(undefined)}
       >
-        All posts
+        {text.allPosts}
       </button>
       {categories.map((category) => (
         <button
