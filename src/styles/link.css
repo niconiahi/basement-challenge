@@ -5,7 +5,13 @@
    swap happens while the line is at 0%/100% width, so the jump is invisible.
    content-box origin keeps the line on the text when the link has padding.
 
-   .link-tint — the text itself fades to the accent color. */
+   .link-tint — the text itself fades to the accent color.
+
+   .link-fill — the text fills with the accent from left to right on hover,
+   like liquid flowing across. Clipping the background to the glyphs makes the
+   real color transparent, so the resting color must come in through
+   --link-fill-base (currentColor would resolve to the transparent color) —
+   surfaces that recolor these links set the var, not `color`. */
 
 @layer components {
   .link-sweep {
@@ -34,5 +40,35 @@
   .link-tint:hover,
   .link-tint:focus-visible {
     color: var(--link-tint-color);
+  }
+
+  .link-fill {
+    --link-fill-color: var(--color-accent);
+    --link-fill-base: var(--color-white);
+    color: transparent;
+    background-image:
+      linear-gradient(
+        var(--link-fill-color),
+        var(--link-fill-color)
+      ),
+      linear-gradient(
+        var(--link-fill-base),
+        var(--link-fill-base)
+      );
+    background-repeat: no-repeat;
+    background-position: left, center;
+    background-size:
+      0% 100%,
+      100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-size 0.3s ease-out;
+  }
+
+  .link-fill:hover,
+  .link-fill:focus-visible {
+    background-size:
+      100% 100%,
+      100% 100%;
   }
 }

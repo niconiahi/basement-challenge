@@ -34,7 +34,7 @@ export function Header({
             <li key={link._key}>
               <Link
                 href={link.href}
-                className="text-semibold-sm link-tint"
+                className="text-semibold-sm link-fill"
                 // ponytail: every page is a blog surface, so the seeded
                 // "/" (Blog) link is always the current section; derive
                 // from the pathname if more sections ever ship

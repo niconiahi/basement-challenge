@@ -63,9 +63,10 @@
 
   /* drawer links invert one by one — each carries its own data-invert,
      toggled by MenuInvert at the link's own midline. The current-section
-     accent stays orange either way. */
+     accent stays orange either way. link-fill clips the background to the
+     glyphs, so recoloring goes through --link-fill-base, not color. */
   .header nav ul a[data-invert]:not([aria-current]) {
-    color: var(--color-black);
+    --link-fill-base: var(--color-black);
   }
 
   .header[data-invert] .button.primary,
@@ -172,10 +173,12 @@
   .header nav li a {
     display: block;
     padding: 8px;
+    /* follows the pill's invert flip; drawer/current rules override the var */
+    --link-fill-base: var(--header-foreground);
   }
 
   .header nav a[aria-current] {
-    color: var(--header-current);
+    --link-fill-base: var(--header-current);
   }
 
   @variant desktop {
