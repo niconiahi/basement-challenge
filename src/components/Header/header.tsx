@@ -15,7 +15,7 @@ export function Header({
 }) {
   if (!header) return null
   return (
-    <header className="header">
+    <header className="header glass">
       <Link
         href="/"
         className="logo"
@@ -23,7 +23,12 @@ export function Header({
       >
         <BasementIcon />
       </Link>
-      <nav aria-label="Main" id="nav-menu" popover="auto">
+      <nav
+        aria-label="Main"
+        id="nav-menu"
+        popover="auto"
+        className="glass"
+      >
         <ul>
           {header.links.map((link) => (
             <li key={link._key}>

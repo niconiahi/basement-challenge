@@ -5,6 +5,18 @@
    Figma literals, not tokens. */
 
 @layer components {
+  /* the chrome "material": translucent gradient over a backdrop blur, shared
+     by the pill and the mobile nav panel */
+  .glass {
+    background: linear-gradient(
+      90deg,
+      rgb(153 153 153 / 0.25),
+      rgb(74 74 74 / 0.25)
+    );
+    /* blur what scrolls under the surface so it can't be misread as its text */
+    backdrop-filter: blur(8px);
+  }
+
   .header {
     --header-offset: clamp(
       0.75rem,
@@ -19,7 +31,6 @@
       3.125rem
     ); /* 40→50 */
     --header-foreground: var(--color-white);
-    --header-nav-background: var(--color-grey-dark);
     --header-current: var(--color-accent);
     /* sticky pill: stays pinned --header-offset from the top on scroll. Takes
        flow space (unlike the old absolute pill), so it sits ON its own row.
@@ -37,13 +48,6 @@
     padding-block: 8px;
     padding-inline: 8px 16px;
     border-radius: 10px;
-    background: linear-gradient(
-      90deg,
-      rgb(153 153 153 / 0.25),
-      rgb(74 74 74 / 0.25)
-    );
-    /* blur what scrolls under the pill so it can't be misread as header text */
-    backdrop-filter: blur(3px);
     color: var(--header-foreground);
     transition: color 0.3s ease;
   }
@@ -57,13 +61,22 @@
     --header-foreground: var(--color-black);
   }
 
-  .header[data-invert] .button.primary {
+  /* drawer links invert one by one — each carries its own data-invert,
+     toggled by MenuInvert at the link's own midline. The current-section
+     accent stays orange either way. */
+  .header nav ul a[data-invert]:not([aria-current]) {
+    color: var(--color-black);
+  }
+
+  .header[data-invert] .button.primary,
+  .header .button.primary[data-invert] {
     --button-background: var(--color-white);
     --button-foreground: var(--color-black);
     --button-highlight: rgb(0 0 0 / 0.3);
   }
 
-  .header[data-invert] .button.primary:hover {
+  .header[data-invert] .button.primary:hover,
+  .header .button.primary[data-invert]:hover {
     --button-background: var(--color-black);
     --button-foreground: var(--color-white);
     --button-highlight: rgb(190 190 190 / 0.3);
@@ -116,7 +129,6 @@
     border: none;
     padding: 8px;
     border-radius: 10px;
-    background: var(--header-nav-background);
     color: var(--header-foreground);
   }
 
@@ -124,7 +136,30 @@
      :not(:popover-open){display:none} and pin it open — scope it to open */
   .header nav:popover-open {
     display: flex;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* animate the drawer in/out: discrete transitions keep display/overlay
+     live until the fade ends; @starting-style is the from-state on open.
+     flex-direction lives here (not on :popover-open) so the exiting drawer
+     keeps its column layout instead of reflowing into a row mid-fade. */
+  .header nav {
     flex-direction: column;
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+
+  @starting-style {
+    .header nav:popover-open {
+      opacity: 0;
+      translate: 0 -8px;
+    }
   }
 
   .header nav ul {
@@ -132,9 +167,11 @@
     flex-direction: column;
   }
 
+  /* inline 8 + the panel's 8 = 16, the same line the pill's wordmark starts
+     on (8 pill padding + 8 logo inset) */
   .header nav li a {
     display: block;
-    padding: 8px 16px;
+    padding: 8px;
   }
 
   .header nav a[aria-current] {
@@ -161,6 +198,10 @@
       flex-direction: row;
       align-items: center;
       gap: 8px;
+    }
+
+    .header nav li a {
+      padding-inline: 16px;
     }
   }
 }

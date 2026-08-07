@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer"
 import { Header } from "@/components/Header"
 import { HeaderInvert } from "@/components/HeaderInvert"
+import { MenuInvert } from "@/components/MenuInvert"
 import { fetchChrome } from "@/sanity/fetch"
 // The body grid lives here (not app.css) so it code-splits to site routes
 // and never loads on /studio.
@@ -15,6 +16,7 @@ export default async function SiteLayout({
     <>
       <Header header={header} />
       <HeaderInvert />
+      <MenuInvert />
       {children}
       <Footer footer={footer} />
     </>
