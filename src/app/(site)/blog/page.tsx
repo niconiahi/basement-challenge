@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { PostCard } from "@/components/PostCard"
-import { orderByCover } from "@/lib/order-posts"
+import { orderByCover } from "@/lib/post"
 import { fetchBlog } from "@/sanity/fetch"
 import { BlogList } from "./components/BlogList"
 import { BlogScroll } from "./components/BlogScroll"
@@ -8,18 +8,12 @@ import { HeroGlow } from "./components/HeroGlow"
 import { PreloadCovers } from "./components/PreloadCovers"
 import { preloadCover } from "./components/PreloadCovers/preload"
 
-// Title/description/OG inherit from the root layout's singleton metadata.
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 }
 
-// The index: one BLOG_QUERY fetch; the featured card (editor pick, falling
-// back to newest in the query) is pulled out of the grid below so the post
-// isn't shown twice — one card, one clean shared-element morph into /post.
 export default async function BlogPage() {
   const { blog, posts, categories } = await fetchBlog()
-  // Eager-preload the featured hero (the likely first click) during SSR; the
-  // grid heroes warm later, on idle, via <PreloadHeroes>.
   preloadCover(blog.featured.cover)
   return (
     <main className="blog">

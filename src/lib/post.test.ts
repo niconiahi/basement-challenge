@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { orderByCover } from "./order-posts"
+import { orderByCover } from "./post"
 
 type P = { id: string; cover?: unknown }
 const cover = (id: string): P => ({ id, cover: {} })
@@ -14,7 +14,6 @@ test("emits alternating full triples, then merges leftovers cover-first", () => 
     ),
     ...["P0", "P1", "P2", "P3"].map(plain),
   ]
-  // rows: C0-2 | P0-2 | C3-5 | (leftover) C6 C7 P3
   expect(ids(orderByCover(posts))).toEqual([
     "C0",
     "C1",
