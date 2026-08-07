@@ -10,7 +10,8 @@
 @layer components {
   .link-sweep {
     --link-sweep-color: var(--color-accent);
-    background: linear-gradient(
+    background:
+      linear-gradient(
         var(--link-sweep-color),
         var(--link-sweep-color)
       )

@@ -21,7 +21,8 @@
     /* minmax(0, 1fr), not bare 1fr — the auto minimum would let a wide grid
        item (the non-wrapping tabs row) inflate the content track past the
        viewport */
-    grid-template-columns: [far-start] var(--spacing-inset)
+    grid-template-columns:
+      [far-start] var(--spacing-inset)
       [start] minmax(0, 1fr) [end]
       var(--spacing-inset) [far-end];
   }

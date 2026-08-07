@@ -33,7 +33,9 @@
      over interactive targets; hotspot 5 3 = the arrow tip. Safari doesn't do
      SVG cursors and falls back to the stock ones after the comma. */
   body {
-    cursor: url("/cursor.svg") 5 3, auto;
+    cursor:
+      url("/cursor.svg") 5 3,
+      auto;
   }
 
   a,
@@ -41,6 +43,8 @@
   label,
   select,
   summary {
-    cursor: url("/cursor-pointer.svg") 5 3, pointer;
+    cursor:
+      url("/cursor-pointer.svg") 5 3,
+      pointer;
   }
 }

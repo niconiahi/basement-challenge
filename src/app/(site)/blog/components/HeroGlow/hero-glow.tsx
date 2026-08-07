@@ -14,7 +14,10 @@ const MAX_Y = 30
 
 export function HeroGlow() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return
     const hero =
       document.querySelector<HTMLElement>(".blog-hero")
     if (!hero) return
@@ -24,7 +27,9 @@ export function HeroGlow() {
       hero.style.setProperty("--glow-dx", `${dx}px`)
       hero.style.setProperty("--glow-dy", `${dy}px`)
     }
-    addEventListener("pointermove", onMove, { passive: true })
+    addEventListener("pointermove", onMove, {
+      passive: true,
+    })
     return () => removeEventListener("pointermove", onMove)
   }, [])
 
