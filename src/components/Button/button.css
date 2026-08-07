@@ -10,7 +10,7 @@
 
 @layer components {
   .button {
-    @apply text-mono-button;
+    @apply text-mono-md;
     /* dark defaults so an unmatched/colorway-less combo renders visibly, and
        so a consumer may still theme via the tokens directly (post-card CTA) */
     --button-background: var(--color-black);
