@@ -65,7 +65,8 @@ the design's blockquote carries a name and job title, so a bare blockquote style
 | `header` | nav bar content |
 | `footer` | footer content |
 | `metadata` | SEO: site title, description, OG image |
-| `blog` | `heroHeading`, `listHeading` — the two index-page strings derivable from nothing else — and `featured`, a reference to the spotlighted `post` (falls back to the newest post when unset; the grid still includes it) |
+| `blog_page` | `heroHeading`, `listHeading`, the index-page microcopy (`featuredCta`, `allPosts`, `readMore`, `loadMore`), and `featured`, a reference to the spotlighted `post` (falls back to the newest post when unset; the grid still includes it) |
+| `post_page` | the detail-page microcopy: `relatedHeading`, `readMore`, `prev`, `next` |
 
 Segregated singletons over one grab-bag `settings`: cohesion per surface, near-zero cost
 (a few schema lines + a pinned Studio entry each). Grounded in ecosystem research —
@@ -164,9 +165,9 @@ Input material: `research/basement_animation_library.md`.
 | 10 | Related posts | computed by shared category, back-filled, always 3 |
 | 11 | Prev/next | computed by date |
 | 12 | Studio | embedded at `/studio`, single deploy |
-| 13 | Chrome | segregated singletons: `header`, `footer`, `metadata`, `blog` |
+| 13 | Chrome | segregated singletons: `header`, `footer`, `metadata`, `blog_page`, `post_page` |
 | 14 | Filter execution | server-filtered, path-based `/blog/category/[slug]` static pages |
-| 15 | `blog` singleton | kept (`heroHeading`, `listHeading`, `featured`) |
+| 15 | `blog_page` singleton | kept (`heroHeading`, `listHeading`, `featured`, page microcopy) |
 | 16 | Load-more button | client-side batch reveal: 6 per click from the static skinny-post list; hides when exhausted |
 | 17 | Animation depth | dedicated spec, written once the static pages render |
 | 18 | Featured post | `featured` ref on `blog` singleton; falls back to newest; grid still includes it |
