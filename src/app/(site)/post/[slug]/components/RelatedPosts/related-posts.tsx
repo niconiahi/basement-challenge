@@ -13,7 +13,9 @@ export function RelatedPosts({
   if (posts.length === 0) return null
   return (
     <section className="related">
-      <h2 className="text-semibold-lg">Related Posts</h2>
+      {/* face in related-posts.css (text-post-heading) — a utility class
+          here would win the layer order over the component rule */}
+      <h2>Related Posts</h2>
       <ul className="posts">
         {posts.map((post) => (
           <li key={post._id}>

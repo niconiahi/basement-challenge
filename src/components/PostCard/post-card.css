@@ -6,6 +6,16 @@
    the Action colorway class (see post-card.tsx). Values from
    design-system-values.md (PostCard sections + the mobile-card gap-fill). */
 
+/* the card title's drawn face — 24/110%/-3% on BOTH breakpoints, off the
+   fluid kit. Colocated here (not typography.css) since the card is its only
+   consumer; possible because app.css imports this file directly. */
+@utility text-card-title {
+  font-size: 1.5rem; /* 24, static on both breakpoints */
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
 @layer components {
   .post-card {
     --card-background: rgb(
@@ -70,9 +80,9 @@
   /* the title is <h3> in grid/related placement and <h2> in the featured slot
      (document-outline correctness), so match both */
   .post-card :is(h2, h3) {
-    /* text-semibold-md in grid placement; the featured query upgrades it to the
-       text-semibold-lg role — @apply'd here so the swap stays in this layer */
-    @apply text-semibold-md;
+    /* the drawn card-title face (static 24 on both breakpoints); the
+       featured query upgrades it to text-semibold-lg */
+    @apply text-card-title;
     color: var(--card-title);
   }
 

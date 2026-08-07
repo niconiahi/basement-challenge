@@ -13,6 +13,8 @@
   }
 
   .post .related h2 {
+    /* the drawn post-heading face (40→38), shared with the introduction h1 */
+    @apply text-post-heading;
     margin-block-end: var(--spacing-grid); /* 12→32 */
   }
 

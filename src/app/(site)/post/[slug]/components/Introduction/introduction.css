@@ -17,6 +17,12 @@
     grid-template-columns: 1fr;
   }
 
+  /* the drawn post-heading face (40→38) — @apply'd so the JSX stays bare;
+     a utility class there would outrank component-layer placement rules */
+  .introduction h1 {
+    @apply text-post-heading;
+  }
+
   /* the right column: summary (24px) over the opening paragraph (16px),
      drawn gap 24 (node 9:710) */
   .introduction .opening {

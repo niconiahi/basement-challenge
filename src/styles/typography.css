@@ -86,6 +86,20 @@
   text-transform: uppercase;
 }
 
+/* a drawn face beyond the weight-size kit, @apply'd from component CSS
+   (never as a JSX class): the post heading crosses roles — xl's mobile end
+   to lg's desktop end (introduction.css, related-posts.css). It lives here,
+   not with its consumers, because those are standalone @reference entries
+   that can only @apply what app.css defines. The card-title sibling face is
+   single-consumer and lives with post-card.css. */
+
+@utility text-post-heading {
+  font-size: var(--fluid-text-post-heading);
+  font-weight: 600;
+  line-height: 2.25rem; /* 36 = 40×0.9 ≈ 38×0.95 */
+  letter-spacing: -0.04em;
+}
+
 @utility text-mono-button {
   font-family: var(--font-mono);
   font-feature-settings: normal;

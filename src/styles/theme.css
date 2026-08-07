@@ -174,4 +174,14 @@
     0.5752vw,
     1.225rem
   );
+
+  /* the post-heading face crosses kit roles: 40/90% mobile (xl's end) →
+     38/95% desktop (lg's end); the ~36px line box holds at both ends, so
+     the leading is a plain length in the utility (typography.css) */
+  --fluid-text-post-heading: clamp(
+    2.375rem,
+    2.5319rem +
+    -0.1307vw,
+    2.5rem
+  ); /* 40→38 */
 }

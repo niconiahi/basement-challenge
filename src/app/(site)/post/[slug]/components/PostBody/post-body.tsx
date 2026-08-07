@@ -40,8 +40,8 @@ function AttributedQuote({
   )
 }
 
-// The PT → JSX map. Body h2s carry the 24px title role (the page h1 owns the
-// heading role); links are external by schema, so new-tab anchors with
+// The PT → JSX map. Body h2s carry text-semibold-lg (the page h1 owns the
+// larger text-post-heading face); links are external by schema, so new-tab anchors with
 // rel="noopener"; the two custom objects are the inline image and the
 // attributed quote (design-system-values.md §PostBody).
 const components: PortableTextComponents = {

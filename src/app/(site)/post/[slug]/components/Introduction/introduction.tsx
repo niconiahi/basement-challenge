@@ -37,7 +37,9 @@ export function Introduction({
         share="vt-title"
         default="none"
       >
-        <h1 className="text-semibold-lg">{title}</h1>
+        {/* face in introduction.css (text-post-heading) — a utility class
+            here would win the layer order over the component rule */}
+        <h1>{title}</h1>
       </ViewTransition>
       <div className="opening">
         <ViewTransition
