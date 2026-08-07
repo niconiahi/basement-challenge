@@ -2,18 +2,18 @@
 
 A Figma blog design brought to life with Next.js (App Router), TypeScript, Tailwind CSS v4, and Sanity — one repo, one Vercel deploy serving both the site and the CMS.
 
-- Live site: _<deployment URL>_
-- Studio (CMS): _<deployment URL>_`/studio`
-- Repo: _<repo URL>_
+- Live site: https://basement-challenge-virid.vercel.app
+- Studio (CMS): https://basement-challenge-virid.vercel.app/studio
+- Repo: https://github.com/niconiahi/basement-challenge
 
 ## How to review
 
 The suggested path, in order:
 
-1. Accept the GitHub invitation (`valebearzotti`) to this repo.
-2. Open the live site. It lands on `/blog` (the root redirects there). Click a card and watch it morph into the post page — cover into hero, title, summary, and meta traveling to their new positions. Try the category tabs, load more, and prev/next on a post.
+1. Accept the GitHub invitation (`valebearzotti`) to this repo: https://github.com/niconiahi/basement-challenge.
+2. Open the live site at https://basement-challenge-virid.vercel.app. It lands on `/blog` (the root redirects there). Click a card and watch it morph into the post page — cover into hero, title, summary, and meta traveling to their new positions. Try the category tabs, load more, and prev/next on a post.
 3. Do a keyboard pass: tab through the index and a post. Every control is a native focusable element and focus is visible everywhere. If your OS has reduced motion enabled, every animation collapses to an instant swap.
-4. Accept the Sanity invitation sent to `valentina@basement.studio` and log into the Studio at `/studio` with that account — same deployment as the site.
+4. Accept the Sanity invitation sent to `valentina@basement.studio` and log into the Studio at https://basement-challenge-virid.vercel.app/studio with that account — same deployment as the site.
 5. Edit something and publish it: a post title, a category, or any chrome copy (header, footer, the blog hero heading — everything editorial is a document). Reload the live site; the change is there in seconds, with no redeploy. That round-trip is the architecture's whole thesis.
 6. Run it locally if you want to poke the code:
 
