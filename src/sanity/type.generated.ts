@@ -15,6 +15,18 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type Post_page = {
+  _id: string;
+  _type: "post_page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  relatedHeading: string;
+  readMore: string;
+  prev: string;
+  next: string;
+};
+
 export type PostReference = {
   _ref: string;
   _type: "reference";
@@ -22,15 +34,19 @@ export type PostReference = {
   [internalGroqTypeReferenceTo]?: "post";
 };
 
-export type Blog = {
+export type Blog_page = {
   _id: string;
-  _type: "blog";
+  _type: "blog_page";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   heroHeading: string;
   listHeading: string;
   featured: PostReference;
+  featuredCta: string;
+  allPosts: string;
+  readMore: string;
+  loadMore: string;
 };
 
 export type SanityImageAssetReference = {
@@ -314,8 +330,9 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | Post_page
   | PostReference
-  | Blog
+  | Blog_page
   | SanityImageAssetReference
   | Metadata
   | SanityImageCrop
@@ -340,11 +357,15 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/query.ts
 // Variable: BLOG_QUERY
-// Query: {  "blog": *[_type == "blog"][0]{    heroHeading,    listHeading,    "featured": coalesce(      featured->{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},      *[_type == "post"] | order(date desc)[0]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}}    )  },  "posts": *[_type == "post"] | order(date desc){  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}}
+// Query: {  "blog": *[_type == "blog_page"][0]{    heroHeading,    listHeading,    featuredCta,    allPosts,    readMore,    loadMore,    "featured": coalesce(      featured->{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},      *[_type == "post"] | order(date desc)[0]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}}    )  },  "posts": *[_type == "post"] | order(date desc){  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}}
 export type BLOG_QUERY_RESULT = {
   blog: {
     heroHeading: string;
     listHeading: string;
+    featuredCta: string;
+    allPosts: string;
+    readMore: string;
+    loadMore: string;
     featured: {
       _id: string;
       title: string;
@@ -394,7 +415,7 @@ export type BLOG_QUERY_RESULT = {
 
 // Source: src/sanity/query.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  date,  summary,  cover{asset->{url, metadata{dimensions, lqip}}},  categories[defined(@->)]->{title, "slug": slug.current},  authors[defined(@->)]->{name},  body[]{    ...,    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},    markDefs[]{...}  },  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]    | order(date desc, _id desc)[0]{title, "slug": slug.current},  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]    | order(date asc, _id asc)[0]{title, "slug": slug.current},  "related": array::unique([    ...*[_type == "post" && _id != ^._id        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},    ...*[_type == "post" && _id != ^._id]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}}  ])[0...3]}
+// Query: *[_type == "post" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  date,  summary,  cover{asset->{url, metadata{dimensions, lqip}}},  categories[defined(@->)]->{title, "slug": slug.current},  authors[defined(@->)]->{name},  body[]{    ...,    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},    markDefs[]{...}  },  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]    | order(date desc, _id desc)[0]{title, "slug": slug.current},  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]    | order(date asc, _id asc)[0]{title, "slug": slug.current},  "related": array::unique([    ...*[_type == "post" && _id != ^._id        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}},    ...*[_type == "post" && _id != ^._id]      | order(date desc)[0...3]{  _id,  title,  "slug": slug.current,  cover{asset->{url, metadata{dimensions, lqip}}},  date,  summary,  categories[defined(@->)]->{title, "slug": slug.current}}  ])[0...3],  "page": *[_type == "post_page"][0]{    relatedHeading,    readMore,    prev,    next  }}
 export type POST_QUERY_RESULT = {
   _id: string;
   title: string;
@@ -488,6 +509,12 @@ export type POST_QUERY_RESULT = {
       slug: string;
     }>;
   }>;
+  page: {
+    relatedHeading: string;
+    readMore: string;
+    prev: string;
+    next: string;
+  } | null;
 } | null;
 
 // Source: src/sanity/query.ts
@@ -540,8 +567,8 @@ export type SLUGS_QUERY_RESULT = Array<string>;
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '{\n  "blog": *[_type == "blog"][0]{\n    heroHeading,\n    listHeading,\n    "featured": coalesce(\n      featured->{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n      *[_type == "post"] | order(date desc)[0]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n    )\n  },\n  "posts": *[_type == "post"] | order(date desc){\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}\n}': BLOG_QUERY_RESULT;
-    '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  date,\n  summary,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  categories[defined(@->)]->{title, "slug": slug.current},\n  authors[defined(@->)]->{name},\n  body[]{\n    ...,\n    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},\n    markDefs[]{...}\n  },\n  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]\n    | order(date desc, _id desc)[0]{title, "slug": slug.current},\n  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]\n    | order(date asc, _id asc)[0]{title, "slug": slug.current},\n  "related": array::unique([\n    ...*[_type == "post" && _id != ^._id\n        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n    ...*[_type == "post" && _id != ^._id]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n  ])[0...3]\n}': POST_QUERY_RESULT;
+    '{\n  "blog": *[_type == "blog_page"][0]{\n    heroHeading,\n    listHeading,\n    featuredCta,\n    allPosts,\n    readMore,\n    loadMore,\n    "featured": coalesce(\n      featured->{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n      *[_type == "post"] | order(date desc)[0]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n    )\n  },\n  "posts": *[_type == "post"] | order(date desc){\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n  "categories": *[_type == "category"] | order(title asc){title, "slug": slug.current}\n}': BLOG_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  date,\n  summary,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  categories[defined(@->)]->{title, "slug": slug.current},\n  authors[defined(@->)]->{name},\n  body[]{\n    ...,\n    _type == "image" => {asset->{url, metadata{dimensions, lqip}}},\n    markDefs[]{...}\n  },\n  "prev": *[_type == "post" && (date < ^.date || (date == ^.date && _id < ^._id))]\n    | order(date desc, _id desc)[0]{title, "slug": slug.current},\n  "next": *[_type == "post" && (date > ^.date || (date == ^.date && _id > ^._id))]\n    | order(date asc, _id asc)[0]{title, "slug": slug.current},\n  "related": array::unique([\n    ...*[_type == "post" && _id != ^._id\n        && count(categories[@._ref in ^.^.categories[]._ref]) > 0]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n},\n    ...*[_type == "post" && _id != ^._id]\n      | order(date desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  cover{asset->{url, metadata{dimensions, lqip}}},\n  date,\n  summary,\n  categories[defined(@->)]->{title, "slug": slug.current}\n}\n  ])[0...3],\n  "page": *[_type == "post_page"][0]{\n    relatedHeading,\n    readMore,\n    prev,\n    next\n  }\n}': POST_QUERY_RESULT;
     '{\n  "header": *[_type == "header"][0]{links, cta},\n  "footer": *[_type == "footer"][0]{columns, copyright, sodaLine},\n  "metadata": *[_type == "metadata"][0]{title, description, ogImage{asset->{url, metadata{dimensions, lqip}}}}\n}': CHROME_QUERY_RESULT;
     '*[_type == "post" && defined(slug.current)].slug.current': SLUGS_QUERY_RESULT;
   }

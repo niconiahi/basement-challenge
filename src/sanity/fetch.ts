@@ -37,6 +37,10 @@ type Featured = NonNullable<
 export const BLOG_SCHEMA = v.object({
   heroHeading: v.pipe(v.string(), v.nonEmpty()),
   listHeading: v.pipe(v.string(), v.nonEmpty()),
+  featuredCta: v.pipe(v.string(), v.nonEmpty()),
+  allPosts: v.pipe(v.string(), v.nonEmpty()),
+  readMore: v.pipe(v.string(), v.nonEmpty()),
+  loadMore: v.pipe(v.string(), v.nonEmpty()),
   featured: v.custom<Featured>(
     (x) => x !== null && typeof x === "object",
   ),
@@ -85,10 +89,21 @@ export function fetchSlugs() {
   )
 }
 
-export function fetchPost(slug: string) {
-  return client.fetch(
+// The post_page singleton's labels, joined into POST_QUERY.
+export const POST_PAGE_SCHEMA = v.object({
+  relatedHeading: v.pipe(v.string(), v.nonEmpty()),
+  readMore: v.pipe(v.string(), v.nonEmpty()),
+  prev: v.pipe(v.string(), v.nonEmpty()),
+  next: v.pipe(v.string(), v.nonEmpty()),
+})
+
+export async function fetchPost(slug: string) {
+  const post = await client.fetch(
     POST_QUERY,
     { slug },
     { next: { tags: [TAG.post] } },
   )
+  if (!post) return null
+  const page = v.parse(POST_PAGE_SCHEMA, post.page)
+  return { ...post, page }
 }

@@ -13,9 +13,13 @@ export type PostPreview =
   NonNullable<BLOG_QUERY_RESULT>["posts"][number]
 
 export const BLOG_QUERY = defineQuery(`{
-  "blog": *[_type == "blog"][0]{
+  "blog": *[_type == "blog_page"][0]{
     heroHeading,
     listHeading,
+    featuredCta,
+    allPosts,
+    readMore,
+    loadMore,
     "featured": coalesce(
       featured->${POST_CARD_FRAGMENT},
       *[_type == "post"] | order(date desc)[0]${POST_CARD_FRAGMENT}
@@ -50,7 +54,13 @@ export const POST_QUERY =
       | order(date desc)[0...3]${POST_CARD_FRAGMENT},
     ...*[_type == "post" && _id != ^._id]
       | order(date desc)[0...3]${POST_CARD_FRAGMENT}
-  ])[0...3]
+  ])[0...3],
+  "page": *[_type == "post_page"][0]{
+    relatedHeading,
+    readMore,
+    prev,
+    next
+  }
 }`)
 
 export const CHROME_QUERY = defineQuery(`{

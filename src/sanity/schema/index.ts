@@ -1,13 +1,20 @@
 import { author } from "./author"
-import { blog } from "./blog"
+import { blogPage } from "./blog-page"
 import { category } from "./category"
 import { footer } from "./footer"
 import { header } from "./header"
 import { link } from "./link"
 import { metadata } from "./metadata"
 import { post } from "./post"
+import { postPage } from "./post-page"
 
-export const singletons = [header, footer, metadata, blog]
+export const singletons = [
+  header,
+  footer,
+  metadata,
+  blogPage,
+  postPage,
+]
 
 export const schemaTypes = [
   post,

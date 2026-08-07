@@ -57,8 +57,10 @@ function tagsFor(type: string): string[] {
     case "category":
     case "author":
       return [TAG.post]
-    case "blog":
+    case "blog_page":
       return [TAG.chrome, TAG.post]
+    case "post_page":
+      return [TAG.post]
     case "header":
     case "footer":
     case "metadata":
