@@ -33,11 +33,12 @@
     border-top: 1px solid var(--footer-border);
     background: var(--footer-background);
     color: var(--footer-foreground);
-    /* rides the body grid full-width and relays its tracks via subgrid so the
+    /* bleeds to the full-bleed margin lines at every width so the background,
+       top rule, and watermark reach the viewport edges; content children stay
+       start/end via .footer > *. Relays the body tracks via subgrid so the
        columns can place on them; align-content distributes the three rows over
-       the fixed height (was justify-content on the old flex column). Bleeds to
-       far-start/far-end on desktop (see @variant below); start/end on mobile. */
-    grid-column: start / end;
+       the fixed height (was justify-content on the old flex column). */
+    grid-column: far-start / far-end;
     display: grid;
     grid-template-columns: subgrid;
     align-content: space-between;
@@ -81,12 +82,13 @@
     white-space: nowrap;
   }
 
-  /* drawn 413.7 wide on the 390 frame — bleed past the gutters on mobile,
-     content-width at lg (drawn 1378 ≈ the 1372 container, normalized) */
+  /* drawn 413.7 wide on the 390 frame — full-bleed on mobile so the watermark
+     fuses with the viewport edges, content-width at lg (drawn 1378 ≈ the 1372
+     container, normalized) */
   .footer .wordmark {
-    width: calc(100% + 3rem);
+    grid-column: far-start / far-end;
+    width: 100%;
     max-width: none;
-    margin-inline: -1.5rem;
     height: auto;
   }
 
@@ -112,13 +114,6 @@
   }
 
   @variant desktop {
-    /* bleed the footer (background + top rule) to the full-bleed margin lines;
-       content children stay start/end via .footer > *. Mobile keeps start/end —
-       far-start/far-end only exist on the desktop template. */
-    .footer {
-      grid-column: far-start / far-end;
-    }
-
     /* re-enter the body tracks via subgrid instead of re-deriving them; the
        inter-column gap is inherited from the body grid */
     .footer .columns {
@@ -139,8 +134,7 @@
     }
 
     .footer .wordmark {
-      width: 100%;
-      margin-inline: auto;
+      grid-column: start / end;
     }
   }
 }
