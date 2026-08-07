@@ -17,6 +17,7 @@
       2.5rem
     ); /* 24→40 */
     overflow-x: auto;
+    scrollbar-width: none; /* the drawn row is chromeless; it still scrolls */
     /* overflow-x:auto makes this a scroll container on both axes, clipping the
        focus outline (accent, offset 2px → 4px overhang) at the box edge: block
        axis always, inline axis for the first/last tab at scroll-start/end. Pad
@@ -26,6 +27,11 @@
     margin-inline: -4px;
     white-space: nowrap;
     color: var(--tabs-foreground);
+  }
+
+  /* Safari < 18.2 has no scrollbar-width */
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .tabs button {
