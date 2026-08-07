@@ -38,7 +38,7 @@
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
-    cursor: pointer;
+    /* cursor comes from the app-wide brand-cursor rule on button (app.css) */
   }
 
   .tabs button[aria-current] {
