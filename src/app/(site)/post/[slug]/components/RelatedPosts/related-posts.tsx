@@ -19,7 +19,10 @@ export function RelatedPosts({
       <ul className="posts">
         {posts.map((post) => (
           <li key={post._id}>
-            <PostCard.Root post={post} morph={false}>
+            {/* related slugs are unique and exclude the current post (GROQ),
+                so per-slug names can't collide — the card morphs into the
+                next post's hero on click */}
+            <PostCard.Root post={post}>
               <PostCard.Cover />
               <PostCard.Body>
                 <PostCard.Date />
