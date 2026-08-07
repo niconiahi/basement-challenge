@@ -4,19 +4,26 @@
    this standalone entry; it emits no CSS, so the framework layer order stays
    owned by app.css. See .scratch/06-body-grid/spec.md.
 
-   Mobile is a single full-width column with the edge inset. The sole desktop
-   block swaps in the twelve tracks, the width cap, the inter-column gap, and
-   centering, and zeroes the inset (inset and cap never coexist). The start/end
-   line names bracket both templates, so `start / end` means full width at
-   either width and subgrid relays them one column deep or twelve. */
+   Mobile is one content column bracketed by two fixed inset tracks, so the
+   edge inset is a pair of grid tracks, not body padding — sections that span
+   far-start / far-end bleed their background to the viewport edge while their
+   children stay on start / end. The sole desktop block swaps in the sixteen
+   tracks, the width cap, the inter-column gap, and centering. Both templates
+   share the far-start/start/end/far-end line names, so the same spans mean
+   the same thing at either width and subgrid relays them one column deep or
+   twelve. */
 
 @reference "../../styles/app.css";
 
 @layer base {
   body {
     display: grid;
-    grid-template-columns: [start] 1fr [end];
-    padding-inline: var(--spacing-inset);
+    /* minmax(0, 1fr), not bare 1fr — the auto minimum would let a wide grid
+       item (the non-wrapping tabs row) inflate the content track past the
+       viewport */
+    grid-template-columns: [far-start] var(--spacing-inset)
+      [start] minmax(0, 1fr) [end]
+      var(--spacing-inset) [far-end];
   }
 
   /* every direct child rides the tracks full-width by default; sections that
@@ -32,7 +39,6 @@
         );
       max-width: var(--container-content);
       column-gap: var(--gap-content);
-      padding-inline: 0;
       margin-inline: auto;
     }
   }

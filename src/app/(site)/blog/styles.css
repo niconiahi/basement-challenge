@@ -137,30 +137,30 @@
     ); /* 12→56 */
   }
 
-  /* desktop: full-bleed shell, same subgrid relay as the /post page. main
-     rides the whole 16-col track (far-start → far-end) so each section's
-     background reaches the viewport edges; every section subgrids the tracks
-     back in and its content children take the centered 12 (start / end). The
+  /* full-bleed shell, same subgrid relay as the /post page. main rides the
+     whole track (far-start → far-end) so each section's background reaches
+     the viewport edges at every width — on mobile the far tracks are the two
+     inset gutters, on desktop the outer 2+2 columns. Every section subgrids
+     the tracks back in and its content children take start / end. The
      featured card keeps its own 8-col measure via inline-size, so it only
-     needs the content span. Below the breakpoint the page stacks (no far-*
-     lines exist on the mobile single-column body grid). */
+     needs the content span. */
+  .blog {
+    grid-column: far-start / far-end;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .blog > section {
+    grid-column: far-start / far-end;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .blog section > * {
+    grid-column: start / end;
+  }
+
   @variant desktop {
-    .blog {
-      grid-column: far-start / far-end;
-      display: grid;
-      grid-template-columns: subgrid;
-    }
-
-    .blog > section {
-      grid-column: far-start / far-end;
-      display: grid;
-      grid-template-columns: subgrid;
-    }
-
-    .blog section > * {
-      grid-column: start / end;
-    }
-
     /* drawn 787 = exactly 7 tracks (7×85 + 6×32), starting at content col 3;
        numeric lines count from far-start on the 16-track subgrid, so content
        col 3 opens at line 5 */
