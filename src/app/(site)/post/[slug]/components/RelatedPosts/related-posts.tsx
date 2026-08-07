@@ -27,7 +27,7 @@ export function RelatedPosts({
                   <h3>{post.title}</h3>
                 </PostCard.Title>
                 <PostCard.Categories />
-                <PostCard.Action className="button secondary light">
+                <PostCard.Action className="button secondary dark">
                   Read more
                 </PostCard.Action>
               </PostCard.Body>
