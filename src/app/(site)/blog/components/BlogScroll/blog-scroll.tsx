@@ -12,16 +12,10 @@ export function BlogScroll() {
   useIsoLayoutEffect(() => {
     if (saved != null) {
       window.scrollTo(0, saved)
-      saved = null
     }
-  }, [])
-
-  useEffect(() => {
-    const onScroll = () => {
+    return () => {
       saved = window.scrollY
     }
-    addEventListener("scroll", onScroll, { passive: true })
-    return () => removeEventListener("scroll", onScroll)
   }, [])
 
   return null
